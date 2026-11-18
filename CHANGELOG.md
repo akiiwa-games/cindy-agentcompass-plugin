@@ -17,6 +17,9 @@
   when read, so an old answer is a miss and the task is classified again; old entries age out (10 minutes by default). Receipts are records of what was decided
   and are kept as written: a receipt still in `prepared` or `create_rejected` is routed again with the new engine on the next `roll`, one past that is returned
   as recorded. Classifier and create cooldowns and `config.json` keep their shape. The plugin reads no local user-score table, so there is none to upgrade.
+- Measured on the 102-row catalog of the real Cindy 0.1.140 run (399 offered pairs, every one a candidate in both): with the demand of that record's
+  profile, 111 pairs route automatically (0.4.2: 93). gpt-6.2-sol has its own row and scores, and gpt-5.6-luna covers more efforts. The 288 pairs left out are
+  data gaps that each name what is missing: 45 on five models with no row, 156 same-series estimates with no Time/Task, 87 on cells with no value at that effort.
 
 ## 0.4.2
 
