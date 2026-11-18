@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 3,
+  "minCindyVersion": "0.1.121",
+  "id": "catalog-probe",
+  "name": "Catalog probe",
+  "version": "0.1.1",
+  "author": "akiiwa-games",
+  "kind": "chip",
+  "description": "Real-Cindy kit only: writes every row of tasks.models() to C:/out/models.jsonl in the sandbox guest. Starts no task and uses no quota.",
+  "whenToUse": "Only in the real-Cindy acceptance kit, before the scenarios.",
+  "entry": "main.js",
+  "agent": { "tasks": true },
+  "node": { "entry": "worker.cjs", "protocol": "json-rpc-stdio", "lifecycle": "on-demand" },
+  "tools": [
+    {"name":"dump","description":"Write every row of this Cindy's tasks.models() catalog to C:/out/models.jsonl (one JSON row per line) and return the row count. Starts no task.","parameters":{"type":"object","properties":{},"additionalProperties":false}}
+  ]
+}

@@ -12,7 +12,9 @@
   another model available in Cindy and roll again. The engine's lines in `decision.excluded` and `decision.warnings` keep their reason and the missing data but no longer end
   with "name the model to dispatch it" (the engine's own wording is unchanged; only what a `roll` caller reads).
 - The real-Cindy kit keeps the live catalog: `test/real-cindy/build-record.mjs` writes every `tasks.models()` row to `catalog.json` beside the record and refuses to build
-  without it.
+  without it. `test/real-cindy/catalog-probe/` is the minimal plugin that writes that file (`tasks.models()` answers `{models: [...]}`).
+- Run on real Cindy 0.1.140, signed in: [docs/real-cindy-0.1.140-plugin-0.4.2/](docs/real-cindy-0.1.140-plugin-0.4.2/README.md). A task launched at `gpt-6.1-terra` medium, an
+  effort the shipped table does not list; on the 102-row catalog every one of the 399 offered (row, effort) pairs is a candidate (0.4.1: 351), 24 more route.
 
 ## 0.4.1
 

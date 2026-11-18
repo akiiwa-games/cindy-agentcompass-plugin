@@ -68,7 +68,7 @@ function operation(op) {
 }
 
 const record = {
-  record: 'Real Cindy acceptance of the Cindy plugin 0.4.0',
+  record: `Real Cindy acceptance of the Cindy plugin ${spec.plugin?.version ?? ''}`.trim(),
   note: 'Times are UTC. The model-run answers were pasted back by a Cindy agent; the receipts and router outputs under each operation are the plugin\'s own files and are the primary evidence. Names, addresses and ids of the account are redacted.',
   build: spec.build, install: readJson(join(scratch, 'out', 'install.json')), zero_config_probe: readJson(join(scratch, 'out', 'zero-config-probe.json')),
   plugin: spec.plugin, account: spec.account, setup_gate: spec.setup_gate, catalog: catalogSummary,

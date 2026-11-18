@@ -1,0 +1,669 @@
+{
+  "record": "Real Cindy acceptance of the Cindy plugin 0.4.2",
+  "note": "Times are UTC. The model-run answers were pasted back by a Cindy agent; the receipts and router outputs under each operation are the plugin's own files and are the primary evidence. Names, addresses and ids of the account are redacted.",
+  "build": {
+    "product_version": "0.1.140",
+    "tag": "v0.1.140",
+    "published_at": "2026-11-18T03:26:15Z",
+    "installer": "cindy-0.1.140-win32-x64-global.exe",
+    "size": 222500624,
+    "sha256": "76687f3f9566c6531f7bb93df90229072ee71606f8e0c437200ea47b8f6d5e5f",
+    "sha256_published_by_release": "76687f3f9566c6531f7bb93df90229072ee71606f8e0c437200ea47b8f6d5e5f",
+    "sha256_matches_release": true,
+    "signature": {
+      "Status": "Valid",
+      "Subject": "CN=X.D. Network Inc., O=X.D. Network Inc., S=Shanghai, C=CN",
+      "Issuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US"
+    }
+  },
+  "install": {
+    "installer": "cindy-0.1.140-win32-x64-global.exe",
+    "sha256": "76687f3f9566c6531f7bb93df90229072ee71606f8e0c437200ea47b8f6d5e5f",
+    "signature": "Valid",
+    "signer": "CN=X.D. Network Inc., O=X.D. Network Inc., S=Shanghai, C=CN",
+    "installer_exit": 0,
+    "installed_exe": "%USERPROFILE%\\AppData\\Local\\Programs\\Cindy\\Cindy.exe",
+    "product_version": "0.1.140",
+    "at_utc": "2026-11-18T10:02:17.8423526Z"
+  },
+  "zero_config_probe": {
+    "at_utc": "2026-11-18T10:01:57.4360998Z",
+    "commands": [
+      {
+        "name": "agentcompass",
+        "on_path": false
+      },
+      {
+        "name": "python",
+        "on_path": false
+      },
+      {
+        "name": "python3",
+        "on_path": false
+      },
+      {
+        "name": "py",
+        "on_path": false
+      },
+      {
+        "name": "node",
+        "on_path": false
+      },
+      {
+        "name": "npm",
+        "on_path": false
+      },
+      {
+        "name": "git",
+        "on_path": false
+      }
+    ],
+    "agent_compass_dir_exists": false,
+    "codex_dir_exists": false,
+    "claude_dir_exists": false,
+    "os": "Microsoft Windows 11 Enterprise 10.0.26100"
+  },
+  "plugin": {
+    "id": "agentcompass",
+    "version": "0.4.2",
+    "commit": "bd61b10",
+    "engine": "Magpie port 2ff86a0 (0.2.2), AgentCompass data 2844342, vendored unchanged",
+    "installed_from": "plugin/ of the commit, packed and installed by a Cindy agent with ghost_forge from a local copy in the guest; no file under plugin/ changed during the run",
+    "card": "Write access set to Full access on the plugin page; Working folder set to the calling dialogue's own folder (guest-setup.ps1 -Step workdir)",
+    "catalog_probe": "test/real-cindy/catalog-probe 0.1.1 (0.1.0 wrote no rows: tasks.models() answers {models: [...]}, fixed in the run)"
+  },
+  "account": {
+    "signed_in": true,
+    "by": "the owner, by hand in the guest window",
+    "cloud_mode": true,
+    "local_sign_ins_copied": "none: stage-credentials.mjs and setup signin were not run; every route ran on the Cindy AI gateway (providerId xd)",
+    "redacted": "the account name, e-mail address and owner id are not recorded"
+  },
+  "setup_gate": null,
+  "catalog": {
+    "source": "tasks.models() in the guest, every row kept in catalog.json next to this record",
+    "rows": 102,
+    "models": 34,
+    "per_harness": {
+      "cc": 34,
+      "codex": 34,
+      "pi": 34
+    },
+    "providerIds": [
+      "xd"
+    ],
+    "note": "34 models on each of the cc, codex and pi harnesses, every row on providerId xd; 399 offered (row, effort) pairs"
+  },
+  "scenarios": [
+    {
+      "id": "1",
+      "title": "Launched at an effort the shipped table does not list for that model",
+      "expectation": "a caller profile (no classification); the route is a live-catalog row at an effort dispatch_efforts does not list; Cindy accepts that model and effort",
+      "result": "completed; route cc / xd / openai/gpt-6.1-terra at medium; acceptedConfig equals the route; messages_complete true; cleanup cleaned",
+      "observation": "The vendored data's claude table does not list gpt-6.1-terra and its codex table lists it at high only; Cindy offers it at low..max on all three harnesses. Plugin 0.4.1 (engine 35a7aea) narrowed every gpt-6.1-terra row to high. The plugin checks the created task's resolvedConfig against the route before it sends any input (plugin/main.js, 'Created draft has different route'); the check passed, and the run's acceptedConfig, which Cindy reports, is in the receipt. The task object itself (resolvedConfig) is not stored by the plugin, so it is not in this record verbatim.",
+      "agent_model": null,
+      "operations": [
+        {
+          "operation": "8fa39036d46c3c60b1ed82a2721f16800e689f2e",
+          "router": {
+            "status": "native",
+            "engine": "builtin",
+            "route": {
+              "bundle": {
+                "provider": "claude",
+                "harness": "claude",
+                "account": "xd",
+                "providerId": "xd",
+                "model": "openai/gpt-6.1-terra",
+                "effort": "medium",
+                "fast": false,
+                "modeId": "bypassPermissions"
+              }
+            },
+            "decision": {
+              "work_kind": "general_implementation",
+              "difficulty": "hard",
+              "axis_demand": {
+                "divergence": 1,
+                "coding": 2,
+                "aesthetics": 1,
+                "tool_operation": 1
+              },
+              "profile": {
+                "work_kind": "general_implementation",
+                "reasoning_depth": 2,
+                "code_complexity": 2,
+                "needs_visual": false,
+                "needs_gui": false,
+                "local_only": false,
+                "wants_fast": false,
+                "read_only_review": false,
+                "access": "write",
+                "expected_hours": 0.5,
+                "hours_confidence": "medium",
+                "urgency": "unknown",
+                "interaction_style": "engineering",
+                "multi_task": false,
+                "task_count": "1",
+                "axis_demand": {
+                  "divergence": 1,
+                  "coding": 2,
+                  "aesthetics": 1,
+                  "tool_operation": 1
+                },
+                "self": false
+              },
+              "profile_source": "caller",
+              "classifier_model": null,
+              "read_only_review": false,
+              "canonical_model": "gpt-6.1-terra",
+              "score": 0.617,
+              "components": {
+                "duration_source": "aa",
+                "duration_multiplier": 0.2722,
+                "divergence": -2.5507,
+                "coding": -1.0607,
+                "aesthetics": -2,
+                "tool_operation": -1.0435,
+                "share_divergence": 0.2306,
+                "share_coding": 0.6202,
+                "share_aesthetics": 0.3088,
+                "share_tool_operation": 0.634,
+                "five_axis_level": -1.668,
+                "five_axis_shortfall": 0,
+                "fit": 0.617,
+                "continuity": 0,
+                "opportunity_cost": 0,
+                "quota_price": 0,
+                "need_probability": 0,
+                "need_probability_end": 0,
+                "earliest_reset_hours": null,
+                "harness_place": 0,
+                "decided_by": "tie"
+              },
+              "wants_fast": false,
+              "warnings": [
+                "candidate name google/gemini-3.6-flash is not in the catalog: scored as an estimate of gemini-3.8-flash-high (its same-series row)",
+                "candidate name deepseek/deepseek-v4-flash-promo is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name deepseek/deepseek-v4-flash-vision-exp is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name deepseek/deepseek-v4.1-flash-promo is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name meta/muse-ember is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name meta/muse-spark-1.3 is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name meta/muse-spark-open is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name moonshotai/kimi-k2.8-preview is not in the catalog: scored as an estimate of kimi-k3.1-pro (its same-series row)",
+                "candidate name openai/gpt-6.2-sol is not in the catalog: scored as an estimate of gpt-6.1-sol (its same-series row)",
+                "candidate name qwen/qwen3.8-27b is not in the catalog: scored as an estimate of qwen3.8-max (its same-series row)",
+                "candidate name qwen/qwen3.8-flash is not in the catalog: scored as an estimate of qwen3-flash-2025-07-28 (its same-series row)",
+                "candidate name qwen/qwen3.8-omni-flash is not in the catalog: scored as an estimate of qwen3-flash-2025-07-28 (its same-series row)",
+                "candidate name qwen/qwen4-max is not in the catalog: scored as an estimate of qwen3.8-max (its same-series row)",
+                "candidate name stepfun/step-5-preview is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy3 is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4 is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4-flash is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4-preview is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name z-ai/glm-5.3-flashx is not in the catalog: scored as an estimate of glm-5.3-flash-free (its same-series row)"
+              ],
+              "alternatives": [
+                {
+                  "agentKind": "codex",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6.1-terra",
+                  "effort": "medium",
+                  "fast": false,
+                  "score": 0.617
+                },
+                {
+                  "agentKind": "pi",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6.1-terra",
+                  "effort": "medium",
+                  "fast": false,
+                  "score": 0.617
+                },
+                {
+                  "agentKind": "cc",
+                  "providerId": "xd",
+                  "model": "google/gemini-4-hydrogen",
+                  "effort": "medium",
+                  "fast": false,
+                  "score": 0.617
+                },
+                {
+                  "agentKind": "codex",
+                  "providerId": "xd",
+                  "model": "google/gemini-4-hydrogen",
+                  "effort": "medium",
+                  "fast": false,
+                  "score": 0.617
+                }
+              ]
+            }
+          },
+          "receipt": {
+            "state": "cleaned",
+            "delivery": "accepted",
+            "taskId": "dd92b29c-fc81-4228-8432-ea3408dd6d51",
+            "runId": "60d1232a-9b3e-46e8-9628-b779272afe67",
+            "route": {
+              "agentKind": "cc",
+              "model": "openai/gpt-6.1-terra",
+              "providerId": "xd",
+              "effort": "medium",
+              "fastMode": false
+            },
+            "createRequest": {
+              "requestKey": "8fa39036d46c3c60b1ed82a2721f16800e689f2e:create",
+              "title": "AgentCompass 8fa39036d46c",
+              "route": {
+                "agentKind": "cc",
+                "model": "openai/gpt-6.1-terra",
+                "providerId": "xd",
+                "effort": "medium",
+                "fastMode": false
+              },
+              "permissionMode": "bypassPermissions"
+            },
+            "run": {
+              "runId": "60d1232a-9b3e-46e8-9628-b779272afe67",
+              "taskId": "dd92b29c-fc81-4228-8432-ea3408dd6d51",
+              "inputMessageId": "plugin-task:60d1232a-9b3e-46e8-9628-b779272afe67",
+              "status": "completed",
+              "acceptedAt": 1794997145360,
+              "invocationId": "60d1232a-9b3e-46e8-9628-b779272afe67",
+              "acceptedConfig": {
+                "agentKind": "cc",
+                "providerId": "xd",
+                "model": "openai/gpt-6.1-terra",
+                "effort": "medium",
+                "fastMode": false
+              },
+              "usage": {
+                "status": "unavailable",
+                "reason": "Per-input usage has not been reconciled."
+              },
+              "inputClientIds": [
+                "plugin-task:60d1232a-9b3e-46e8-9628-b779272afe67"
+              ],
+              "execution": {
+                "instanceId": "ff6d5570-d74b-4f0e-8585-f9f3e5c200c7",
+                "generation": 1
+              },
+              "completedAt": 1794997152720,
+              "outputMessageId": "w7g31rvp837fralq715hmpw5"
+            },
+            "finalMessage": {
+              "id": "w7g31rvp837fralq715hmpw5",
+              "role": "assistant",
+              "content": "[Worker final report] done",
+              "shortened": false
+            },
+            "messagesComplete": true,
+            "error": null,
+            "inputText": "Create a file named hello.txt containing the single word hi in the current working directory, then reply done.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "prompt": "Create a file named hello.txt containing the single word hi in the current working directory, then reply done.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "accepted_at_utc": "2026-11-18T10:19:05.360Z",
+            "completed_at_utc": "2026-11-18T10:19:12.720Z"
+          },
+          "checks": {
+            "route_is_a_row_of_the_live_catalog": true,
+            "acceptedConfig_equals_route": true,
+            "task_input_is_the_task_plus_the_return_channel_contract": true,
+            "messages_complete_before_final_message_taken": true,
+            "permission_mode": "bypassPermissions"
+          }
+        }
+      ],
+      "agent_transcript": null,
+      "extra": {
+        "profile_source": "caller",
+        "table_for_the_engine_lookup": "codex table: gpt-6.1-terra [high]",
+        "table_for_the_harness": "claude table: gpt-6.1-terra not listed"
+      }
+    },
+    {
+      "id": "2",
+      "title": "Ordinary routed task (read-only review), classified",
+      "expectation": "classifier profile; a live-catalog route; completed; nothing else moved",
+      "result": "completed; classifier xd/deepseek/deepseek-v4-flash, work_kind text_in_text_out; route pi / xd / openai/gpt-5.6-luna at low; acceptedConfig equals the route; messages_complete true; cleanup cleaned",
+      "observation": "low is also outside the shipped table for gpt-5.6-luna (pi and codex tables list high only); the task demanded no category whose cell lacks low, so no data-gap exclusion applied. No line of the answer tells the caller to name a model.",
+      "agent_model": null,
+      "operations": [
+        {
+          "operation": "86a65412f53d48bbd9b4880a81274e128b1e1553",
+          "router": {
+            "status": "native",
+            "engine": "builtin",
+            "route": {
+              "bundle": {
+                "provider": "pi",
+                "harness": "pi",
+                "account": "xd",
+                "providerId": "xd",
+                "model": "openai/gpt-5.6-luna",
+                "effort": "low",
+                "fast": false,
+                "modeId": "full-access"
+              }
+            },
+            "decision": {
+              "work_kind": "text_in_text_out",
+              "difficulty": "routine",
+              "axis_demand": {
+                "divergence": 0,
+                "coding": 0,
+                "aesthetics": 0,
+                "tool_operation": 1
+              },
+              "profile": {
+                "work_kind": "text_in_text_out",
+                "reasoning_depth": 1,
+                "code_complexity": 0,
+                "needs_visual": false,
+                "needs_gui": false,
+                "local_only": true,
+                "wants_fast": false,
+                "read_only_review": false,
+                "access": "read-only",
+                "expected_hours": 0.05,
+                "hours_confidence": "high",
+                "urgency": "unknown",
+                "interaction_style": "text_only",
+                "reason": "Read one local file and answer a yes/no sentence; no code changes, trivial inspection.",
+                "multi_task": false,
+                "task_count": "1",
+                "axis_demand": {
+                  "divergence": 0,
+                  "coding": 0,
+                  "aesthetics": 0,
+                  "tool_operation": 1
+                },
+                "self": false
+              },
+              "profile_source": "classifier",
+              "classifier_model": "xd/deepseek/deepseek-v4-flash",
+              "read_only_review": false,
+              "classifier_calibration_cases": {
+                "included": 63,
+                "total": 66
+              },
+              "canonical_model": "gpt-5.6-luna",
+              "score": 0,
+              "components": {
+                "duration_source": "series",
+                "duration_multiplier": 0.0652,
+                "divergence": null,
+                "coding": -3.4375,
+                "aesthetics": null,
+                "tool_operation": 3.2776,
+                "share_divergence": null,
+                "share_coding": 0,
+                "share_aesthetics": null,
+                "share_tool_operation": null,
+                "five_axis_level": 0,
+                "five_axis_shortfall": 0,
+                "fit": 0,
+                "continuity": 0,
+                "opportunity_cost": 0,
+                "quota_price": 0,
+                "need_probability": 0,
+                "need_probability_end": 0,
+                "earliest_reset_hours": null,
+                "harness_place": 0,
+                "decided_by": "tie"
+              },
+              "wants_fast": false,
+              "warnings": [
+                "candidate name google/gemini-3.6-flash is not in the catalog: scored as an estimate of gemini-3.8-flash-high (its same-series row)",
+                "candidate name deepseek/deepseek-v4-flash-promo is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name deepseek/deepseek-v4-flash-vision-exp is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name deepseek/deepseek-v4.1-flash-promo is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name meta/muse-ember is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name meta/muse-spark-1.3 is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name meta/muse-spark-open is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name moonshotai/kimi-k2.8-preview is not in the catalog: scored as an estimate of kimi-k3.1-pro (its same-series row)",
+                "candidate name openai/gpt-6.2-sol is not in the catalog: scored as an estimate of gpt-6.1-sol (its same-series row)",
+                "candidate name qwen/qwen3.8-27b is not in the catalog: scored as an estimate of qwen3.8-max (its same-series row)",
+                "candidate name qwen/qwen3.8-flash is not in the catalog: scored as an estimate of qwen3-flash-2025-07-28 (its same-series row)",
+                "candidate name qwen/qwen3.8-omni-flash is not in the catalog: scored as an estimate of qwen3-flash-2025-07-28 (its same-series row)",
+                "candidate name qwen/qwen4-max is not in the catalog: scored as an estimate of qwen3.8-max (its same-series row)",
+                "candidate name stepfun/step-5-preview is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy3 is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4 is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4-flash is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4-preview is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name z-ai/glm-5.3-flashx is not in the catalog: scored as an estimate of glm-5.3-flash-free (its same-series row)"
+              ],
+              "alternatives": [
+                {
+                  "agentKind": "pi",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6-luna",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "cc",
+                  "providerId": "xd",
+                  "model": "openai/gpt-5.6-luna",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "cc",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6-luna",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "codex",
+                  "providerId": "xd",
+                  "model": "openai/gpt-5.6-luna",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                }
+              ]
+            }
+          },
+          "receipt": {
+            "state": "cleaned",
+            "delivery": "accepted",
+            "taskId": "d695da3d-24b9-4113-9928-8f579438b2f9",
+            "runId": "4db68ed3-2863-4496-baf4-f19dac67388b",
+            "route": {
+              "agentKind": "pi",
+              "model": "openai/gpt-5.6-luna",
+              "providerId": "xd",
+              "effort": "low",
+              "fastMode": false
+            },
+            "createRequest": {
+              "requestKey": "86a65412f53d48bbd9b4880a81274e128b1e1553:create",
+              "title": "AgentCompass 86a65412f53d",
+              "route": {
+                "agentKind": "pi",
+                "model": "openai/gpt-5.6-luna",
+                "providerId": "xd",
+                "effort": "low",
+                "fastMode": false
+              },
+              "permissionMode": "bypassPermissions"
+            },
+            "run": {
+              "runId": "4db68ed3-2863-4496-baf4-f19dac67388b",
+              "taskId": "d695da3d-24b9-4113-9928-8f579438b2f9",
+              "inputMessageId": "plugin-task:4db68ed3-2863-4496-baf4-f19dac67388b",
+              "status": "completed",
+              "acceptedAt": 1794997231557,
+              "invocationId": "4db68ed3-2863-4496-baf4-f19dac67388b",
+              "acceptedConfig": {
+                "agentKind": "pi",
+                "providerId": "xd",
+                "model": "openai/gpt-5.6-luna",
+                "effort": "low",
+                "fastMode": false
+              },
+              "usage": {
+                "status": "unavailable",
+                "reason": "Per-input usage has not been reconciled."
+              },
+              "inputClientIds": [
+                "plugin-task:4db68ed3-2863-4496-baf4-f19dac67388b"
+              ],
+              "execution": {
+                "instanceId": "27578ca6-29ba-41ca-a711-a50096ee9af3",
+                "generation": 1
+              },
+              "completedAt": 1794997243044,
+              "outputMessageId": "yzdfhalcos8ktl3kstc4wof2"
+            },
+            "finalMessage": {
+              "id": "yzdfhalcos8ktl3kstc4wof2",
+              "role": "assistant",
+              "content": "[Worker final report] Yes, `hello.txt` contains exactly the word `hi`.",
+              "shortened": false
+            },
+            "messagesComplete": true,
+            "error": null,
+            "inputText": "Review the file hello.txt in the current working directory and reply in one sentence whether it contains exactly the word hi. Do not change any file.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "prompt": "Review the file hello.txt in the current working directory and reply in one sentence whether it contains exactly the word hi. Do not change any file.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "accepted_at_utc": "2026-11-18T10:20:31.557Z",
+            "completed_at_utc": "2026-11-18T10:20:43.044Z"
+          },
+          "checks": {
+            "route_is_a_row_of_the_live_catalog": true,
+            "acceptedConfig_equals_route": true,
+            "task_input_is_the_task_plus_the_return_channel_contract": true,
+            "messages_complete_before_final_message_taken": true,
+            "permission_mode": "bypassPermissions"
+          }
+        }
+      ],
+      "agent_transcript": "刚刚\n240.3k tokens\n0 条新消息\n跳到底部\n\n\n\n\n把 B 拆成两个独立任务，分别调用 roll 不传 profile，每个都按 next_tool 轮询 status 到 messages_complete 为 true 再 cleanup。\nTab\nGPT-5.6 Luna\n中",
+      "extra": null
+    },
+    {
+      "id": "3",
+      "title": "no_route answer",
+      "expectation": "the no_route text and the excluded lines as the caller reads them, if the real catalog allows it without contortions",
+      "result": "not produced: the real catalog routes every valid profile",
+      "observation": "Offline, on this catalog with the plugin's engine: 672 caller profiles (14 work kinds x needs_visual/needs_gui none, visual, visual+GUI x every 0/3 combination of the four category demands, depth 3) all answered native. Producing no_route on real Cindy would need a catalog without the scored rows (claude-sonnet-5-5, gpt-6.1-terra, gpt-6-luna ...), which a signed-in gateway account does not offer. The no_route wording and the excluded lines are covered by the plugin's tests (the rule test over every answer the tests build).",
+      "agent_model": null,
+      "operations": [],
+      "agent_transcript": null,
+      "extra": null
+    },
+    {
+      "id": "4",
+      "title": "split (no launch); no leftovers",
+      "expectation": "classifier answers split; nothing started; every task of the run cleaned",
+      "result": "split, task_count 2, nothing started; next_action 'This assignment holds several independent deliverables. Split it and roll each task separately; nothing was started.'",
+      "observation": "stop was not exercised: no run was live (scenarios 1 and 2 had completed and were cleaned; the split started nothing). The Cindy task list held only the dialogues afterwards, no AgentCompass task.",
+      "agent_model": null,
+      "operations": [
+        {
+          "operation": "c60c5b84e19cac635bd67db28073e3a8d5d88929",
+          "router": {
+            "status": "split",
+            "engine": "builtin",
+            "task_count": "2",
+            "reason": "Two independent deliverables: translate README to Japanese and write a SQL migration to add an index to orders; each is small, separate work.",
+            "profile": {
+              "work_kind": "bounded_bulk_work",
+              "reasoning_depth": 1,
+              "code_complexity": 1,
+              "needs_visual": false,
+              "needs_gui": false,
+              "local_only": true,
+              "wants_fast": false,
+              "read_only_review": false,
+              "access": "write",
+              "expected_hours": 0.3,
+              "hours_confidence": "medium",
+              "urgency": "unknown",
+              "interaction_style": "engineering",
+              "reason": "Two independent deliverables: translate README to Japanese and write a SQL migration to add an index to orders; each is small, separate work.",
+              "multi_task": true,
+              "task_count": "2",
+              "axis_demand": {
+                "divergence": 1,
+                "coding": 1,
+                "aesthetics": 0,
+                "tool_operation": 0
+              },
+              "self": false
+            },
+            "profile_source": "classifier",
+            "classifier_model": "xd/deepseek/deepseek-v4-flash",
+            "read_only_review": false,
+            "decision": {
+              "profile": {
+                "work_kind": "bounded_bulk_work",
+                "reasoning_depth": 1,
+                "code_complexity": 1,
+                "needs_visual": false,
+                "needs_gui": false,
+                "local_only": true,
+                "wants_fast": false,
+                "read_only_review": false,
+                "access": "write",
+                "expected_hours": 0.3,
+                "hours_confidence": "medium",
+                "urgency": "unknown",
+                "interaction_style": "engineering",
+                "reason": "Two independent deliverables: translate README to Japanese and write a SQL migration to add an index to orders; each is small, separate work.",
+                "multi_task": true,
+                "task_count": "2",
+                "axis_demand": {
+                  "divergence": 1,
+                  "coding": 1,
+                  "aesthetics": 0,
+                  "tool_operation": 0
+                },
+                "self": false
+              },
+              "profile_source": "classifier",
+              "classifier_model": "xd/deepseek/deepseek-v4-flash",
+              "read_only_review": false,
+              "classifier_calibration_cases": {
+                "included": 63,
+                "total": 66
+              }
+            },
+            "next_action": "This assignment holds several independent deliverables. Split it and roll each task separately; nothing was started."
+          },
+          "receipt": {
+            "state": "prepared",
+            "route": null,
+            "run": null,
+            "finalMessage": null,
+            "messagesComplete": null,
+            "error": null,
+            "inputText": null,
+            "prompt": ""
+          }
+        }
+      ],
+      "agent_transcript": "刚刚\n240.3k tokens\n0 条新消息\n跳到底部\n\n\n\n\n把 B 拆成两个独立任务，分别调用 roll 不传 profile，每个都按 next_tool 轮询 status 到 messages_complete 为 true 再 cleanup。\nTab\nGPT-5.6 Luna\n中",
+      "extra": null
+    }
+  ],
+  "cooldown_record": null,
+  "findings": [
+    "tasks.models() on 0.1.140 answers {models: [...]}; the kit's catalog probe now takes the array from it.",
+    "On the real catalog every offered effort is a candidate (399 of 399; the 0.4.1 engine dropped 48 by table narrowing). 306 leave automatic routing as data gaps under this profile: 216 have no Time/Task (series estimates and the five names with no row), the rest lack a demanded category at that effort.",
+    "The plugin card's Write access defaults to Default (permissionMode not set); a roll needs Full access, as on 0.1.135."
+  ],
+  "quota_attribution": "none: plugin 0.4.2 attaches no quota to any connection; the account panel showed 'used $2 of $3' after the run (no reading was taken before it)",
+  "classifications_spent": {
+    "receipts_with_a_classification": 2,
+    "caller_profile": 1,
+    "classifier_model": "xd/deepseek/deepseek-v4-flash",
+    "worker_tasks_launched": 2,
+    "dialogue_agent_turns": 6
+  }
+}
