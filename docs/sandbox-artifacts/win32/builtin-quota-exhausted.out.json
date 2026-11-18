@@ -15,7 +15,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2",
+      "operation": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc",
       "taskId": "task-1",
       "runId": "run-1",
       "task_id": "task-1",
@@ -30,7 +30,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2"
+        "operation": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc"
        }
       }
      }
@@ -46,7 +46,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2",
+      "operation": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc",
       "taskId": "task-1",
       "runId": "run-1",
       "error": null,
@@ -64,7 +64,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2"
+        "operation": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc"
        }
       },
       "next_action": "No automatic callback. Call next_tool to collect this same run; stop requests scoped cancellation."
@@ -90,7 +90,7 @@
      "ok": true,
      "result": {
       "status": "completed",
-      "operation": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2",
+      "operation": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc",
       "taskId": "task-1",
       "runId": "run-1",
       "error": null,
@@ -101,8 +101,8 @@
       "final_result_summary": "[Worker final report] quota-exhausted",
       "summary_shortened": false,
       "full_result_artifacts": [
-       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\e6c63a320bc8daf9acb521ac72cb89f11caec7f2\\messages-38888b24b4be7822.json",
-       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\e6c63a320bc8daf9acb521ac72cb89f11caec7f2\\messages-2a33e9f73c5c192e.json"
+       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\f6317345e46c6deaba897f2003dc8cfa4e14b9fc\\messages-0fdd742241c96d66.json",
+       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\f6317345e46c6deaba897f2003dc8cfa4e14b9fc\\messages-2a33e9f73c5c192e.json"
       ],
       "warnings": [
        "candidate name chatgpt/gpt-5.3-codex-spark is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing (name it to dispatch it)"
@@ -111,7 +111,7 @@
        "ghost_id": "agentcompass",
        "tool": "cleanup",
        "args": {
-        "operation": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2"
+        "operation": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc"
        }
       },
       "next_action": "Read the exact output message/artifacts. Cleanup archives when supported, otherwise gives the confirmed task ID for manual archiving in Cindy."
@@ -128,7 +128,7 @@
      "ok": true,
      "result": {
       "status": "cleaned",
-      "operation": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2",
+      "operation": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc",
       "taskId": "task-1",
       "task_id": "task-1"
      }
@@ -148,12 +148,12 @@
   },
   {
    "name": "create",
-   "requestKey": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2:create",
+   "requestKey": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc:create",
    "route": {
     "agentKind": "codex",
-    "model": "gpt-6-astra",
+    "model": "gpt-6.1-terra",
     "providerId": "openai",
-    "effort": "low",
+    "effort": "medium",
     "fastMode": false
    },
    "permissionMode": "bypassPermissions"
@@ -162,7 +162,7 @@
    "name": "send",
    "taskId": "task-1",
    "expectedRevision": 1,
-   "requestKey": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2:send",
+   "requestKey": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc:send",
    "chars": 411
   },
   {
@@ -233,12 +233,12 @@
   {
    "runId": "run-1",
    "file": "<sandbox>\\report\\cindy\\cindy-sent-run-1.txt",
-   "sha256": "d803aede692c0df03191b6a051d5dde7cdd7fd82d2d93a01335e216761c793c2",
+   "sha256": "636ea422cff888b71a73b92341f5fd337526a4da9b096df2110d4e4de1db7217",
    "chars": 411
   }
  ],
  "prepared": {
-  "operation": "e6c63a320bc8daf9acb521ac72cb89f11caec7f2",
+  "operation": "f6317345e46c6deaba897f2003dc8cfa4e14b9fc",
   "parent": "cindy-session-1",
   "state": "prepared",
   "engine": "builtin",
@@ -251,8 +251,8 @@
      "harness": "codex",
      "account": "openai",
      "providerId": "openai",
-     "model": "gpt-6-astra",
-     "effort": "low",
+     "model": "gpt-6.1-terra",
+     "effort": "medium",
      "fast": false,
      "modeId": "full-access"
     }
@@ -298,20 +298,20 @@
      "included": 63,
      "total": 66
     },
-    "canonical_model": "gpt-6-astra",
+    "canonical_model": "gpt-6.1-terra",
     "score": 0.8220000000000001,
     "components": {
      "duration_source": "aa",
-     "duration_multiplier": 0.3886,
-     "divergence": -2.6755,
-     "coding": -1.194,
-     "aesthetics": -0.609,
-     "tool_operation": -1.2043,
-     "share_divergence": 0.193,
-     "share_coding": 0.5725,
-     "share_aesthetics": 0.7895,
-     "share_tool_operation": 0.5776,
-     "five_axis_level": -1.6878,
+     "duration_multiplier": 0.2722,
+     "divergence": -2.5507,
+     "coding": -1.0607,
+     "aesthetics": -2,
+     "tool_operation": -1.0435,
+     "share_divergence": 0.2306,
+     "share_coding": 0.6202,
+     "share_aesthetics": 0.3088,
+     "share_tool_operation": 0.634,
+     "five_axis_level": -1.5574,
      "five_axis_shortfall": 0,
      "fit": 0.822,
      "continuity": 0,
@@ -331,6 +331,22 @@
      {
       "agentKind": "pi",
       "providerId": "openai",
+      "model": "chatgpt/gpt-6.1-terra",
+      "effort": "medium",
+      "fast": false,
+      "score": 0.8220000000000001
+     },
+     {
+      "agentKind": "codex",
+      "providerId": "openai",
+      "model": "gpt-6-astra",
+      "effort": "low",
+      "fast": false,
+      "score": 0.8220000000000001
+     },
+     {
+      "agentKind": "pi",
+      "providerId": "openai",
       "model": "chatgpt/gpt-6-astra",
       "effort": "low",
       "fast": false,
@@ -343,22 +359,6 @@
       "effort": "medium",
       "fast": false,
       "score": 0.8220000000000001
-     },
-     {
-      "agentKind": "pi",
-      "providerId": "openai",
-      "model": "chatgpt/gpt-6.1-sol",
-      "effort": "medium",
-      "fast": false,
-      "score": 0.8220000000000001
-     },
-     {
-      "agentKind": "codex",
-      "providerId": "openai",
-      "model": "gpt-6.1-terra",
-      "effort": "high",
-      "fast": false,
-      "score": 0.8220000000000001
      }
     ]
    }
@@ -368,12 +368,12 @@
    "harness": "codex",
    "account": "openai",
    "providerId": "openai",
-   "model": "gpt-6-astra",
-   "effort": "low",
+   "model": "gpt-6.1-terra",
+   "effort": "medium",
    "fast": false,
    "modeId": "full-access"
   },
-  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [drained-1794569267973]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [drained-1794994081774]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
   "directory": "<sandbox>\\work dir",
   "mappings": [],
   "attempts": 1
@@ -386,9 +386,9 @@
    "revision": 2,
    "resolvedConfig": {
     "agentKind": "codex",
-    "model": "gpt-6-astra",
+    "model": "gpt-6.1-terra",
     "providerId": "openai",
-    "effort": "low",
+    "effort": "medium",
     "fastMode": false
    },
    "permissionMode": "bypassPermissions",
@@ -405,12 +405,12 @@
    "status": "completed",
    "acceptedConfig": {
     "agentKind": "codex",
-    "model": "gpt-6-astra",
+    "model": "gpt-6.1-terra",
     "providerId": "openai",
-    "effort": "low",
+    "effort": "medium",
     "fastMode": false
    },
-   "inputText": "Rename the helper foo to bar in util.py and update its two callers. [drained-1794569267973]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+   "inputText": "Rename the helper foo to bar in util.py and update its two callers. [drained-1794994081774]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
    "outputMessageId": "out-final"
   }
  ],

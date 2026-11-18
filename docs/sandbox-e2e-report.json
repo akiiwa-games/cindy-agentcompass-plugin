@@ -4,7 +4,7 @@
   "linux": {
    "kind": "cindy-agentcompass-plugin sandbox e2e",
    "label": "linux",
-   "started_at": "2026-11-13T11:28:17.275Z",
+   "started_at": "2026-11-18T09:28:47.720Z",
    "operations": [
     {
      "name": "isolation",
@@ -33,7 +33,7 @@
      "intent": "the plugin boundary, the real worker.cjs bridge, the build script and the hotfix refusals, run inside this sandbox",
      "checks": [
       {
-       "name": "node --test: 125 passed, 0 failed",
+       "name": "node --test: 127 passed, 0 failed",
        "ok": true
       },
       {
@@ -443,7 +443,7 @@
      "intent": "an edit, an exploration and a review on the full catalog, then a catalog of one harness only (Pi, Claude): the route is always an exact catalog row of a Cindy harness with its launcher mode, through to cleanup",
      "checks": [
       {
-       "name": "edit: the built-in engine chose codex (gpt-6-astra/low), with the launcher mode of that harness",
+       "name": "edit: the built-in engine chose codex (gpt-6.1-terra/medium), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -459,7 +459,7 @@
        "ok": true
       },
       {
-       "name": "review: the built-in engine chose codex (gpt-6-astra/low), with the launcher mode of that harness",
+       "name": "review: the built-in engine chose codex (gpt-6.1-terra/medium), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -660,11 +660,11 @@
     "agentcompass_version": "0.6.0",
     "agentcompass_checkout": "<agentcompass-checkout>",
     "sandbox_root": "<sandbox>",
-    "scorer": "http://127.0.0.1:43815/v1"
+    "scorer": "http://127.0.0.1:36575/v1"
    },
    "unit_tests": {
     "node": {
-     "pass": 125,
+     "pass": 127,
      "fail": 0
     },
     "python": {
@@ -674,7 +674,7 @@
    },
    "market": {
     "id": "agentcompass",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "icon": {
      "bytes": 5217,
      "px": 256
@@ -686,7 +686,7 @@
      "ko"
     ]
    },
-   "finished_at": "2026-11-13T11:28:48.763Z",
+   "finished_at": "2026-11-18T09:29:20.033Z",
    "summary": {
     "operations": 28,
     "checks": 119,
@@ -698,7 +698,7 @@
   "win32": {
    "kind": "cindy-agentcompass-plugin sandbox e2e",
    "label": "win32",
-   "started_at": "2026-11-13T11:26:47.020Z",
+   "started_at": "2026-11-18T09:27:10.434Z",
    "operations": [
     {
      "name": "isolation",
@@ -727,7 +727,7 @@
      "intent": "the plugin boundary, the real worker.cjs bridge, the build script and the hotfix refusals, run inside this sandbox",
      "checks": [
       {
-       "name": "node --test: 125 passed, 0 failed",
+       "name": "node --test: 127 passed, 0 failed",
        "ok": true
       },
       {
@@ -1137,7 +1137,7 @@
      "intent": "an edit, an exploration and a review on the full catalog, then a catalog of one harness only (Pi, Claude): the route is always an exact catalog row of a Cindy harness with its launcher mode, through to cleanup",
      "checks": [
       {
-       "name": "edit: the built-in engine chose codex (gpt-6-astra/low), with the launcher mode of that harness",
+       "name": "edit: the built-in engine chose codex (gpt-6.1-terra/medium), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1153,7 +1153,7 @@
        "ok": true
       },
       {
-       "name": "review: the built-in engine chose codex (gpt-6-astra/low), with the launcher mode of that harness",
+       "name": "review: the built-in engine chose codex (gpt-6.1-terra/medium), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1354,11 +1354,11 @@
     "agentcompass_version": "0.6.0",
     "agentcompass_checkout": "<agentcompass-checkout>",
     "sandbox_root": "<sandbox>",
-    "scorer": "http://127.0.0.1:58630/v1"
+    "scorer": "http://127.0.0.1:63359/v1"
    },
    "unit_tests": {
     "node": {
-     "pass": 125,
+     "pass": 127,
      "fail": 0
     },
     "python": {
@@ -1368,7 +1368,7 @@
    },
    "market": {
     "id": "agentcompass",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "icon": {
      "bytes": 5217,
      "px": 256
@@ -1380,7 +1380,7 @@
      "ko"
     ]
    },
-   "finished_at": "2026-11-13T11:28:06.044Z",
+   "finished_at": "2026-11-18T09:28:17.235Z",
    "summary": {
     "operations": 28,
     "checks": 119,

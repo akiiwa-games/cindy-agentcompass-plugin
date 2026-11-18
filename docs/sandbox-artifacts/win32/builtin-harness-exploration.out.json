@@ -27,7 +27,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "a62496006cdfa4a41800e875386a6dd849af5ba1",
+      "operation": "80cbc97f911c68fd36aa15dae0390d96fa194034",
       "taskId": "task-1",
       "runId": "run-1",
       "task_id": "task-1",
@@ -42,7 +42,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "a62496006cdfa4a41800e875386a6dd849af5ba1"
+        "operation": "80cbc97f911c68fd36aa15dae0390d96fa194034"
        }
       }
      }
@@ -58,7 +58,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "a62496006cdfa4a41800e875386a6dd849af5ba1",
+      "operation": "80cbc97f911c68fd36aa15dae0390d96fa194034",
       "taskId": "task-1",
       "runId": "run-1",
       "error": null,
@@ -76,7 +76,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "a62496006cdfa4a41800e875386a6dd849af5ba1"
+        "operation": "80cbc97f911c68fd36aa15dae0390d96fa194034"
        }
       },
       "next_action": "No automatic callback. Call next_tool to collect this same run; stop requests scoped cancellation."
@@ -102,7 +102,7 @@
      "ok": true,
      "result": {
       "status": "completed",
-      "operation": "a62496006cdfa4a41800e875386a6dd849af5ba1",
+      "operation": "80cbc97f911c68fd36aa15dae0390d96fa194034",
       "taskId": "task-1",
       "runId": "run-1",
       "error": null,
@@ -113,8 +113,8 @@
       "final_result_summary": "[Worker final report] harness-exploration",
       "summary_shortened": false,
       "full_result_artifacts": [
-       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\a62496006cdfa4a41800e875386a6dd849af5ba1\\messages-a55dd0b213ec48f2.json",
-       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\a62496006cdfa4a41800e875386a6dd849af5ba1\\messages-f701bf79848a9133.json"
+       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\80cbc97f911c68fd36aa15dae0390d96fa194034\\messages-e9ff8390f8069b49.json",
+       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\80cbc97f911c68fd36aa15dae0390d96fa194034\\messages-f701bf79848a9133.json"
       ],
       "warnings": [
        "candidate name chatgpt/gpt-5.3-codex-spark is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing (name it to dispatch it)"
@@ -123,7 +123,7 @@
        "ghost_id": "agentcompass",
        "tool": "cleanup",
        "args": {
-        "operation": "a62496006cdfa4a41800e875386a6dd849af5ba1"
+        "operation": "80cbc97f911c68fd36aa15dae0390d96fa194034"
        }
       },
       "next_action": "Read the exact output message/artifacts. Cleanup archives when supported, otherwise gives the confirmed task ID for manual archiving in Cindy."
@@ -140,7 +140,7 @@
      "ok": true,
      "result": {
       "status": "cleaned",
-      "operation": "a62496006cdfa4a41800e875386a6dd849af5ba1",
+      "operation": "80cbc97f911c68fd36aa15dae0390d96fa194034",
       "taskId": "task-1",
       "task_id": "task-1"
      }
@@ -160,7 +160,7 @@
   },
   {
    "name": "create",
-   "requestKey": "a62496006cdfa4a41800e875386a6dd849af5ba1:create",
+   "requestKey": "80cbc97f911c68fd36aa15dae0390d96fa194034:create",
    "route": {
     "agentKind": "cc",
     "providerId": "anthropic",
@@ -174,7 +174,7 @@
    "name": "send",
    "taskId": "task-1",
    "expectedRevision": 1,
-   "requestKey": "a62496006cdfa4a41800e875386a6dd849af5ba1:send",
+   "requestKey": "80cbc97f911c68fd36aa15dae0390d96fa194034:send",
    "chars": 461
   },
   {
@@ -245,12 +245,12 @@
   {
    "runId": "run-1",
    "file": "<sandbox>\\report\\cindy\\cindy-sent-run-1.txt",
-   "sha256": "69f906565c1dac3be7bd95e340cc1c661a9aa19894ee3c8fcd006fcdb8c2814b",
+   "sha256": "2c2f5e4284751569cf2ca18a49338ee687ffeb4df142540b59ad782c2298de56",
    "chars": 461
   }
  ],
  "prepared": {
-  "operation": "a62496006cdfa4a41800e875386a6dd849af5ba1",
+  "operation": "80cbc97f911c68fd36aa15dae0390d96fa194034",
   "parent": "cindy-session-1",
   "state": "prepared",
   "engine": "builtin",
@@ -385,7 +385,7 @@
    "fast": false,
    "modeId": "bypassPermissions"
   },
-  "prompt": "Investigate why the login request fails: trace it through logs/ and the auth module and report the findings only. [exploration-1794569260595]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+  "prompt": "Investigate why the login request fails: trace it through logs/ and the auth module and report the findings only. [exploration-1794994076474]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
   "directory": "<sandbox>\\work dir",
   "mappings": [],
   "attempts": 1
@@ -422,7 +422,7 @@
     "effort": "low",
     "fastMode": false
    },
-   "inputText": "Investigate why the login request fails: trace it through logs/ and the auth module and report the findings only. [exploration-1794569260595]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+   "inputText": "Investigate why the login request fails: trace it through logs/ and the auth module and report the findings only. [exploration-1794994076474]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
    "outputMessageId": "out-final"
   }
  ],
