@@ -11,7 +11,7 @@ Nothing here names a user, a host path or a machine id: every location is derive
 | `guest.mjs` | host | `wsb` wrapper: `start` (refuses if a sandbox already runs; connects and minimises the window without activating it), `setup <step>`, `exec`, `ip`, `window [show]`, `stop` |
 | `guest-setup.ps1` | guest | Steps `probe` (zero-configuration), `install` (`/S /currentuser`), `signin` (moves the staged sign-ins into the guest profile), `launch` (Cindy with CDP, exposed on guest port 9223), `status`, `desktop` (screenshot of native dialogs), `sendkeys`, `state -Label` (copies the plugin's state to `out/`), `workdir -Keys <path>` (plugin card Working folder), `pin -Keys <model>` (pin or, empty, restore the card model), `config -Keys <json>` (plugin `config.json`, or delete it) |
 | `ask.mjs` | host | Types a prompt into a Cindy dialogue over CDP (`--new` opens a Full-access dialogue), allows one-time approvals, waits until the turn is idle and prints the scrubbed text (`--redact <word>`) |
-| `build-record.mjs` | host | Turns `<scratch>/out/state-*`, `models.jsonl` and `tx/` plus a spec file into a redacted `acceptance.json`; fails if an e-mail address, a redacted word, an owner id or the host user name is still in it |
+| `build-record.mjs` | host | Turns `<scratch>/out/state-*`, `models.jsonl` and `tx/` plus a spec file into a redacted `acceptance.json` and, next to it, `catalog.json` (every row of the live `tasks.models()` catalog the routes were checked against); refuses to build without `models.jsonl`; fails if an e-mail address, a redacted word, an owner id or the host user name is still in either file |
 | `cdp.mjs` | host | CDP driver for the guest's Cindy: `targets`, `eval`, `shot`, `text`, `click`, `type`, `mouse`; importable as a library |
 
 Order of a run:
@@ -26,6 +26,10 @@ node test/real-cindy/stage-credentials.mjs <scratch> --remove
 node test/real-cindy/guest.mjs <scratch> setup launch && node test/real-cindy/guest.mjs <scratch> ip
 node test/real-cindy/cdp.mjs <scratch> text            # then drive Cindy: skip login, install plugin/, ...
 ```
+
+The live catalog: before the scenarios, dump `tasks.models()` in the guest to `C:\out\models.jsonl`, one JSON row per line (on 0.1.135 a throwaway probe plugin
+did it). `build-record.mjs` keeps every row in `catalog.json` beside the record, so a later measurement against the real catalog does not depend on the scratch
+directory, which is deleted at the end of a run (the 0.1.135 record kept only the row counts, and its catalog is gone).
 
 Notes measured on Cindy 0.1.135:
 

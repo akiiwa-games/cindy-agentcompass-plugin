@@ -32,7 +32,7 @@ import {
 import {CASE_FILE, defaultCheckout, findCheckout} from '../scripts/default-checkout.mjs';
 import {VENDORED_SOURCES, sourceText, vendoredText} from '../scripts/vendor_engine.mjs';
 import {rankCandidates, selectBestRoute} from '../plugin/engine/allocator.mjs';
-import {ROUTES} from '../plugin/engine/catalog.mjs';
+import {DISPATCH_EFFORTS, ROUTES} from '../plugin/engine/catalog.mjs';
 import {FIVE_AXES} from '../plugin/engine/axis-scores.mjs';
 import {STICK_KEEP_MS, SessionContinuityStore, evaluateProviderContinuation} from '../plugin/engine/continuity.mjs';
 import {PROFILE_INTEGERS, READ_ONLY_REVIEW_QUESTION, WANTS_FAST_QUESTION} from '../plugin/engine/profiler.mjs';
@@ -451,12 +451,15 @@ test('profile fields reach the decision as stated; efforts are the ones a row of
   }
   const sparseNamed = routeWithProfile('Task text.', {}, sparseEffortCatalog, {constraintModel: 'gpt-6.1-sol:xhigh'});
   assert.equal(sparseNamed.route.bundle.effort, 'xhigh', 'a named effort the row offers is the one launched');
-  // An effort the row does not offer, and one the row offers but AgentCompass has no data for, are refused, never rounded to another.
-  for (const effort of ['high', 'minimal']) {
-    const refused = routeWithProfile('Task text.', {}, sparseEffortCatalog, {constraintModel: `gpt-6.1-sol:${effort}`});
-    assert.equal(refused.status, 'blocked', effort);
-    assert.equal(refused.route, undefined);
-  }
+  // An effort the row does not offer is refused, never rounded to another.
+  const refused = routeWithProfile('Task text.', {}, sparseEffortCatalog, {constraintModel: 'gpt-6.1-sol:high'});
+  assert.equal(refused.status, 'blocked');
+  assert.equal(refused.route, undefined);
+  // One the row offers but AgentCompass has no data for is a data gap: named, it starts at that effort with the gap in the warnings.
+  const gap = routeWithProfile('Task text.', {}, sparseEffortCatalog, {constraintModel: 'gpt-6.1-sol:minimal'});
+  assert.equal(gap.status, 'native');
+  assert.equal(gap.route.bundle.effort, 'minimal');
+  assert.ok(gap.decision.warnings.some(line => /data error: no Time\/Task for gpt-6\.1-sol at minimal/.test(line)), JSON.stringify(gap.decision.warnings));
 
   const multiSegmentPiCatalog = {models: [
     {route: {agentKind: 'pi', providerId: 'openrouter', model: 'openrouter/qwen/qwen3.8-max', effort: 'high', fastMode: false}, efforts: ['medium', 'high'], supportsFastMode: false},
@@ -464,6 +467,40 @@ test('profile fields reach the decision as stated; efforts are the ones a row of
   const multiSeg = routeWithProfile('Rename foo to bar in util.py.', {reasoning_depth: 1, code_complexity: 1}, multiSegmentPiCatalog, {constraintModel: 'openrouter/qwen/qwen3.8-max'});
   assert.equal(multiSeg.status, 'native', 'a multi-segment Pi model id stays the same string through the engine ids');
   assert.equal(multiSeg.route.bundle.model, 'openrouter/qwen/qwen3.8-max');
+});
+
+// Cindy launches the task, so the efforts a catalog row lists are the ones it runs at: the launch table the engine ships with its data
+// (`dispatch_efforts`) removes none of them, neither the whole row nor some of its efforts (PR #275 review).
+test('a catalog row runs at every effort it lists, whatever the shipped launch table holds', () => {
+  const tableOf = harness => DISPATCH_EFFORTS[harness];
+  // The table lists gpt-6-luna at high only on codex: a row offering medium alone is still routed, at medium.
+  assert.deepEqual(tableOf('codex')['gpt-6-luna'], ['high']);
+  const mediumOnly = {models: [{route: {agentKind: 'codex', providerId: 'xd', model: 'openai/gpt-6-luna', effort: 'medium', fastMode: false}, efforts: ['medium'], supportsFastMode: false}]};
+  const routed = routeWithProfile('Task text.', {}, mediumOnly);
+  assert.equal(routed.status, 'native', JSON.stringify(routed.decision?.excluded));
+  assert.equal(routed.route.bundle.effort, 'medium');
+  assert.ok(inCatalog(routed, mediumOnly));
+  // Every listed effort stays a candidate: naming each one starts it at that effort, on each harness of the 0.1.135 shape.
+  const listed = ['low', 'medium', 'high', 'xhigh', 'max'];
+  for (const agentKind of ['cc', 'codex', 'pi']) {
+    for (const model of ['openai/gpt-6-luna', 'anthropic/claude-haiku-5-5']) {
+      const catalog = {models: [{route: {agentKind, providerId: 'xd', model, effort: 'high', fastMode: false}, efforts: listed, supportsFastMode: false}]};
+      for (const effort of listed) {
+        const named = routeWithProfile('Task text.', {}, catalog, {constraintModel: `${leaf(model)}:${effort}`});
+        assert.equal(named.status, 'native', `${agentKind} ${model}@${effort}: ${JSON.stringify(named.decision?.excluded)}`);
+        assert.equal(named.route.bundle.effort, effort);
+        assert.ok(!(named.decision.excluded || []).some(line => /dispatch_efforts/.test(line)));
+      }
+    }
+  }
+});
+
+test('no_route says what a roll caller can do: roll takes only task and profile, so it does not tell the caller to name a model', () => {
+  const gapOnly = {models: [{route: {agentKind: 'pi', providerId: 'openai', model: 'chatgpt/some-model-nobody-scored', effort: 'high', fastMode: false}, efforts: ['high'], supportsFastMode: false}]};
+  const blocked = routeWithProfile('Task text.', {}, gapOnly);
+  assert.equal(blocked.decision.reason, 'no_route');
+  assert.doesNotMatch(blocked.error, /nam(e|ing) a model/i);
+  assert.match(blocked.error, /decision\.excluded/);
 });
 
 test('nothing runnable: an empty or foreign catalog is blocked, never guessed', () => {
@@ -1439,15 +1476,15 @@ test("the plugin reads nothing of Cindy's private app data and nothing under a C
 });
 
 // akiiwa-games/magpie-agentcompass-router at this commit, src/<source>.js. To update: run scripts/vendor_engine.mjs, then these digests.
-const MAGPIE_COMMIT = '35a7aea5b6bc4028bb78c460482b6d3ad8708948';
+const MAGPIE_COMMIT = '2ff86a04f1e5ddadddd77365ec2a03a704f8d15c';
 const MAGPIE_SHA256 = {
   'axis-scores': '6b409b771703a9fbea1ce31bff40f942510eff4afa0e5a3bb336baf897d93e00',
-  allocator: '555237281c319a95f78a4d16aca14883889f4bfb9de3ca684f461dbbe0fefa40',
-  'candidate-eval': '9db246a1dbdc968866a1cd023b7965807569061dde2b1212dbd495284f66bf8b',
+  allocator: '20b903b6b525fe9e324dc9f3a2d1b54bec7bfc29f9bb484774b26a31a1907fa0',
+  'candidate-eval': '39e43da30be8f1db0fdfe30196a0c55aef535b68cb71ba2018b7537c4f579348',
   'candidate-ranking': 'c2fb21010962d4145f4fc496864e27a3cbbbc69cf56ed8a383a867793d773537',
   catalog: '26557b1b37c0a3aac3f0eeecb980654cf5f63304910ae300ed15d6fcf2f7e041',
   continuity: 'cb5dd919cda85416f6e1379eb69f03b320110d6c937f82d3cb90da2c5a2d2e6a',
-  fleet: '93b9406e10cb6283a83986eb67d9d33701b3191ede641cd3a009e52aee5e24ce',
+  fleet: '8d856ba5db47966ce52e347b94b402b25da067618902aacba83b3b7be470eeae',
   plans: 'dc07135b26501a1cfe4d65cb471d13319070afa25c38fe16b6834f6dad04400a',
   profiler: '26439b1b2d7f79e3faef6eef03836dcfd9394922b21a27c6cd59d3d7f9275bc4',
   'quota-economy': '5ff630a436e65500c7e2699ea1d35dcaf0db8771b26c3d234e10f831e0b35dd9',

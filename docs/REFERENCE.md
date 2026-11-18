@@ -3,7 +3,7 @@
 What only this plugin has: its tools, two engines, profile contract, classifier, state files, safety boundary and tests. Scoring formulas, tie-breaks, quota
 pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.6.0/docs/technical-reference.md),
 [router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.6.0/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
-AgentCompass v0.6.0 plus `2844342` (a `needs_visual` task requires image input at every `tool_operation` level), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `35a7aea` (0.2.1).
+AgentCompass v0.6.0 plus `2844342` (a `needs_visual` task requires image input at every `tool_operation` level), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `2ff86a0` (0.2.2).
 
 ## Layout
 
@@ -86,9 +86,11 @@ receipt as `router.stdout.json`.
 
 ## Routing around the engine
 
-- **Native.** `selectBestRoute` scores every Claude, Codex and Pi row with each effort the row offers, from the profile; the best net score starts. Where one model at one effort is offered by both Pi and its native CLI at
+- **Native.** `selectBestRoute` scores every Claude, Codex and Pi row with each effort the row offers, from the profile; the best net score starts. The efforts a row offers are Cindy's own (the row's
+  `efforts`, else `route.effort`): Cindy launches the task, so the launch table the engine ships (`dispatch_efforts`, a record of what was verified when the data was released) removes none of them.
+  An offered effort the shipped data has no score for is a data gap (below), not a refusal. Where one model at one effort is offered by both Pi and its native CLI at
   the same score, the harness order of the work kind decides.
-- **Data gaps.** A row with missing category scores, an unpriced billed account or unknown capacity leaves automatic routing and is listed in `decision.excluded`; naming the model (`constraintModel` / `pinnedModel`,
+- **Data gaps.** A row with missing category scores or no Time/Task at its effort, an unpriced billed account or unknown capacity leaves automatic routing and is listed in `decision.excluded`; naming the model (`constraintModel` / `pinnedModel`,
   `constraintEffort` in `routeTask`) dispatches it with a `data error:` warning. The `roll` tool takes no such argument today.
 - **No quota.** The built-in engine reads no quota and no file of Cindy's or of any Codex home. A quota reading belongs to the account it was read from, and the catalog gives only a `providerId` per row: it cannot tell the
   user's own Codex sign-in from the Cindy AI gateway (on a signed-in Cindy 0.1.135 all 84 rows were `xd`; on 0.1.121 signed in to Codex only they were `openai`), so the local Codex log, which is the quota of the user's own

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.2
+
+- **A catalog row runs at every effort Cindy lists for it.** The engine used to intersect a row's `efforts` with the launch table shipped in its data (`dispatch_efforts`): a row
+  whose efforts the table did not list at all was out of automatic routing ("not in dispatch_efforts"), so `roll` could answer `blocked` for a route Cindy can run, and a row the
+  table listed narrowly was cut down to it (on Cindy 0.1.135, 12 rows offering low to max: gpt-5.6-luna, gpt-6-luna, gpt-6.1-terra and claude-haiku-5-5 on `cc`, `codex` and `pi`
+  were routed at high only). Cindy launches the task, so its list is the authority; the table, a record of what was verified when the data was released, removes none of it.
+  An offered effort the shipped data has no score for (no Time/Task, or no score in a demanded category, at that effort) leaves automatic routing with a `data error:` that names
+  the missing data. Engine re-vendored at Magpie `2ff86a0` (0.2.2), which removes the `not_dispatchable` flag; the data is unchanged (AgentCompass `2844342`).
+- The `no_route` answer no longer says that naming a model dispatches it: `roll` takes only `task` and `profile`. It says to do the task in the current session, or to make
+  another model available in Cindy and roll again.
+- The real-Cindy kit keeps the live catalog: `test/real-cindy/build-record.mjs` writes every `tasks.models()` row to `catalog.json` beside the record and refuses to build
+  without it.
+
 ## 0.4.1
 
 - The plugin no longer reads Cindy's `owners/*/ghost-errand-prefs.json` (Cindy's private app data), for any owner. A model changed on the plugin card is picked up by the next

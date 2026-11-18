@@ -24,8 +24,18 @@ function scrub(value) {
   return JSON.parse(t);
 }
 
-// The live catalog Cindy reported (written by the throwaway catalog probe), to check every route against.
+// The live catalog Cindy reported (`tasks.models()`, one row per line, written by the catalog probe), to check every route against.
+// It is kept next to the record as catalog.json: the record of 0.1.135 kept only counts, and its catalog was lost with the scratch.
 const catalog = (readText(join(scratch, 'out', 'models.jsonl')) || '').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+if (catalog.length === 0) throw new Error(`no catalog at ${join(scratch, 'out', 'models.jsonl')}: dump tasks.models() there before building the record`);
+const catalogSummary = {
+  source: 'tasks.models() in the guest, every row kept in catalog.json next to this record',
+  rows: catalog.length,
+  models: new Set(catalog.map((r) => r.route?.model)).size,
+  per_harness: catalog.reduce((acc, r) => ({ ...acc, [r.route?.agentKind]: (acc[r.route?.agentKind] || 0) + 1 }), {}),
+  providerIds: [...new Set(catalog.map((r) => r.route?.providerId))],
+  ...(spec.catalog_note ? { note: spec.catalog_note } : {}),
+};
 const inCatalog = (b) => catalog.some((r) => r.route.agentKind === b.agentKind && r.route.providerId === b.providerId && r.route.model === b.model
   && (r.efforts || [r.route.effort]).includes(b.effort) && (!b.fastMode || r.supportsFastMode));
 
@@ -61,7 +71,7 @@ const record = {
   record: 'Real Cindy acceptance of the Cindy plugin 0.4.0',
   note: 'Times are UTC. The model-run answers were pasted back by a Cindy agent; the receipts and router outputs under each operation are the plugin\'s own files and are the primary evidence. Names, addresses and ids of the account are redacted.',
   build: spec.build, install: readJson(join(scratch, 'out', 'install.json')), zero_config_probe: readJson(join(scratch, 'out', 'zero-config-probe.json')),
-  plugin: spec.plugin, account: spec.account, setup_gate: spec.setup_gate, catalog: spec.catalog_summary,
+  plugin: spec.plugin, account: spec.account, setup_gate: spec.setup_gate, catalog: catalogSummary,
   scenarios: spec.scenarios.map((s) => ({
     id: s.id, title: s.title, expectation: s.expectation, result: s.result, observation: s.observation ?? null,
     agent_model: s.agent_model ?? null,
@@ -74,14 +84,20 @@ const record = {
   findings: spec.findings, quota_attribution: spec.quota_attribution, classifications_spent: spec.classifications_spent,
 };
 
-const clean = scrub(record);
-const text = JSON.stringify(clean, null, 2);
-const bad = [];
-if ((text.match(EMAIL) || []).some((m) => m !== '<email>')) bad.push('an e-mail address');
-for (const w of redactWords) if (w && text.includes(w)) bad.push(`redacted word ${w.slice(0, 3)}…`);
-if (hostUser && text.toLowerCase().includes(hostUser)) bad.push('the host user name');
-if (/owners[\\/]+[0-9a-f]{20}/.test(text.replace(/owners[\\/]+<owner>/g, ''))) bad.push('an owner id');
-if (bad.length) throw new Error(`record is not clean: ${bad.join(', ')}`);
+// Both files are written redacted and scanned; neither is written unless both are clean.
+function cleanText(value, name) {
+  const text = JSON.stringify(scrub(value), null, 2);
+  const bad = [];
+  if ((text.match(EMAIL) || []).some((m) => m !== '<email>')) bad.push('an e-mail address');
+  for (const w of redactWords) if (w && text.includes(w)) bad.push(`redacted word ${w.slice(0, 3)}…`);
+  if (hostUser && text.toLowerCase().includes(hostUser)) bad.push('the host user name');
+  if (/owners[\\/]+[0-9a-f]{20}/.test(text.replace(/owners[\\/]+<owner>/g, ''))) bad.push('an owner id');
+  if (bad.length) throw new Error(`${name} is not clean: ${bad.join(', ')}`);
+  return text;
+}
+const text = cleanText(record, 'record');
+const catalogText = cleanText({ source: 'tasks.models()', product_version: spec.build?.product_version ?? null, models: catalog }, 'catalog');
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'acceptance.json'), text);
-process.stdout.write(`wrote ${join(outDir, 'acceptance.json')} (${text.length} bytes, ${clean.scenarios.length} scenarios)\n`);
+writeFileSync(join(outDir, 'catalog.json'), catalogText);
+process.stdout.write(`wrote ${join(outDir, 'acceptance.json')} (${text.length} bytes, ${record.scenarios.length} scenarios) and catalog.json (${catalog.length} rows)\n`);
