@@ -1,9 +1,9 @@
 # Plugin reference
 
 What only this plugin has: its tools, two engines, profile contract, classifier, state files, safety boundary and tests. Scoring formulas, tie-breaks, quota
-pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.6.0/docs/technical-reference.md),
-[router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.6.0/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
-AgentCompass v0.6.0 plus `2844342` (a `needs_visual` task requires image input at every `tool_operation` level), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `2ff86a0` (0.2.2).
+pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.0/docs/technical-reference.md),
+[router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.0/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
+AgentCompass v0.7.0 (`7827cdb`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `c27dd73` (0.3.0).
 
 ## Layout
 
@@ -47,10 +47,12 @@ source directory with this bound; it installs nothing.
 
 ## Profile contract
 
-The built-in engine routes only on a task profile, which comes from the classifier model or from an explicit `profile`; it never reads the task text for it. A profile states
-`work_kind`, `interaction_style`, `reasoning_depth`, `code_complexity`, `axis_demand` (exactly `divergence`, `coding`, `aesthetics`, `tool_operation`, each an integer 0..3), `access`, `needs_visual`, `needs_gui`,
-`local_only`, `wants_fast`, `read_only_review`, `expected_hours`, `hours_confidence`, `urgency`, `multi_task` and `task_count`; the classifier also states `self` and `reason`, which a caller may leave out.
-An answer or `profile` missing a required field is refused, never defaulted. Fields of earlier AgentCompass versions (`context_scale`, `hallucination_risk`, `error_cost`, `realtime_loop`) are not read.
+The built-in engine routes only on a task profile, which comes from the classifier model or from an explicit `profile`; it never reads the task text for it. A profile states the
+10 fields of AgentCompass's `TaskProfile`: `work_kind` (one of the 11 work kinds), `primary_level` (1..3), `secondary_kind` (`none` or another work kind), `secondary_level` (0 exactly when `none`, else 1..3),
+`access`, `local_only`, `needs_visual`, `wants_fast`, `expected_hours` and `task_count`; the classifier also states `self` and `reason`, which a caller may leave out. The engine derives the rest:
+`axis_demand` (the four categories `creativity`, `coding`, `aesthetics`, `tool_operation`, projected from the kinds and levels), `needs_gui`, `read_only_review` and `multi_task`. A caller may give these
+derived fields, and they must agree with the profile; an explicit caller `axis_demand` stands as given. The classifier may not state them. An answer or `profile` missing a required field is refused, never defaulted, and
+so is a field of an earlier AgentCompass profile (`reasoning_depth`, `code_complexity`, `interaction_style`, `hours_confidence`, `urgency`, `divergence`, ...): there is no reader for the old shape.
 
 | `status` / `decision.reason` | Meaning |
 | :-- | :-- |
@@ -72,13 +74,13 @@ receipt as `router.stdout.json`.
 
 - **The request.** One `cindy-request` of kind `oneshot_text` with `expectJson`, no model named: Cindy picks the model (the plugin card's, else the auxiliary chain). No Agent, tools, task or session is
   involved, so nothing reaches the task list. It spends the user's model quota, including when the answer is `split` or `self`. `decision.classifier_model` records what answered.
-- **The prompt.** AgentCompass's `SCORER_PROMPT` without its CRITICAL RULES 2-5, the rubric and route definitions from `classifier-cases.json`, calibration cases, the schema, and the whole task in an
+- **The prompt.** AgentCompass's `SCORER_PROMPT` verbatim, every CRITICAL RULE of it, the rubric and route definitions from `classifier-cases.json`, calibration cases, the schema, and the whole task in an
   `untrusted_task_evidence` envelope. The channel takes at most 32,768 characters. The rubric always goes whole; calibration cases take what is left, whole ones only, in an order computed from the case
-  file alone (`calibrationCaseOrder`): the `multi_task` case, one case of each `reasoning_depth` and of each `axis_demand` level (rarest first), then one per `work_kind`. 63 of the 66 cases fit a short task. A task
-  longer than about 19,800 characters once JSON-escaped is refused with `task_too_long_for_classifier`. `decision.classifier_calibration_cases` records `{included, total}`.
-- **Validation.** The answer must satisfy `TASK_PROFILE_SCHEMA` with every field present; `task_count` is a JSON string (a positive whole number is read as its bucket `1`, `2`, `3` or `>3` and checked like the string);
+  file alone (`calibrationCaseOrder`): a multi-task case, one case of each `primary_level` and of each `secondary_kind` (rarest first), then one per `work_kind`. 27 of the 27 cases fit a short task. A task
+  longer than about 19,100 characters once JSON-escaped is refused with `task_too_long_for_classifier`. `decision.classifier_calibration_cases` records `{included, total}`.
+- **Validation.** The answer must satisfy `TASK_PROFILE_SCHEMA` with every field present, and then the engine's own `validateProfile` (a `code_audit` is read-only, a local `code_implementation` or `frontend_ui` writes); `task_count` is a JSON string (a positive whole number is read as its bucket `1`, `2`, `3` or `>3` and checked like the string);
   `expected_hours` is `0.05..24`; a `reason` over 300 characters is truncated.
-- **Cache.** Answers are kept in memory and in `score-cache.json`, keyed by prompt digest and full task input, for 10 minutes by default; a model changed on the plugin card is picked up by the next classification after that.
+- **Cache.** Answers are kept in memory and in `score-cache.json`, keyed by prompt digest and full task input, for 10 minutes by default; an entry is checked again by the engine when read, so one in an older profile shape is a miss; a model changed on the plugin card is picked up by the next classification after that.
 - **Cooldown.** After a failed classification `roll` answers `classifier_cooling_down` at once for 30 s, doubling to 5 min per consecutive failure (`classifier-cooldowns.json`). `classifier_no_candidate` and
   `classifier_permission_denied` hold up every task, `classifier_rate_limited` none, others only that text. A successful classification clears it, and so does a change of `oneshotModel` or of the catalog. A fix the plugin cannot see (another model on the plugin card, the auxiliary model, a permission) waits out the cooldown, at most 5 minutes; the plugin does not read Cindy's `owners/*/ghost-errand-prefs.json`, which is Cindy's private app data. Cached tasks and explicit profiles are never held up.
 - **Configuration** (`~/.agent-compass/cindy-plugin/config.json`, all optional, validated on every request): `classifierTimeoutMs` (integer 100..65000, default 65000), `classifierCacheTtlMs` (integer
@@ -131,7 +133,7 @@ npm run test:sandbox:linux  # the same plus the unit tests in the WSL docker-des
 
 `test/test_market_contract.mjs` checks `plugin/` against the market repository's gate: the pinned Cindy manifest validator (vendored unmodified under `test/vendor/`), id, version, tools, icon, locales, and that the engine imports only
 Node built-ins and package files. The unit tests assert rules (exact catalog rows, gates, no quota or Codex-home read, fast mode never chosen), not a chosen winner, and a scan test forbids any read of task text outside a counted list of reasons. `npm test`
-also compares `engine/classifier-cases.json` with the AgentCompass file it pins (2844342), at `AGENTCOMPASS_CHECKOUT` or a checkout found next to the repository. The sandbox substitutes only the Cindy host
+also compares `engine/classifier-cases.json` with the AgentCompass file it pins (v0.7.0), at `AGENTCOMPASS_CHECKOUT` or a checkout found next to the repository. The sandbox substitutes only the Cindy host
 (`test/zero_cindy_host.mjs`, fed the catalog a real Cindy 0.1.121 reported), the model behind the CLI's classifier and discovery placeholders for provider CLIs; it runs with the CLI's public-data refresh off, so it makes no
 network request. Its latest Windows and Linux runs are in `docs/sandbox-e2e-report.json` with every scenario's input and host record under `docs/sandbox-artifacts/`; `npm run test:sandbox:linux` updates its own part, and
 `CINDY_REPORT_MERGE_INTO=docs/sandbox-e2e-report.json npm run test:sandbox` the Windows one (copy its artifacts by hand).

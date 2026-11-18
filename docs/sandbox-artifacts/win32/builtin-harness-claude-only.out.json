@@ -5,17 +5,9 @@
    "fixture": {
     "catalog": "claude-only",
     "classifierProfile": {
-     "work_kind": "debug_review",
-     "reasoning_depth": 3,
-     "code_complexity": 0,
-     "access": "read-only",
-     "read_only_review": true,
-     "axis_demand": {
-      "divergence": 1,
-      "coding": 2,
-      "aesthetics": 0,
-      "tool_operation": 1
-     }
+     "work_kind": "code_audit",
+     "primary_level": 3,
+     "access": "read-only"
     }
    }
   },
@@ -28,7 +20,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6",
+      "operation": "cee3abc7c3727c33a570e156469192fa82d3c67b",
       "taskId": "task-1",
       "runId": "run-1",
       "task_id": "task-1",
@@ -40,7 +32,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6"
+        "operation": "cee3abc7c3727c33a570e156469192fa82d3c67b"
        }
       }
      }
@@ -56,7 +48,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6",
+      "operation": "cee3abc7c3727c33a570e156469192fa82d3c67b",
       "taskId": "task-1",
       "runId": "run-1",
       "error": null,
@@ -71,7 +63,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6"
+        "operation": "cee3abc7c3727c33a570e156469192fa82d3c67b"
        }
       },
       "next_action": "No automatic callback. Call next_tool to collect this same run; stop requests scoped cancellation."
@@ -97,7 +89,7 @@
      "ok": true,
      "result": {
       "status": "completed",
-      "operation": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6",
+      "operation": "cee3abc7c3727c33a570e156469192fa82d3c67b",
       "taskId": "task-1",
       "runId": "run-1",
       "error": null,
@@ -108,14 +100,14 @@
       "final_result_summary": "[Worker final report] harness-claude-only",
       "summary_shortened": false,
       "full_result_artifacts": [
-       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6\\messages-c2572ef632bb5608.json",
-       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6\\messages-8a750281cb1b5d24.json"
+       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\cee3abc7c3727c33a570e156469192fa82d3c67b\\messages-d5d48030da5d05f0.json",
+       "<sandbox>\\home\\.agent-compass\\cindy-plugin\\cee3abc7c3727c33a570e156469192fa82d3c67b\\messages-8a750281cb1b5d24.json"
       ],
       "next_tool": {
        "ghost_id": "agentcompass",
        "tool": "cleanup",
        "args": {
-        "operation": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6"
+        "operation": "cee3abc7c3727c33a570e156469192fa82d3c67b"
        }
       },
       "next_action": "Read the exact output message/artifacts. Cleanup archives when supported, otherwise gives the confirmed task ID for manual archiving in Cindy."
@@ -132,7 +124,7 @@
      "ok": true,
      "result": {
       "status": "cleaned",
-      "operation": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6",
+      "operation": "cee3abc7c3727c33a570e156469192fa82d3c67b",
       "taskId": "task-1",
       "task_id": "task-1"
      }
@@ -152,12 +144,12 @@
   },
   {
    "name": "create",
-   "requestKey": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6:create",
+   "requestKey": "cee3abc7c3727c33a570e156469192fa82d3c67b:create",
    "route": {
     "agentKind": "cc",
     "providerId": "anthropic",
     "model": "claude-opus-5-5",
-    "effort": "medium",
+    "effort": "high",
     "fastMode": false
    },
    "permissionMode": "bypassPermissions"
@@ -166,7 +158,7 @@
    "name": "send",
    "taskId": "task-1",
    "expectedRevision": 1,
-   "requestKey": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6:send",
+   "requestKey": "cee3abc7c3727c33a570e156469192fa82d3c67b:send",
    "chars": 436
   },
   {
@@ -210,7 +202,7 @@
  "oneshotCalls": [
   {
    "kind": "oneshot_text",
-   "chars": 32409,
+   "chars": 21202,
    "expectJson": true,
    "callId": "call-1"
   }
@@ -237,12 +229,12 @@
   {
    "runId": "run-1",
    "file": "<sandbox>\\report\\cindy\\cindy-sent-run-1.txt",
-   "sha256": "c819253da04971dfd41f49000ccd5ac089e9ddb1b7fe2ace77c9abcd7debed43",
+   "sha256": "a9fcedb99a81d47fb4ec506e409015082753871428228cd51a3b7842bff18bf9",
    "chars": 436
   }
  ],
  "prepared": {
-  "operation": "79e2ef87c6ca95d2de9c71bfa9e29adb61f1a5c6",
+  "operation": "cee3abc7c3727c33a570e156469192fa82d3c67b",
   "parent": "cindy-session-1",
   "state": "prepared",
   "engine": "builtin",
@@ -256,42 +248,40 @@
      "account": "anthropic",
      "providerId": "anthropic",
      "model": "claude-opus-5-5",
-     "effort": "medium",
+     "effort": "high",
      "fast": false,
      "modeId": "bypassPermissions"
     }
    },
    "decision": {
-    "work_kind": "debug_review",
+    "work_kind": "code_audit",
     "difficulty": "coupled",
     "axis_demand": {
-     "divergence": 1,
-     "coding": 2,
+     "creativity": 1,
+     "coding": 3,
      "aesthetics": 0,
-     "tool_operation": 1
+     "tool_operation": 0
     },
     "profile": {
-     "work_kind": "debug_review",
-     "reasoning_depth": 3,
-     "code_complexity": 0,
-     "needs_visual": false,
-     "needs_gui": false,
+     "work_kind": "code_audit",
+     "primary_level": 3,
+     "secondary_kind": "none",
+     "secondary_level": 0,
      "local_only": true,
+     "needs_visual": false,
      "wants_fast": false,
+     "needs_gui": false,
      "read_only_review": true,
      "access": "read-only",
      "expected_hours": 0.5,
-     "hours_confidence": "medium",
-     "urgency": "normal",
-     "interaction_style": "engineering",
      "reason": "fixture classification from fake Cindy host model",
-     "multi_task": false,
      "task_count": "1",
+     "multi_task": false,
      "axis_demand": {
-      "divergence": 1,
-      "coding": 2,
+      "creativity": 1,
+      "coding": 3,
       "aesthetics": 0,
-      "tool_operation": 1
+      "tool_operation": 0
      },
      "self": false
     },
@@ -299,25 +289,25 @@
     "classifier_model": "fixture-quick-text",
     "read_only_review": true,
     "classifier_calibration_cases": {
-     "included": 63,
-     "total": 66
+     "included": 27,
+     "total": 27
     },
     "canonical_model": "claude-opus-5-5",
-    "score": 0.8220000000000001,
+    "score": 2.003,
     "components": {
      "duration_source": "aa",
-     "duration_multiplier": 0.7422,
-     "divergence": -0.2153,
-     "coding": -0.3709,
-     "aesthetics": -0.237,
-     "tool_operation": -0.125,
-     "share_divergence": 0.9351,
-     "share_coding": 0.8672,
-     "share_aesthetics": 0.9181,
-     "share_tool_operation": 0.9562,
-     "five_axis_level": -0.319,
+     "duration_multiplier": 1,
+     "creativity": 0,
+     "coding": 0,
+     "aesthetics": 0,
+     "tool_operation": 0,
+     "share_creativity": 1,
+     "share_coding": 1,
+     "share_aesthetics": 0.9602,
+     "share_tool_operation": 0.9671,
+     "five_axis_level": 0,
      "five_axis_shortfall": 0,
-     "fit": 0.822,
+     "fit": 2.003,
      "continuity": 0,
      "opportunity_cost": 0,
      "quota_price": 0,
@@ -333,26 +323,10 @@
      {
       "agentKind": "cc",
       "providerId": "anthropic",
-      "model": "claude-sonnet-5-5",
-      "effort": "high",
-      "fast": false,
-      "score": 0.8220000000000001
-     },
-     {
-      "agentKind": "cc",
-      "providerId": "anthropic",
-      "model": "claude-opus-5-5",
-      "effort": "high",
-      "fast": false,
-      "score": 0.8220000000000001
-     },
-     {
-      "agentKind": "cc",
-      "providerId": "anthropic",
       "model": "claude-opus-5-5",
       "effort": "max",
       "fast": false,
-      "score": 0.8220000000000001
+      "score": 2.003
      },
      {
       "agentKind": "cc",
@@ -360,7 +334,23 @@
       "model": "claude-sonnet-5-5",
       "effort": "max",
       "fast": false,
-      "score": 0.8220000000000001
+      "score": 2.003
+     },
+     {
+      "agentKind": "cc",
+      "providerId": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "fast": false,
+      "score": 1.807
+     },
+     {
+      "agentKind": "cc",
+      "providerId": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "fast": false,
+      "score": 1.327
      }
     ]
    }
@@ -371,11 +361,11 @@
    "account": "anthropic",
    "providerId": "anthropic",
    "model": "claude-opus-5-5",
-   "effort": "medium",
+   "effort": "high",
    "fast": false,
    "modeId": "bypassPermissions"
   },
-  "prompt": "Review the diff in src/auth for security regressions and subtle bugs (read-only review). [claude only-1794994078763]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+  "prompt": "Review the diff in src/auth for security regressions and subtle bugs (read-only review). [claude only-1795000709301]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
   "directory": "<sandbox>\\work dir",
   "mappings": [],
   "attempts": 1
@@ -390,7 +380,7 @@
     "agentKind": "cc",
     "providerId": "anthropic",
     "model": "claude-opus-5-5",
-    "effort": "medium",
+    "effort": "high",
     "fastMode": false
    },
    "permissionMode": "bypassPermissions",
@@ -409,10 +399,10 @@
     "agentKind": "cc",
     "providerId": "anthropic",
     "model": "claude-opus-5-5",
-    "effort": "medium",
+    "effort": "high",
     "fastMode": false
    },
-   "inputText": "Review the diff in src/auth for security regressions and subtle bugs (read-only review). [claude only-1794994078763]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+   "inputText": "Review the diff in src/auth for security regressions and subtle bugs (read-only review). [claude only-1795000709301]\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
    "outputMessageId": "out-final"
   }
  ],

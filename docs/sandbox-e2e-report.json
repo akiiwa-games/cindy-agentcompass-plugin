@@ -4,7 +4,7 @@
   "linux": {
    "kind": "cindy-agentcompass-plugin sandbox e2e",
    "label": "linux",
-   "started_at": "2026-11-18T09:28:47.720Z",
+   "started_at": "2026-11-18T11:19:16.264Z",
    "operations": [
     {
      "name": "isolation",
@@ -33,7 +33,7 @@
      "intent": "the plugin boundary, the real worker.cjs bridge, the build script and the hotfix refusals, run inside this sandbox",
      "checks": [
       {
-       "name": "node --test: 127 passed, 0 failed",
+       "name": "node --test: 128 passed, 0 failed",
        "ok": true
       },
       {
@@ -443,7 +443,7 @@
      "intent": "an edit, an exploration and a review on the full catalog, then a catalog of one harness only (Pi, Claude): the route is always an exact catalog row of a Cindy harness with its launcher mode, through to cleanup",
      "checks": [
       {
-       "name": "edit: the built-in engine chose codex (gpt-6.1-terra/medium), with the launcher mode of that harness",
+       "name": "edit: the built-in engine chose codex (gpt-6.1-terra/low), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -451,7 +451,7 @@
        "ok": true
       },
       {
-       "name": "exploration: the built-in engine chose cc (claude-opus-5-5/low), with the launcher mode of that harness",
+       "name": "exploration: the built-in engine chose pi (chatgpt/gpt-6-sol/high), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -459,7 +459,7 @@
        "ok": true
       },
       {
-       "name": "review: the built-in engine chose codex (gpt-6.1-terra/medium), with the launcher mode of that harness",
+       "name": "review: the built-in engine chose cc (claude-opus-5-5/high), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -467,7 +467,7 @@
        "ok": true
       },
       {
-       "name": "pi only: the built-in engine chose pi (chatgpt/gpt-6.1-sol/high), the only harness the catalog has, with the launcher mode of that harness",
+       "name": "pi only: the built-in engine chose pi (chatgpt/gpt-6-sol/high), the only harness the catalog has, with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -475,7 +475,7 @@
        "ok": true
       },
       {
-       "name": "claude only: the built-in engine chose cc (claude-opus-5-5/medium), the only harness the catalog has, with the launcher mode of that harness",
+       "name": "claude only: the built-in engine chose cc (claude-opus-5-5/high), the only harness the catalog has, with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -601,7 +601,7 @@
      "intent": "Claude (router.json build, deep and review profiles) and Pi (CLI opt-in) reach exact catalog routes with Cindy bypassPermissions; the other harnesses are signed out so the router has only that one to choose; codex is the first operation",
      "checks": [
       {
-       "name": "claude-deep: with only Claude signed in the router chose the claude harness (claude-opus-5-5/xhigh) and the plugin made bypassPermissions explicit",
+       "name": "claude-deep: with only Claude signed in the router chose the claude harness (claude-opus-5-5/high) and the plugin made bypassPermissions explicit",
        "ok": true
       },
       {
@@ -609,7 +609,7 @@
        "ok": true
       },
       {
-       "name": "claude-review: with only Claude signed in the router chose the claude harness (claude-sonnet-5-5/medium) and the plugin made bypassPermissions explicit",
+       "name": "claude-review: with only Claude signed in the router chose the claude harness (claude-opus-5-5/high) and the plugin made bypassPermissions explicit",
        "ok": true
       },
       {
@@ -617,7 +617,7 @@
        "ok": true
       },
       {
-       "name": "explore: with Claude signed out the router routed the ChatGPT subscription: the pi harness (gpt-6.1-sol/high) with its launcher mode",
+       "name": "explore: with Claude signed out the router routed the ChatGPT subscription: the pi harness (gpt-6.1-sol/medium) with its launcher mode",
        "ok": true
       },
       {
@@ -657,14 +657,14 @@
     "os_release": "6.18.40.1-microsoft-standard-WSL2",
     "node": "v24.22.2",
     "python": "3.12.16",
-    "agentcompass_version": "0.6.0",
+    "agentcompass_version": "0.7.0",
     "agentcompass_checkout": "<agentcompass-checkout>",
     "sandbox_root": "<sandbox>",
-    "scorer": "http://127.0.0.1:36575/v1"
+    "scorer": "http://127.0.0.1:34343/v1"
    },
    "unit_tests": {
     "node": {
-     "pass": 127,
+     "pass": 128,
      "fail": 0
     },
     "python": {
@@ -674,7 +674,7 @@
    },
    "market": {
     "id": "agentcompass",
-    "version": "0.4.2",
+    "version": "0.5.0",
     "icon": {
      "bytes": 5217,
      "px": 256
@@ -686,7 +686,7 @@
      "ko"
     ]
    },
-   "finished_at": "2026-11-18T09:29:20.033Z",
+   "finished_at": "2026-11-18T11:19:56.745Z",
    "summary": {
     "operations": 28,
     "checks": 119,
@@ -698,7 +698,7 @@
   "win32": {
    "kind": "cindy-agentcompass-plugin sandbox e2e",
    "label": "win32",
-   "started_at": "2026-11-18T09:27:10.434Z",
+   "started_at": "2026-11-18T11:17:37.245Z",
    "operations": [
     {
      "name": "isolation",
@@ -727,7 +727,7 @@
      "intent": "the plugin boundary, the real worker.cjs bridge, the build script and the hotfix refusals, run inside this sandbox",
      "checks": [
       {
-       "name": "node --test: 127 passed, 0 failed",
+       "name": "node --test: 128 passed, 0 failed",
        "ok": true
       },
       {
@@ -1137,7 +1137,7 @@
      "intent": "an edit, an exploration and a review on the full catalog, then a catalog of one harness only (Pi, Claude): the route is always an exact catalog row of a Cindy harness with its launcher mode, through to cleanup",
      "checks": [
       {
-       "name": "edit: the built-in engine chose codex (gpt-6.1-terra/medium), with the launcher mode of that harness",
+       "name": "edit: the built-in engine chose codex (gpt-6.1-terra/low), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1145,7 +1145,7 @@
        "ok": true
       },
       {
-       "name": "exploration: the built-in engine chose cc (claude-opus-5-5/low), with the launcher mode of that harness",
+       "name": "exploration: the built-in engine chose pi (chatgpt/gpt-6-sol/high), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1153,7 +1153,7 @@
        "ok": true
       },
       {
-       "name": "review: the built-in engine chose codex (gpt-6.1-terra/medium), with the launcher mode of that harness",
+       "name": "review: the built-in engine chose cc (claude-opus-5-5/high), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1161,7 +1161,7 @@
        "ok": true
       },
       {
-       "name": "pi only: the built-in engine chose pi (chatgpt/gpt-6.1-sol/high), the only harness the catalog has, with the launcher mode of that harness",
+       "name": "pi only: the built-in engine chose pi (chatgpt/gpt-6-sol/high), the only harness the catalog has, with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1169,7 +1169,7 @@
        "ok": true
       },
       {
-       "name": "claude only: the built-in engine chose cc (claude-opus-5-5/medium), the only harness the catalog has, with the launcher mode of that harness",
+       "name": "claude only: the built-in engine chose cc (claude-opus-5-5/high), the only harness the catalog has, with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1295,7 +1295,7 @@
      "intent": "Claude (router.json build, deep and review profiles) and Pi (CLI opt-in) reach exact catalog routes with Cindy bypassPermissions; the other harnesses are signed out so the router has only that one to choose; codex is the first operation",
      "checks": [
       {
-       "name": "claude-deep: with only Claude signed in the router chose the claude harness (claude-opus-5-5/xhigh) and the plugin made bypassPermissions explicit",
+       "name": "claude-deep: with only Claude signed in the router chose the claude harness (claude-opus-5-5/high) and the plugin made bypassPermissions explicit",
        "ok": true
       },
       {
@@ -1303,7 +1303,7 @@
        "ok": true
       },
       {
-       "name": "claude-review: with only Claude signed in the router chose the claude harness (claude-sonnet-5-5/medium) and the plugin made bypassPermissions explicit",
+       "name": "claude-review: with only Claude signed in the router chose the claude harness (claude-opus-5-5/high) and the plugin made bypassPermissions explicit",
        "ok": true
       },
       {
@@ -1311,7 +1311,7 @@
        "ok": true
       },
       {
-       "name": "explore: with Claude signed out the router routed the ChatGPT subscription: the pi harness (gpt-6.1-sol/high) with its launcher mode",
+       "name": "explore: with Claude signed out the router routed the ChatGPT subscription: the pi harness (gpt-6.1-sol/medium) with its launcher mode",
        "ok": true
       },
       {
@@ -1351,14 +1351,14 @@
     "os_release": "10.0.26100",
     "node": "v24.12.0",
     "python": "3.13.7",
-    "agentcompass_version": "0.6.0",
+    "agentcompass_version": "0.7.0",
     "agentcompass_checkout": "<agentcompass-checkout>",
     "sandbox_root": "<sandbox>",
-    "scorer": "http://127.0.0.1:63359/v1"
+    "scorer": "http://127.0.0.1:58355/v1"
    },
    "unit_tests": {
     "node": {
-     "pass": 127,
+     "pass": 128,
      "fail": 0
     },
     "python": {
@@ -1368,7 +1368,7 @@
    },
    "market": {
     "id": "agentcompass",
-    "version": "0.4.2",
+    "version": "0.5.0",
     "icon": {
      "bytes": 5217,
      "px": 256
@@ -1380,7 +1380,7 @@
      "ko"
     ]
    },
-   "finished_at": "2026-11-18T09:28:17.235Z",
+   "finished_at": "2026-11-18T11:18:50.209Z",
    "summary": {
     "operations": 28,
     "checks": 119,

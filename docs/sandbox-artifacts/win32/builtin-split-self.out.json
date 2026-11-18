@@ -6,12 +6,10 @@
     "catalog": "real",
     "classifierProfiles": [
      {
-      "multi_task": true,
       "task_count": "2",
       "reason": "two independent tasks"
      },
      {
-      "multi_task": true,
       "task_count": "3",
       "reason": "three independent tasks"
      },
@@ -39,24 +37,22 @@
       "task_count": "2",
       "reason": "two independent tasks",
       "profile": {
-       "work_kind": "general_implementation",
-       "reasoning_depth": 2,
-       "code_complexity": 2,
-       "needs_visual": false,
-       "needs_gui": false,
+       "work_kind": "code_implementation",
+       "primary_level": 2,
+       "secondary_kind": "none",
+       "secondary_level": 0,
        "local_only": true,
+       "needs_visual": false,
        "wants_fast": false,
+       "needs_gui": false,
        "read_only_review": false,
        "access": "write",
        "expected_hours": 0.5,
-       "hours_confidence": "medium",
-       "urgency": "normal",
-       "interaction_style": "engineering",
        "reason": "two independent tasks",
-       "multi_task": true,
        "task_count": "2",
+       "multi_task": true,
        "axis_demand": {
-        "divergence": 1,
+        "creativity": 1,
         "coding": 2,
         "aesthetics": 0,
         "tool_operation": 1
@@ -68,24 +64,22 @@
       "read_only_review": false,
       "decision": {
        "profile": {
-        "work_kind": "general_implementation",
-        "reasoning_depth": 2,
-        "code_complexity": 2,
-        "needs_visual": false,
-        "needs_gui": false,
+        "work_kind": "code_implementation",
+        "primary_level": 2,
+        "secondary_kind": "none",
+        "secondary_level": 0,
         "local_only": true,
+        "needs_visual": false,
         "wants_fast": false,
+        "needs_gui": false,
         "read_only_review": false,
         "access": "write",
         "expected_hours": 0.5,
-        "hours_confidence": "medium",
-        "urgency": "normal",
-        "interaction_style": "engineering",
         "reason": "two independent tasks",
-        "multi_task": true,
         "task_count": "2",
+        "multi_task": true,
         "axis_demand": {
-         "divergence": 1,
+         "creativity": 1,
          "coding": 2,
          "aesthetics": 0,
          "tool_operation": 1
@@ -96,8 +90,8 @@
        "classifier_model": "fixture-quick-text",
        "read_only_review": false,
        "classifier_calibration_cases": {
-        "included": 63,
-        "total": 66
+        "included": 27,
+        "total": 27
        }
       },
       "next_action": "This assignment holds several independent deliverables. Split it and roll each task separately; nothing was started."
@@ -118,24 +112,22 @@
       "task_count": "3",
       "reason": "three independent tasks",
       "profile": {
-       "work_kind": "general_implementation",
-       "reasoning_depth": 2,
-       "code_complexity": 2,
-       "needs_visual": false,
-       "needs_gui": false,
+       "work_kind": "code_implementation",
+       "primary_level": 2,
+       "secondary_kind": "none",
+       "secondary_level": 0,
        "local_only": true,
+       "needs_visual": false,
        "wants_fast": false,
+       "needs_gui": false,
        "read_only_review": false,
        "access": "write",
        "expected_hours": 0.5,
-       "hours_confidence": "medium",
-       "urgency": "normal",
-       "interaction_style": "engineering",
        "reason": "three independent tasks",
-       "multi_task": true,
        "task_count": "3",
+       "multi_task": true,
        "axis_demand": {
-        "divergence": 1,
+        "creativity": 1,
         "coding": 2,
         "aesthetics": 0,
         "tool_operation": 1
@@ -147,24 +139,22 @@
       "read_only_review": false,
       "decision": {
        "profile": {
-        "work_kind": "general_implementation",
-        "reasoning_depth": 2,
-        "code_complexity": 2,
-        "needs_visual": false,
-        "needs_gui": false,
+        "work_kind": "code_implementation",
+        "primary_level": 2,
+        "secondary_kind": "none",
+        "secondary_level": 0,
         "local_only": true,
+        "needs_visual": false,
         "wants_fast": false,
+        "needs_gui": false,
         "read_only_review": false,
         "access": "write",
         "expected_hours": 0.5,
-        "hours_confidence": "medium",
-        "urgency": "normal",
-        "interaction_style": "engineering",
         "reason": "three independent tasks",
-        "multi_task": true,
         "task_count": "3",
+        "multi_task": true,
         "axis_demand": {
-         "divergence": 1,
+         "creativity": 1,
          "coding": 2,
          "aesthetics": 0,
          "tool_operation": 1
@@ -175,8 +165,8 @@
        "classifier_model": "fixture-quick-text",
        "read_only_review": false,
        "classifier_calibration_cases": {
-        "included": 63,
-        "total": 66
+        "included": 27,
+        "total": 27
        }
       },
       "next_action": "This assignment holds several independent deliverables. Split it and roll each task separately; nothing was started."
@@ -196,24 +186,22 @@
       "engine": "builtin",
       "reason": "conceptual question for current session",
       "profile": {
-       "work_kind": "general_implementation",
-       "reasoning_depth": 2,
-       "code_complexity": 2,
-       "needs_visual": false,
-       "needs_gui": false,
+       "work_kind": "code_implementation",
+       "primary_level": 2,
+       "secondary_kind": "none",
+       "secondary_level": 0,
        "local_only": true,
+       "needs_visual": false,
        "wants_fast": false,
+       "needs_gui": false,
        "read_only_review": false,
        "access": "write",
        "expected_hours": 0.5,
-       "hours_confidence": "medium",
-       "urgency": "normal",
-       "interaction_style": "engineering",
        "reason": "conceptual question for current session",
-       "multi_task": false,
        "task_count": "1",
+       "multi_task": false,
        "axis_demand": {
-        "divergence": 1,
+        "creativity": 1,
         "coding": 2,
         "aesthetics": 0,
         "tool_operation": 1
@@ -225,24 +213,22 @@
       "read_only_review": false,
       "decision": {
        "profile": {
-        "work_kind": "general_implementation",
-        "reasoning_depth": 2,
-        "code_complexity": 2,
-        "needs_visual": false,
-        "needs_gui": false,
+        "work_kind": "code_implementation",
+        "primary_level": 2,
+        "secondary_kind": "none",
+        "secondary_level": 0,
         "local_only": true,
+        "needs_visual": false,
         "wants_fast": false,
+        "needs_gui": false,
         "read_only_review": false,
         "access": "write",
         "expected_hours": 0.5,
-        "hours_confidence": "medium",
-        "urgency": "normal",
-        "interaction_style": "engineering",
         "reason": "conceptual question for current session",
-        "multi_task": false,
         "task_count": "1",
+        "multi_task": false,
         "axis_demand": {
-         "divergence": 1,
+         "creativity": 1,
          "coding": 2,
          "aesthetics": 0,
          "tool_operation": 1
@@ -253,8 +239,8 @@
        "classifier_model": "fixture-quick-text",
        "read_only_review": false,
        "classifier_calibration_cases": {
-        "included": 63,
-        "total": 66
+        "included": 27,
+        "total": 27
        }
       },
       "next_action": "Do this in the current session; no Cindy task was started."
@@ -274,24 +260,22 @@
       "engine": "builtin",
       "reason": "explicitly requested direct answer in current session",
       "profile": {
-       "work_kind": "general_implementation",
-       "reasoning_depth": 2,
-       "code_complexity": 2,
-       "needs_visual": false,
-       "needs_gui": false,
+       "work_kind": "code_implementation",
+       "primary_level": 2,
+       "secondary_kind": "none",
+       "secondary_level": 0,
        "local_only": true,
+       "needs_visual": false,
        "wants_fast": false,
+       "needs_gui": false,
        "read_only_review": false,
        "access": "write",
        "expected_hours": 0.5,
-       "hours_confidence": "medium",
-       "urgency": "normal",
-       "interaction_style": "engineering",
        "reason": "explicitly requested direct answer in current session",
-       "multi_task": false,
        "task_count": "1",
+       "multi_task": false,
        "axis_demand": {
-        "divergence": 1,
+        "creativity": 1,
         "coding": 2,
         "aesthetics": 0,
         "tool_operation": 1
@@ -303,24 +287,22 @@
       "read_only_review": false,
       "decision": {
        "profile": {
-        "work_kind": "general_implementation",
-        "reasoning_depth": 2,
-        "code_complexity": 2,
-        "needs_visual": false,
-        "needs_gui": false,
+        "work_kind": "code_implementation",
+        "primary_level": 2,
+        "secondary_kind": "none",
+        "secondary_level": 0,
         "local_only": true,
+        "needs_visual": false,
         "wants_fast": false,
+        "needs_gui": false,
         "read_only_review": false,
         "access": "write",
         "expected_hours": 0.5,
-        "hours_confidence": "medium",
-        "urgency": "normal",
-        "interaction_style": "engineering",
         "reason": "explicitly requested direct answer in current session",
-        "multi_task": false,
         "task_count": "1",
+        "multi_task": false,
         "axis_demand": {
-         "divergence": 1,
+         "creativity": 1,
          "coding": 2,
          "aesthetics": 0,
          "tool_operation": 1
@@ -331,8 +313,8 @@
        "classifier_model": "fixture-quick-text",
        "read_only_review": false,
        "classifier_calibration_cases": {
-        "included": 63,
-        "total": 66
+        "included": 27,
+        "total": 27
        }
       },
       "next_action": "Do this in the current session; no Cindy task was started."
@@ -370,25 +352,25 @@
  "oneshotCalls": [
   {
    "kind": "oneshot_text",
-   "chars": 32408,
+   "chars": 21201,
    "expectJson": true,
    "callId": "call-1"
   },
   {
    "kind": "oneshot_text",
-   "chars": 32358,
+   "chars": 21151,
    "expectJson": true,
    "callId": "call-2"
   },
   {
    "kind": "oneshot_text",
-   "chars": 32348,
+   "chars": 21141,
    "expectJson": true,
    "callId": "call-3"
   },
   {
    "kind": "oneshot_text",
-   "chars": 32315,
+   "chars": 21108,
    "expectJson": true,
    "callId": "call-4"
   }

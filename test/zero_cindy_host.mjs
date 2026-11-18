@@ -58,24 +58,19 @@ const host = {
 const log = (name, detail) => host.calls.push({ name, ...detail });
 const publicRun = run => { if (!run) return run; const { inputText, outputText, ...rest } = run; return rest; };
 const ALL_OPS = ['models', 'create', 'send', 'get', 'getRun', 'listRuns', 'readMessages', 'cancel', 'archive'];
+// A v0.7.0 profile as the model answers it: AgentCompass's 10 fields, then self and reason.
 const DEFAULT_CLASSIFIER_PROFILE = {
-  work_kind: 'general_implementation',
-  interaction_style: 'engineering',
-  reasoning_depth: 2,
-  code_complexity: 2,
+  work_kind: 'code_implementation',
+  primary_level: 2,
+  secondary_kind: 'none',
+  secondary_level: 0,
   access: 'write',
-  axis_demand: {divergence: 1, coding: 2, aesthetics: 0, tool_operation: 1},
-  needs_visual: false,
-  needs_gui: false,
   local_only: true,
+  needs_visual: false,
+  wants_fast: false,
   expected_hours: 0.5,
-  hours_confidence: 'medium',
-  urgency: 'normal',
-  multi_task: false,
   task_count: '1',
   self: false,
-  wants_fast: false,
-  read_only_review: false,
   reason: 'fixture classification from fake Cindy host model',
 };
 

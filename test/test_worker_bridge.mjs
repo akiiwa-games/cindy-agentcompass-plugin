@@ -8,6 +8,7 @@ import test from 'node:test';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {BASE_TASK, KEYWORD_CORPUS} from './task_text_corpus.mjs';
+const CASE_COUNT = JSON.parse(fs.readFileSync(new URL('../plugin/engine/classifier-cases.json', import.meta.url), 'utf8')).calibration_cases.length;
 
 const PLUGIN = new URL('../plugin/', import.meta.url);
 const CATALOG = JSON.parse(fs.readFileSync(new URL('./fixtures/cindy-0.1.121-catalog.json', import.meta.url), 'utf8'));
@@ -83,24 +84,19 @@ function rpc(p, requests, env = {}) {
 }
 const prepare = (p, task, id = 1, catalog = CATALOG, extra = {}) => ({id, method: 'prepare', params: {task, catalog, context: ctx(p.root), ...extra}});
 const receipts = p => fs.existsSync(p.state) ? fs.readdirSync(p.state, {recursive: true}).filter(f => String(f).endsWith('receipt.json')) : [];
+// A v0.7.0 profile as the model answers it: AgentCompass's 10 fields, then self and reason; the engine derives the rest.
 const makeProfile = (overrides = {}) => ({
-  work_kind: 'general_implementation',
-  interaction_style: 'engineering',
-  reasoning_depth: 2,
-  code_complexity: 1,
+  work_kind: 'code_implementation',
+  primary_level: 2,
+  secondary_kind: 'none',
+  secondary_level: 0,
   access: 'write',
-  axis_demand: {divergence: 1, coding: 1, aesthetics: 0, tool_operation: 1},
-  needs_visual: false,
-  needs_gui: false,
   local_only: true,
+  needs_visual: false,
+  wants_fast: false,
   expected_hours: 0.5,
-  hours_confidence: 'medium',
-  urgency: 'normal',
-  multi_task: false,
   task_count: '1',
   self: false,
-  wants_fast: false,
-  read_only_review: false,
   reason: 'classified by built-in classifier',
   ...overrides,
 });
@@ -153,8 +149,8 @@ test('zero configuration: the built-in engine routes over the catalog Cindy pass
   assert.equal(reply.result.engine, 'builtin');
   assert.equal(reply.result.router.decision.profile_source, 'classifier');
   assert.equal(reply.result.router.decision.classifier_model, QUICK_MODEL);
-  assert.equal(reply.result.router.decision.classifier_calibration_cases.total, 66);
-  assert.ok(reply.result.router.decision.classifier_calibration_cases.included >= 60, JSON.stringify(reply.result.router.decision.classifier_calibration_cases));
+  // A short task keeps every case of the shipped file.
+  assert.deepEqual(reply.result.router.decision.classifier_calibration_cases, {included: CASE_COUNT, total: CASE_COUNT});
   assert.equal(reply.result.router.decision.wants_fast, true);
   // A second session rolling the identical task text hits score-cache.json directly without a second classification step.
   const [cachedReply] = rpc(p, [{
@@ -229,10 +225,10 @@ test('built-in split, self and Pi for exploration; fast mode is never chosen, an
   fs.mkdirSync(owner, {recursive: true});
   fs.writeFileSync(path.join(owner, 'ghost-errand-prefs.json'), JSON.stringify({errand: {agentcompass: {model: 'bad-model', agentKind: 'codex'}}}));
   const replies = rpc(p, [
-    prepare(p, 'Two independent tasks:\n1. Add a dark theme to the settings page.\n2. Fix the CSV export encoding bug in report.py.', 1, CATALOG, withProfile({multi_task: true, task_count: '2'})),
+    prepare(p, 'Two independent tasks:\n1. Add a dark theme to the settings page.\n2. Fix the CSV export encoding bug in report.py.', 1, CATALOG, withProfile({task_count: '2'})),
     prepare(p, 'What is the difference between a mutex and a semaphore?', 2, CATALOG, withProfile({self: true})),
-    prepare(p, 'Investigate why the login request fails: trace it through logs/ and the auth module and report the findings only.', 3, CATALOG, withProfile({work_kind: 'exploration_analysis', interaction_style: 'exploration', code_complexity: 0})),
-    prepare(p, 'Use fast mode: rename the helper foo to bar in util.py and update its two callers.', 4, CATALOG, withProfile({work_kind: 'general_implementation', urgency: 'high', wants_fast: true})),
+    prepare(p, 'Investigate why the login request fails: trace it through logs/ and the auth module and report the findings only.', 3, CATALOG, withProfile({work_kind: 'exploration_forensics', access: 'read-only'})),
+    prepare(p, 'Use fast mode: rename the helper foo to bar in util.py and update its two callers.', 4, CATALOG, withProfile({work_kind: 'code_implementation', wants_fast: true})),
   ]);
   assert.deepEqual([replies[0].result.router.status, replies[0].result.router.task_count, replies[0].result.bundle], ['split', '2', null]);
   assert.deepEqual([replies[1].result.router.status, replies[1].result.bundle], ['self', null]);
@@ -244,7 +240,7 @@ test('built-in split, self and Pi for exploration; fast mode is never chosen, an
     assert.equal(reply.result.router.decision.quota, undefined);
   }
   const clean = plugin(codex, 0, 'none');
-  const [cleanReply] = rpc(clean, [prepare(clean, 'Use fast mode: rename the helper foo to bar in util.py and update its two callers.', 4, CATALOG, withProfile({work_kind: 'general_implementation', urgency: 'high', wants_fast: true}))]);
+  const [cleanReply] = rpc(clean, [prepare(clean, 'Use fast mode: rename the helper foo to bar in util.py and update its two callers.', 4, CATALOG, withProfile({work_kind: 'code_implementation', wants_fast: true}))]);
   assert.deepEqual(replies[3].result.bundle, cleanReply.result.bundle, 'the same route on a home without those files');
 });
 
@@ -491,11 +487,8 @@ test('m2 & m4 regression: config.json validation (timeout 100..65000, the old mo
     ],
   };
   const [noRoute] = rpc(p, [prepare(p, 'Prove formal distributed consensus safety.', 1, unscoredOnlyCatalog, withProfile({
-    work_kind: 'direction_reasoning',
-    interaction_style: 'advisory',
-    reasoning_depth: 4,
-    code_complexity: 3,
-    axis_demand: {divergence: 2, coding: 3, aesthetics: 0, tool_operation: 0},
+    work_kind: 'architecture_reasoning',
+    primary_level: 3,
   }))]);
   assert.equal(noRoute.error, undefined, 'm4: no_route does not throw an RPC error');
   assert.equal(noRoute.result?.state, 'blocked');
@@ -611,7 +604,7 @@ test('r4: a blocked classification leaves a receipt the caller already holds in 
 
 test('r5: an empty or partial profile starts nothing, with or without the host phase; a complete one routes', () => {
   const p = plugin(codex, 0, 'none');
-  for (const partial of [{}, {work_kind: 'general_implementation'}, {self: true}]) {
+  for (const partial of [{}, {work_kind: 'code_implementation'}, {self: true}]) {
     for (const viaHost of [false, true]) {
       const [reply] = rpc(p, [prepare(p, 'Fix util.py', 1, CATALOG, {profile: partial, classifyViaHost: viaHost})]);
       assert.equal(reply.result?.state, 'blocked', JSON.stringify(partial));
@@ -657,8 +650,8 @@ test('R3: a task of more than 15,000 characters is classified whole; one that ca
   const [routed] = rpc(p, [prepare(p, long, 2, CATALOG, classified({}, ask.result.classifier.attemptId))]);
   assert.equal(routed.result.router.status, 'native');
   const cases = routed.result.router.decision.classifier_calibration_cases;
-  assert.equal(cases.total, 66);
-  assert.ok(cases.included > 0 && cases.included < 66, JSON.stringify(cases));
+  assert.equal(cases.total, CASE_COUNT);
+  assert.ok(cases.included > 0 && cases.included < CASE_COUNT, `a long task leaves cases out, whole ones: ${JSON.stringify(cases)}`);
 
   const [tooLong] = rpc(p, [prepare(p, 'x'.repeat(32768), 3, CATALOG, {classifyViaHost: true})]);
   assert.equal(tooLong.result.state, 'blocked');
@@ -674,8 +667,8 @@ test('R3: a task of more than 15,000 characters is classified whole; one that ca
 const askAgain = (p, task, context = ctx(p.root)) => rpc(p, [{id: 1, method: 'prepare', params: {task, catalog: CATALOG, classifyViaHost: true, context}}])[0];
 const stateOf = reply => [reply.result.state, reply.result.router?.decision?.reason ?? null];
 
-test('A1: a model answer without self, wants_fast or read_only_review starts nothing and cools only that task', () => {
-  for (const field of ['self', 'wants_fast', 'read_only_review']) {
+test('A1: a model answer without self or wants_fast starts nothing and cools only that task', () => {
+  for (const field of ['self', 'wants_fast']) {
     const p = plugin(codex, 0, 'none');
     const {[field]: _, ...without} = makeProfile();
     const reply = classifyWith(p, 'What is a mutex?', id => ({classification: {ok: true, attemptId: id, model: QUICK_MODEL, rawOutput: JSON.stringify(without)}}));
@@ -809,7 +802,7 @@ test('m3: through the worker, both steps, the same answer routes every text in t
     });
   };
   const tasks = [BASE_TASK, ...KEYWORD_CORPUS];
-  for (const overrides of [{}, {wants_fast: true, urgency: 'high'}]) {
+  for (const overrides of [{}, {wants_fast: true}]) {
     const [expected, ...rest] = route(overrides, tasks);
     assert.equal(expected.decision.profile.wants_fast, overrides.wants_fast === true);
     rest.forEach((actual, index) => assert.deepEqual(actual, expected, KEYWORD_CORPUS[index].slice(0, 60)));
@@ -820,28 +813,32 @@ test('M1, fifth review: through the worker, an unquoted count splits with its co
   for (const [count, bucket] of [[3, '3'], [4, '>3']]) {
     const p = plugin(codex, 0, 'none');
     const task = `Do several things, count ${count}.`;
-    const first = classifyWith(p, task, id => classified({multi_task: true, task_count: count}, id));
+    const first = classifyWith(p, task, id => classified({task_count: count}, id));
     assert.deepEqual([first.result.router.status, first.result.router.task_count], ['split', bucket]);
     const again = askAgain(p, task);
     assert.notEqual(again.result.state, 'classify', 'Cindy is not asked again');
     assert.deepEqual([again.result.router.status, again.result.router.task_count], ['split', bucket]);
     assert.equal(again.result.classifier, undefined);
   }
-  for (const [multi, count] of [[false, 2], [true, 1], [true, 0], [true, 2.5]]) {
+  for (const count of [0, -1, 2.5]) {
     const p = plugin(codex, 0, 'none');
-    const reply = classifyWith(p, 'Do something.', id => classified({multi_task: multi, task_count: count}, id));
-    assert.deepEqual(stateOf(reply), ['blocked', 'invalid_classifier_output'], `${multi} ${count}`);
+    const reply = classifyWith(p, 'Do something.', id => classified({task_count: count}, id));
+    assert.deepEqual(stateOf(reply), ['blocked', 'invalid_classifier_output'], String(count));
     assert.match(reply.result.router.error, /task_count/);
   }
+  // multi_task is the engine's to derive: a model answer that states it is outside the schema.
+  const stated = classifyWith(plugin(codex, 0, 'none'), 'Do something.', id => classified({multi_task: true, task_count: '2'}, id));
+  assert.deepEqual(stateOf(stated), ['blocked', 'invalid_classifier_output']);
+  assert.match(stated.result.router.error, /unknown field: multi_task/);
 });
 
-test('Step 2 regression: read_only_review with nonzero code_complexity is refused; an external CLI whose classifiers are down answers scorer_unavailable', () => {
+test('Step 2 regression: a code audit that writes is refused; an external CLI whose classifiers are down answers scorer_unavailable', () => {
   const p = plugin(codex, 0, 'none');
-  const badReview = classifyWith(p, 'Review PR #42.', id => classified({read_only_review: true, code_complexity: 1}, id));
+  const badReview = classifyWith(p, 'Review PR #42.', id => classified({work_kind: 'code_audit', access: 'write'}, id));
   assert.deepEqual(stateOf(badReview), ['blocked', 'invalid_classifier_output']);
-  assert.match(badReview.result.router.error, /must be 0 when read_only_review is true/);
+  assert.match(badReview.result.router.error, /contradicts/);
 
-  // External CLI (AgentCompass v0.6.0) whose classifiers are all down answers scorer_unavailable: a blocked router result, no receipt, nothing started.
+  // External CLI (AgentCompass v0.7.0) whose classifiers are all down answers scorer_unavailable: a blocked router result, no receipt, nothing started.
   const cliBlocked = plugin({status: 'scorer_unavailable', next: 'Run agentcompass doctor.'}, 2);
   const [cliReply] = rpc(cliBlocked, [prepare(cliBlocked, 'x')]);
   assert.equal(cliReply.result?.state, 'blocked', JSON.stringify(cliReply));

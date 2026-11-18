@@ -17,7 +17,7 @@
      "ok": true,
      "result": {
       "status": "unknown_send",
-      "operation": "5926075c306e19fbb9182050ddf08f46e5d48cf2",
+      "operation": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727",
       "taskId": "task-1",
       "runId": null,
       "task_id": "task-1",
@@ -26,13 +26,13 @@
       "error_code": null,
       "automatic_callback": false,
       "warnings": [
-       "candidate name chatgpt/gpt-5.3-codex-spark is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing (name it to dispatch it)"
+       "candidate name chatgpt/gpt-5.3-codex-spark is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing"
       ],
       "next_tool": {
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "5926075c306e19fbb9182050ddf08f46e5d48cf2"
+        "operation": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727"
        }
       }
      }
@@ -48,17 +48,17 @@
      "ok": true,
      "result": {
       "status": "unknown_send",
-      "operation": "5926075c306e19fbb9182050ddf08f46e5d48cf2",
+      "operation": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727",
       "taskId": "task-1",
       "error": "CONNECTION_LOST after the input was accepted",
       "warnings": [
-       "candidate name chatgpt/gpt-5.3-codex-spark is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing (name it to dispatch it)"
+       "candidate name chatgpt/gpt-5.3-codex-spark is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing"
       ],
       "next_tool": {
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "5926075c306e19fbb9182050ddf08f46e5d48cf2"
+        "operation": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727"
        }
       },
       "next_action": "Delivery to task task-1 is unconfirmed. Status keeps checking its durable runs; the input is never resent."
@@ -75,7 +75,7 @@
      "ok": true,
      "result": {
       "status": "cleanup_refused",
-      "operation": "5926075c306e19fbb9182050ddf08f46e5d48cf2",
+      "operation": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727",
       "taskId": "task-1",
       "state": "unknown_send",
       "archived": false,
@@ -84,7 +84,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "5926075c306e19fbb9182050ddf08f46e5d48cf2"
+        "operation": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727"
        }
       }
      }
@@ -104,12 +104,12 @@
   },
   {
    "name": "create",
-   "requestKey": "5926075c306e19fbb9182050ddf08f46e5d48cf2:create",
+   "requestKey": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727:create",
    "route": {
     "agentKind": "codex",
-    "model": "gpt-6.1-terra",
+    "model": "gpt-6-sol",
     "providerId": "openai",
-    "effort": "medium",
+    "effort": "high",
     "fastMode": false
    },
    "permissionMode": "bypassPermissions"
@@ -118,7 +118,7 @@
    "name": "send",
    "taskId": "task-1",
    "expectedRevision": 1,
-   "requestKey": "5926075c306e19fbb9182050ddf08f46e5d48cf2:send",
+   "requestKey": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727:send",
    "chars": 436
   },
   {
@@ -147,7 +147,7 @@
  "oneshotCalls": [
   {
    "kind": "oneshot_text",
-   "chars": 32411,
+   "chars": 21204,
    "expectJson": true,
    "callId": "call-1"
   }
@@ -166,12 +166,12 @@
   {
    "runId": "run-1",
    "file": "<sandbox>\\report\\cindy\\cindy-sent-run-1.txt",
-   "sha256": "f403b30e56ac35aa5680ad3a8a24d78bf8fc792a6ccc6d56ad0d649fc4c31842",
+   "sha256": "bbaea49b0da083b9316bc3f3f2ac5ec4214a97c450867860114ebf0edbe5d9ee",
    "chars": 436
   }
  ],
  "prepared": {
-  "operation": "5926075c306e19fbb9182050ddf08f46e5d48cf2",
+  "operation": "9ff9f0affb835f00fc79d4cc9fa8fe1eafd42727",
   "parent": "cindy-session-1",
   "state": "prepared",
   "engine": "builtin",
@@ -184,40 +184,38 @@
      "harness": "codex",
      "account": "openai",
      "providerId": "openai",
-     "model": "gpt-6.1-terra",
-     "effort": "medium",
+     "model": "gpt-6-sol",
+     "effort": "high",
      "fast": false,
      "modeId": "full-access"
     }
    },
    "decision": {
-    "work_kind": "general_implementation",
+    "work_kind": "code_implementation",
     "difficulty": "hard",
     "axis_demand": {
-     "divergence": 1,
+     "creativity": 1,
      "coding": 2,
      "aesthetics": 0,
      "tool_operation": 1
     },
     "profile": {
-     "work_kind": "general_implementation",
-     "reasoning_depth": 2,
-     "code_complexity": 2,
-     "needs_visual": false,
-     "needs_gui": false,
+     "work_kind": "code_implementation",
+     "primary_level": 2,
+     "secondary_kind": "none",
+     "secondary_level": 0,
      "local_only": true,
+     "needs_visual": false,
      "wants_fast": false,
+     "needs_gui": false,
      "read_only_review": false,
      "access": "write",
      "expected_hours": 0.5,
-     "hours_confidence": "medium",
-     "urgency": "normal",
-     "interaction_style": "engineering",
      "reason": "fixture classification from fake Cindy host model",
-     "multi_task": false,
      "task_count": "1",
+     "multi_task": false,
      "axis_demand": {
-      "divergence": 1,
+      "creativity": 1,
       "coding": 2,
       "aesthetics": 0,
       "tool_operation": 1
@@ -228,25 +226,25 @@
     "classifier_model": "fixture-quick-text",
     "read_only_review": false,
     "classifier_calibration_cases": {
-     "included": 63,
-     "total": 66
+     "included": 27,
+     "total": 27
     },
-    "canonical_model": "gpt-6.1-terra",
-    "score": 0.8220000000000001,
+    "canonical_model": "gpt-6-sol",
+    "score": 0.9870000000000001,
     "components": {
-     "duration_source": "aa",
-     "duration_multiplier": 0.2722,
-     "divergence": -2.5507,
-     "coding": -1.0607,
-     "aesthetics": -2,
-     "tool_operation": -1.0435,
-     "share_divergence": 0.2306,
-     "share_coding": 0.6202,
-     "share_aesthetics": 0.3088,
-     "share_tool_operation": 0.634,
-     "five_axis_level": -1.5574,
+     "duration_source": "series_effort",
+     "duration_multiplier": 0.256,
+     "creativity": -2.4324,
+     "coding": -0.7144,
+     "aesthetics": -1.3767,
+     "tool_operation": -1.1851,
+     "share_creativity": 0.2265,
+     "share_coding": 0.7325,
+     "share_aesthetics": 0.5114,
+     "share_tool_operation": 0.5,
+     "five_axis_level": -1.2871,
      "five_axis_shortfall": 0,
-     "fit": 0.822,
+     "fit": 0.987,
      "continuity": 0,
      "opportunity_cost": 0,
      "quota_price": 0,
@@ -258,16 +256,32 @@
     },
     "wants_fast": false,
     "warnings": [
-     "candidate name chatgpt/gpt-5.3-codex-spark is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing (name it to dispatch it)"
+     "candidate name chatgpt/gpt-5.3-codex-spark is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing"
     ],
     "alternatives": [
+     {
+      "agentKind": "pi",
+      "providerId": "openai",
+      "model": "chatgpt/gpt-6-sol",
+      "effort": "high",
+      "fast": false,
+      "score": 0.9870000000000001
+     },
+     {
+      "agentKind": "codex",
+      "providerId": "openai",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "fast": false,
+      "score": 0.9870000000000001
+     },
      {
       "agentKind": "pi",
       "providerId": "openai",
       "model": "chatgpt/gpt-6.1-terra",
       "effort": "medium",
       "fast": false,
-      "score": 0.8220000000000001
+      "score": 0.9870000000000001
      },
      {
       "agentKind": "codex",
@@ -275,23 +289,7 @@
       "model": "gpt-6-astra",
       "effort": "low",
       "fast": false,
-      "score": 0.8220000000000001
-     },
-     {
-      "agentKind": "pi",
-      "providerId": "openai",
-      "model": "chatgpt/gpt-6-astra",
-      "effort": "low",
-      "fast": false,
-      "score": 0.8220000000000001
-     },
-     {
-      "agentKind": "codex",
-      "providerId": "openai",
-      "model": "gpt-6.1-sol",
-      "effort": "medium",
-      "fast": false,
-      "score": 0.8220000000000001
+      "score": 0.9870000000000001
      }
     ]
    }
@@ -301,12 +299,12 @@
    "harness": "codex",
    "account": "openai",
    "providerId": "openai",
-   "model": "gpt-6.1-terra",
-   "effort": "medium",
+   "model": "gpt-6-sol",
+   "effort": "high",
    "fast": false,
    "modeId": "full-access"
   },
-  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [aef015ad]\nFIXTURE-SCENARIO: ok review2-foreign\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [289ffd06]\nFIXTURE-SCENARIO: ok review2-foreign\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
   "directory": "<sandbox>\\work dir",
   "mappings": [],
   "attempts": 1
@@ -319,9 +317,9 @@
    "revision": 2,
    "resolvedConfig": {
     "agentKind": "codex",
-    "model": "gpt-6.1-terra",
+    "model": "gpt-6-sol",
     "providerId": "openai",
-    "effort": "medium",
+    "effort": "high",
     "fastMode": false
    },
    "permissionMode": "bypassPermissions",
@@ -337,9 +335,9 @@
    "status": "running",
    "acceptedConfig": {
     "agentKind": "codex",
-    "model": "gpt-6.1-terra",
+    "model": "gpt-6-sol",
     "providerId": "openai",
-    "effort": "medium",
+    "effort": "high",
     "fastMode": false
    },
    "inputText": "a message the user typed into the draft"

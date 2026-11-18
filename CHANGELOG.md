@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.0
+
+- **The engine of AgentCompass v0.7.0.** Re-vendored at Magpie `c27dd73` (0.3.0), which ports AgentCompass v0.7.0 (`7827cdb`): the reference data, scores and
+  launch table of that release, the four categories `creativity`, `coding`, `aesthetics`, `tool_operation`, and the level-3 user-score conversion. The classifier
+  cases move with it (`classifier-cases.json` of v0.7.0, version 2026-11-17, 27 cases).
+- **Interface change: the `roll` profile.** A profile now states the 10 fields of AgentCompass's `TaskProfile`: `work_kind` (one of 11 work kinds), `primary_level`
+  (1..3), `secondary_kind`, `secondary_level`, `access`, `local_only`, `needs_visual`, `wants_fast`, `expected_hours` and `task_count`, plus `self` and `reason`.
+  The engine derives `axis_demand`, `needs_gui`, `read_only_review` and `multi_task`; a caller may give them and they must agree with the profile, and the
+  classifier may not state them. A profile in the shape of plugin 0.4.x (`reasoning_depth`, `code_complexity`, `interaction_style`, `hours_confidence`, `urgency`,
+  `axis_demand.divergence`, ...) is refused with `invalid_caller_profile`, naming the field: nothing reads the old shape. `ghost.json` and its locales describe the new fields.
+- **The classifier prompt** carries AgentCompass's `SCORER_PROMPT` verbatim (every CRITICAL RULE), then the plugin's security rule and JSON contract. The answer is
+  checked by the schema and by the engine's own `validateProfile` (a `code_audit` is read-only; a local `code_implementation` or `frontend_ui` writes). All 27 cases
+  fit a short task; a task longer than about 19,100 characters once JSON-escaped is refused with `task_too_long_for_classifier`.
+- **State written by 0.4.x.** `score-cache.json` entries are derived and are not migrated: the cache version is 5 and every entry is checked again by the engine
+  when read, so an old answer is a miss and the task is classified again; old entries age out (10 minutes by default). Receipts are records of what was decided
+  and are kept as written: a receipt still in `prepared` or `create_rejected` is routed again with the new engine on the next `roll`, one past that is returned
+  as recorded. Classifier and create cooldowns and `config.json` keep their shape. The plugin reads no local user-score table, so there is none to upgrade.
+
 ## 0.4.2
 
 - **A catalog row runs at every effort Cindy lists for it.** The engine used to intersect a row's `efforts` with the launch table shipped in its data (`dispatch_efforts`): a row

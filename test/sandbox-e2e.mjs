@@ -65,7 +65,7 @@ assert.equal(fs.readdirSync(ROOT).length, 0, `CINDY_SANDBOX_ROOT must be a new e
 const D = name => {const p = path.join(ROOT, name); fs.mkdirSync(p, {recursive: true}); return p;};
 const home = D('home'), state = D('state'), bin = D('bin'), tmp = D('tmp'), art = D('report/cindy'), work = D('work dir');
 const python = findPython();
-// The fleet fixture of the checkout, completed with the `families` declaration of its catalog as AgentCompass's own tests do (v0.6.0 needs it).
+// The fleet fixture of the checkout, completed with the `families` declaration of its catalog as AgentCompass's own tests do (its allocator needs it).
 const referenceFleet = path.join(state, 'reference-accounts.json');
 {
   const readDoc = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
@@ -109,7 +109,7 @@ fs.writeFileSync(path.join(baseEnv.CLAUDE_CONFIG_DIR, '.credentials.json'), JSON
   subscriptionType: 'max', rateLimitTier: 'default_claude_max_20x'}}));
 const claims = Buffer.from(JSON.stringify({'https://api.openai.com/auth': {chatgpt_plan_type: 'plus', chatgpt_account_id: 'fixture'}})).toString('base64url');
 fs.writeFileSync(path.join(baseEnv.CODEX_HOME, 'auth.json'), JSON.stringify({tokens: {account_id: 'fixture', access_token: 'fixture-only', id_token: `e30.${claims}.fixture`}}));
-// The collector's usage cache for the two signed-in accounts: AgentCompass v0.6.0 prices a route from an observed quota window and routes
+// The collector's usage cache for the two signed-in accounts: AgentCompass prices a route from an observed quota window and routes
 // nothing automatically on an account it has never seen one of. A reading counts only for the credential it was taken with, so each row
 // carries the key AgentCompass derives from the credential file (sha256 over the resolved home and the token), and the plan it reported.
 {
@@ -130,12 +130,11 @@ fs.writeFileSync(path.join(piAgentDir, 'auth.json'), JSON.stringify({'openai-cod
 // ---- the model behind the classifier: a fixed small-edit profile, changed by a `FIXTURE-PROFILE: <name>` line in the task
 // so each harness is reached through the real allocator (profiles found by probing this fleet; the router decides).
 const PROFILES = {
-  deep: {work_kind: 'direction_reasoning', reasoning_depth: 4, axis_demand: {divergence: 3, coding: 3, aesthetics: 0, tool_operation: 1},
-    code_complexity: 3, expected_hours: 3, reason: 'fixture: deep open-ended design'},
-  review: {work_kind: 'debug_review', reasoning_depth: 3, reason: 'fixture: a focused review'},
-  explore: {work_kind: 'exploration_analysis', interaction_style: 'exploration', code_complexity: 0, access: 'read-only',
-    axis_demand: {divergence: 2, coding: 0, aesthetics: 0, tool_operation: 1}, reason: 'fixture: read-only exploration'},
-  split: {multi_task: true, task_count: '2', reason: 'fixture: two independent deliverables'},
+  deep: {work_kind: 'architecture_reasoning', primary_level: 3, secondary_kind: 'code_implementation', secondary_level: 3, expected_hours: 3,
+    reason: 'fixture: deep open-ended design'},
+  review: {work_kind: 'code_audit', primary_level: 3, access: 'read-only', reason: 'fixture: a focused review'},
+  explore: {work_kind: 'exploration_forensics', access: 'read-only', reason: 'fixture: read-only exploration'},
+  split: {task_count: '2', reason: 'fixture: two independent deliverables'},
 };
 const scorerRequests = [];
 const scorer = http.createServer((req, res) => {
@@ -144,10 +143,8 @@ const scorer = http.createServer((req, res) => {
     const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
     const user = (body.messages || []).find(m => m.role === 'user')?.content || '';
     scorerRequests.push({path: req.url, model: body.model, chars: user.length});
-    const profile = {work_kind: 'general_implementation', reasoning_depth: 2, code_complexity: 1, access: 'write',
-      axis_demand: {divergence: 1, coding: 1, aesthetics: 0, tool_operation: 1}, needs_visual: false, needs_gui: false, local_only: false,
-      wants_fast: false, read_only_review: false, expected_hours: 0.5,
-      hours_confidence: 'medium', urgency: 'normal', interaction_style: 'engineering', multi_task: false, task_count: '1',
+    const profile = {work_kind: 'code_implementation', primary_level: 2, secondary_kind: 'none', secondary_level: 0, access: 'write',
+      local_only: false, needs_visual: false, wants_fast: false, expected_hours: 0.5, task_count: '1',
       reason: 'fixture classification of a small bounded edit'};
     const marker = (/FIXTURE-PROFILE: (\w+)/.exec(user) || [])[1];
     Object.assign(profile, PROFILES[marker] || {});
@@ -571,17 +568,15 @@ try {
   const LAUNCHER_MODE = {cc: 'bypassPermissions', codex: 'full-access', pi: 'full-access'};
   for (const [name, text, only, catalog, classifierProfile] of [
     ['edit', 'Rename the helper foo to bar in util.py and update its two callers.', null, 'real+claude',
-      {work_kind: 'general_implementation', reasoning_depth: 1, code_complexity: 1}],
+      {work_kind: 'code_implementation', primary_level: 1}],
     ['exploration', 'Investigate why the login request fails: trace it through logs/ and the auth module and report the findings only.', null, 'real+claude',
-      {work_kind: 'exploration_analysis', interaction_style: 'exploration', code_complexity: 0, access: 'read-only',
-        axis_demand: {divergence: 2, coding: 0, aesthetics: 0, tool_operation: 1}}],
+      {work_kind: 'exploration_forensics', access: 'read-only'}],
     ['review', 'Review the diff in src/auth for security regressions and subtle bugs (read-only review).', null, 'real+claude',
-      {work_kind: 'debug_review', reasoning_depth: 3, code_complexity: 0, access: 'read-only', read_only_review: true, axis_demand: {divergence: 1, coding: 2, aesthetics: 0, tool_operation: 1}}],
+      {work_kind: 'code_audit', primary_level: 3, access: 'read-only'}],
     ['pi only', 'Investigate why the login request fails: trace it through logs/ and the auth module and report the findings only.', 'pi', 'pi-only',
-      {work_kind: 'exploration_analysis', interaction_style: 'exploration', code_complexity: 0, access: 'read-only',
-        axis_demand: {divergence: 2, coding: 0, aesthetics: 0, tool_operation: 1}}],
+      {work_kind: 'exploration_forensics', access: 'read-only'}],
     ['claude only', 'Review the diff in src/auth for security regressions and subtle bugs (read-only review).', 'cc', 'claude-only',
-      {work_kind: 'debug_review', reasoning_depth: 3, code_complexity: 0, access: 'read-only', read_only_review: true, axis_demand: {divergence: 1, coding: 2, aesthetics: 0, tool_operation: 1}}]]) {
+      {work_kind: 'code_audit', primary_level: 3, access: 'read-only'}]]) {
     const h = await builtinLife(`harness-${name.replace(' ', '-')}`, `${text} [${name}-${Date.now()}]`, {catalog, classifierProfile});
     const b = h.receipt.bundle || {};
     const kind = h.create.route?.agentKind;
@@ -597,8 +592,8 @@ try {
     {label: 'catalog', fixture: {
       catalog: 'real',
       classifierProfiles: [
-        {multi_task: true, task_count: '2', reason: 'two independent tasks'},
-        {multi_task: true, task_count: '3', reason: 'three independent tasks'},
+        {task_count: '2', reason: 'two independent tasks'},
+        {task_count: '3', reason: 'three independent tasks'},
         {self: true, reason: 'conceptual question for current session'},
         {self: true, reason: 'explicitly requested direct answer in current session'},
       ],
@@ -615,7 +610,7 @@ try {
   check('self: both come back as self from the built-in engine', ['self', 'self zh'].every(k => first(r, k).result?.status === 'self' && first(r, k).result?.engine === 'builtin'), JSON.stringify(r).slice(0, 600));
   check('split and self created no worker task and sent no worker input', count(record, 'create') === 0 && count(record, 'send') === 0, (record.calls || []).map(c => c.name));
   const fastTask = n => `Use fast mode: rename the helper foo to bar in util.py and update its two callers. [${n}-${Date.now()}]`;
-  const fastProfile = {wants_fast: true, urgency: 'high'};
+  const fastProfile = {wants_fast: true};
   const fast = await builtinLife('fast', fastTask('fast'), {env: telemetry('fast', 12), classifierProfile: fastProfile});
   check('fast asked with a fresh Codex log (12% used): Cindy creates a catalog row with fastMode false, wants_fast stays true, and no quota is listed', fast.create.route?.fastMode === false &&
     isRow(fast.create.route, REAL) && fast.receipt.router?.decision?.wants_fast === true && fast.receipt.router?.decision?.quota === undefined &&
