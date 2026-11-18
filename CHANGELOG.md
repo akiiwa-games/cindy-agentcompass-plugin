@@ -9,7 +9,8 @@
   An offered effort the shipped data has no score for (no Time/Task, or no score in a demanded category, at that effort) leaves automatic routing with a `data error:` that names
   the missing data. Engine re-vendored at Magpie `2ff86a0` (0.2.2), which removes the `not_dispatchable` flag; the data is unchanged (AgentCompass `2844342`).
 - The `no_route` answer no longer says that naming a model dispatches it: `roll` takes only `task` and `profile`. It says to do the task in the current session, or to make
-  another model available in Cindy and roll again.
+  another model available in Cindy and roll again. The engine's lines in `decision.excluded` and `decision.warnings` keep their reason and the missing data but no longer end
+  with "name the model to dispatch it" (the engine's own wording is unchanged; only what a `roll` caller reads).
 - The real-Cindy kit keeps the live catalog: `test/real-cindy/build-record.mjs` writes every `tasks.models()` row to `catalog.json` beside the record and refuses to build
   without it.
 

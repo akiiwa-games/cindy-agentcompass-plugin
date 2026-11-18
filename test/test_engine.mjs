@@ -22,7 +22,7 @@ import {
   parseClassifierOutput,
   prepareClassifierRequest,
   routeKey,
-  routeTask,
+  routeTask as routeTaskOf,
   scoreCacheKey,
   selfGate,
   splitGate,
@@ -37,6 +37,13 @@ import {FIVE_AXES} from '../plugin/engine/axis-scores.mjs';
 import {STICK_KEEP_MS, SessionContinuityStore, evaluateProviderContinuation} from '../plugin/engine/continuity.mjs';
 import {PROFILE_INTEGERS, READ_ONLY_REVIEW_QUESTION, WANTS_FAST_QUESTION} from '../plugin/engine/profiler.mjs';
 
+// Every answer the tests below build, so the last test can check what a roll caller reads in all of them.
+const ANSWERS = [];
+const routeTask = (...args) => {
+  const answer = routeTaskOf(...args);
+  ANSWERS.push(answer);
+  return answer;
+};
 const OWN_REPO = fileURLToPath(new URL('..', import.meta.url));
 
 const REAL = JSON.parse(fs.readFileSync(new URL('./fixtures/cindy-0.1.121-catalog.json', import.meta.url), 'utf8'));
@@ -997,8 +1004,10 @@ const TEXT_CALL_EXCEPTIONS = {
       "String(candidate.id).slice(0,String(candidate.id).lastIndexOf(':'))",
       "String(candidate.id).lastIndexOf(':')",
       "decision.topCandidates.slice(1)",
-      "newSet(lines)",
-      "for(constlineofnewSet(lines))",
+      "newSet(lines.map(callerText))",
+      "for(constlineofnewSet(lines.map(callerText)))",
+      ".replace(/;namethemodeltodispatchit\\)",
+      ".replace(/\\(nameittodispatchit\\)/g,'')",
     ],
     "the catalog's rows: how many there are, which efforts a row offers": [
       "row.efforts?.length",
@@ -1759,4 +1768,23 @@ test('Magpie 539a011: SessionContinuityStore.get({keepExpired}), and session/str
     assert.equal(held.shouldHold, true, mode);
     assert.equal(held.why, mode);
   }
+});
+
+// roll takes only `task` and `profile`: no line of an answer may tell its caller to name a model (the engine's exclusion text says so
+// to an engine caller, which can). Checked over every answer the tests above built; it must run last.
+test('no line of a Cindy answer tells the caller to name a model', () => {
+  const blocked = ANSWERS.filter(answer => answer?.status === 'blocked' && answer.decision?.excluded?.length);
+  assert.ok(blocked.length > 0 && ANSWERS.some(answer => answer?.status === 'native' && answer.decision?.warnings?.length), 'the tests built blocked and warned answers');
+  const lines = [];
+  const walk = value => {
+    if (typeof value === 'string') lines.push(value);
+    else if (Array.isArray(value)) value.forEach(walk);
+    else if (value && typeof value === 'object') Object.values(value).forEach(walk);
+  };
+  for (const answer of ANSWERS) walk({error: answer?.error, next_action: answer?.next_action, decision: answer?.decision && {
+    excluded: answer.decision.excluded, warnings: answer.decision.warnings, refusal: answer.decision.refusal}});
+  const told = lines.filter(line => /name (?:the|a) model|name it to|naming (?:the|a) model/i.test(line));
+  assert.deepEqual([...new Set(told)].slice(0, 5), [], `${told.length} lines tell the caller to name a model`);
+  // The reason and the missing data stay
+  assert.ok(blocked.some(answer => answer.decision.excluded.some(line => /data error: .*\(out of automatic routing( at this effort)?\)/.test(line))));
 });
