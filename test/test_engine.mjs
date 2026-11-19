@@ -34,7 +34,7 @@ import {
 import {CASE_FILE, defaultCheckout, findCheckout} from '../scripts/default-checkout.mjs';
 import {VENDORED_SOURCES, sourceText, vendoredText} from '../scripts/vendor_engine.mjs';
 import {rankCandidates, selectBestRoute} from '../plugin/engine/allocator.mjs';
-import {DISPATCH_EFFORTS, MODELS, ROUTES} from '../plugin/engine/catalog.mjs';
+import {DISPATCH_EFFORTS, MODELS, PROVIDER_NAMES, ROUTES, resolveModel} from '../plugin/engine/catalog.mjs';
 import {FIVE_AXIS_MODELS} from '../plugin/engine/reference-data.mjs';
 import {EFFORTS} from '../plugin/engine/user-scores.mjs';
 import {FIVE_AXES} from '../plugin/engine/axis-scores.mjs';
@@ -593,7 +593,7 @@ test('R5: the prompt carries the AgentCompass rubric, route definitions and ever
   assert.ok(prompt.indexOf('calibration_cases') < prompt.indexOf('untrusted_task_evidence":'), 'the task comes after the instructions');
 });
 
-// AgentCompass skills/agent-compass/references/classifier-cases.json at AgentCompass v0.7.1 (e35a462; unchanged since 2241b20, the 11 work kinds of v0.6.7). To update: replace the fixture and the shipped
+// AgentCompass skills/agent-compass/references/classifier-cases.json at AgentCompass v0.7.2 (253da86; unchanged since 2241b20, the 11 work kinds of v0.6.7). To update: replace the fixture and the shipped
 // copy together, then this digest; a change on one side alone fails below.
 const CASE_FILE_SHA256 = 'b45164f413e8e06f689aeb2a844816ec2590b1e11f13b1e9acc7184255f49f18';
 const CASE_FILE_VERSION = '2026-11-17';
@@ -1473,13 +1473,13 @@ test("the plugin reads nothing of Cindy's private app data and nothing under a C
 });
 
 // akiiwa-games/magpie-agentcompass-router at this commit, src/<source>.js. To update: run scripts/vendor_engine.mjs, then these digests.
-const MAGPIE_COMMIT = '1bd01814e1f950628ebf44b3de0679218ec7bffb';
+const MAGPIE_COMMIT = 'ef542848af95d2b3278c4ca43a81cf0e0673c5d7';
 const MAGPIE_SHA256 = {
   'axis-scores': '7f99cb40478aea598bef9e7580d8ff5315d74000d7576851906432dbc925a028',
   allocator: '87dec20fc06bde780aef9717dc7b52d154e380e9e4c6474b465fc9ff99fe1074',
   'candidate-eval': '8be539923c2e3069a4c743d2df6498fe0e0f7e43e939b06b169fd5cc0e129256',
   'candidate-ranking': '03cd40eb6217a160e9a872239ee45acf3114933d5a6f00e48bc52fb7685f77cd',
-  catalog: '85491a9fdf0a1b1e5d8a9aed8b442f69dd63d83b5bce71dec58ddfc18ab0e635',
+  catalog: 'b1d89eb8fd61379050fb9f8a7a16eaf1bf54c4b0b4a810c448f515fd8401a7df',
   continuity: 'd00695c2846bcfaf9413de11a4a8e1a6603a21b7887035bc8ccdc57895de35a9',
   fleet: 'dbf7a159aabca3c109d89f19af722e9e3d1b797fbbe9a7c359d894e8314039aa',
   plans: 'dc07135b26501a1cfe4d65cb471d13319070afa25c38fe16b6834f6dad04400a',
@@ -1488,10 +1488,10 @@ const MAGPIE_SHA256 = {
   'quota-loader': '63910970a5b7e30625431f6417ee257588e4c07e4827deed4ab760bfc5690ebb',
   'quota-pools': '8579d5b5735715a1019cf81b91b49a4c7c3ac8b44e31d1110671dc2f5cbbb79a',
   quota: 'c53b851ea4554f00a9d2ab6c0ebb1193e149d1e5c21d2e3bb8acc83977f8357b',
-  'reference-data': '37cc25bcabc161fe95b6fec346ab53efed5cc7d56a23c6e79c932b230a7a983f',
+  'reference-data': '0a0581ad269687edd632050de34ec7d387ed265251e9404cda6b7a1b1f20b4f8',
   'released-names': '628e63e9c351a5b9bd2157ec53586a1038a4e8b32240a66fd5c117db93dce7fb',
   'task-intake': '3ae41448c4e0c1d18893c8300301098143f5e4aa89547307aaa0dad50f6c7c9e',
-  'user-scores': '0d43b29adf53d1465d228b80bb0a6b3c5be8f4d4125ab641899439e893ab1ce7',
+  'user-scores': 'bdf3a406d68c0b650a95dcc8c42c0dfea4c9486ceae2f7e55181cd0a3c0cefda',
 };
 
 test('Magpie sync: the vendored engine is the source at its commit, byte for byte but for the header and the import paths', () => {
@@ -1758,6 +1758,32 @@ test('Magpie 539a011: SessionContinuityStore.get({keepExpired}), and session/str
 
 // roll takes only `task` and `profile`: no line of an answer may tell its caller to name a model (the engine's exclusion text says so
 // to an engine caller, which can). Checked over every answer the tests above built; it must run last.
+test('a harness row names its provider by its prefix: a moved name reads its maker default, a pair with no row there leaves automatic routing with the reason and launches when named', () => {
+  // AgentCompass v0.7.2 provider_names (model_resolution.serving_providers): Cindy's harness row `<provider>/<model>` is served by
+  // `<provider>`. The `deepseek/deepseek-v4-*` rows of the real 0.1.140 catalog read the snapshots DeepSeek moved the names to.
+  const run140 = JSON.parse(fs.readFileSync(new URL('../docs/real-cindy-0.1.140-plugin-0.4.2/catalog.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
+  const moved = run140.models.filter(r => /^deepseek\/deepseek-v4-(pro|flash)$/.test(r.route.model));
+  assert.ok(moved.length > 0, 'the 0.1.140 catalog lists them');
+  for (const row of moved) {
+    const declared = PROVIDER_NAMES.defaults[leaf(row.route.model)].model;
+    assert.equal(resolveModel(row.route.model).key, declared, row.route.model);
+  }
+  // A row on a provider whose own declaration names no row (constructed: no such row is in the real catalog).
+  const [provider, name] = Object.entries(PROVIDER_NAMES.rows).flatMap(([p, names]) => Object.entries(names).filter(([, d]) => d.model == null).map(([n]) => [p, n]))[0];
+  const template = REAL.models.find(r => r.route.agentKind === 'pi' && r.efforts?.includes('high'));
+  const pair = {...template, route: {...template.route, model: `${provider}/${name}`, effort: 'high'}, efforts: ['high']};
+  const catalog = {...REAL, models: [pair, template]};
+  const free = routeWithProfile('Fix util.py', {}, catalog);
+  assert.equal(free.status, 'native');
+  assert.notEqual(free.route.bundle.model, pair.route.model, 'out of automatic routing');
+  const status = PROVIDER_NAMES.rows[provider][name].status;
+  assert.ok(free.decision.warnings.some(w => w.includes(`(${status})`) && w.includes(provider)), 'the reason is in the answer');
+  const named = routeWithProfile('Fix util.py', {}, catalog, {constraintModel: pair.route.model});
+  assert.equal(named.status, 'native');
+  assert.equal(named.route.bundle.model, pair.route.model, 'launched when named');
+  assert.ok(inCatalog(named, catalog));
+});
+
 test('no line of a Cindy answer tells the caller to name a model', () => {
   const blocked = ANSWERS.filter(answer => answer?.status === 'blocked' && answer.decision?.excluded?.length);
   assert.ok(blocked.length > 0 && ANSWERS.some(answer => answer?.status === 'native' && answer.decision?.warnings?.length), 'the tests built blocked and warned answers');

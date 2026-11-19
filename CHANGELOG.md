@@ -2,25 +2,26 @@
 
 ## 0.6.0
 
-- **The engine of AgentCompass v0.7.1.** Re-vendored at Magpie `1bd0181` (0.4.0), which ports AgentCompass v0.7.1 (`e35a462`): the reference data of that
-  release (a value at every effort a gateway offers, or a declared known gap), efforts `none` to `ultra`, a capability read at the row's effort, and the
-  user-score rules of v0.7.1. `plugin/engine/released-names.mjs` is new (vendored like the rest). The classifier prompt, the profile schema and
-  `classifier-cases.json` are byte for byte those of v0.7.0, so the `roll` profile, the score cache (version 5) and the classifier cases do not change; the case
-  file is now pinned to v0.7.1.
+- **The engine of AgentCompass v0.7.2.** Re-vendored at Magpie `ef54284` (0.4.0), which ports AgentCompass v0.7.2 (`253da86`): the reference data of that
+  release (a value at every effort a gateway offers, or a declared known gap, and which row a served name is), efforts `none` to `ultra`, a capability read at
+  the row's effort, and the user-score rules of v0.7.1 and v0.7.2. `plugin/engine/released-names.mjs` is new (vendored like the rest). The classifier prompt,
+  the profile schema and `classifier-cases.json` are byte for byte those of v0.7.0, so the `roll` profile, the score cache (version 5) and the classifier
+  cases do not change; the case file is now pinned to v0.7.2.
+- **A model name reads the row its provider serves** (AgentCompass v0.7.2 `provider_names`). A harness row `<provider>/<model>` is served by `<provider>`: a
+  name its maker moved to a newer dated snapshot reads as that snapshot, so `deepseek/deepseek-v4-pro` is scored as `deepseek-v4-pro-0813` and
+  `deepseek/deepseek-v4-flash` as `deepseek-v4.1-flash-1017`, the weights DeepSeek serves under those names. A row on a provider that declares the name with no
+  row (retired there, or served as other weights) is its own model with no scores: it leaves automatic routing with the reason in `decision.warnings`, and a
+  route that names it still launches. No such row is in Cindy's live catalog of 0.1.140.
 - **No interface change.** `ghost.json` and its locales change only the engine version named in the `profile` description and the manifest version.
 - **State written by 0.5.0** is read as it is: the score cache keys on the unchanged prompt digest, receipts are records, cooldowns key on the catalog's own
   route (harness, provider, model id), and `config.json`, `router.json` and `account-map.json` name no model. The plugin keeps no user choice keyed by a model
   name and reads no local user-score table.
 - **A family name's warning** no longer says the name is scored as an estimate of its series' row: such a name has no scores (the engine already routed it so).
 - Measured on the 102-row catalog of the real Cindy 0.1.140 run (399 offered pairs, every one a candidate): with the profile of that record, all 399 route
-  automatically (0.5.0: 111). Of the 288 pairs 0.5.0 left out for missing data, 279 are covered by the v0.7.1 data; the other 9 are among the 18 pairs named
-  below. With a visual or GUI profile 321 route: 36 pairs are on models that take no image input and 42 on models whose image input has no cited source.
-- **Two model names are served as other weights than the row they name.** On that catalog the provider's own listing identifies
-  `deepseek/deepseek-v4-pro` as `deepseek-v4-pro-0813` and `deepseek/deepseek-v4-flash` as `deepseek-v4.1-flash-1017`, while the name resolves to the
-  `deepseek-v4-pro` and `deepseek-v4-flash` rows; the plugin scores them as those rows. The 18 pairs (3 efforts on each harness) are routed automatically, as
-  AgentCompass v0.7.1 itself would route them, so their scores may be those of other weights. `roll` takes no model argument and the plugin routes over Cindy's
-  live catalog, so this release has no plugin-side way to leave them out. It closes when AgentCompass's reference data says which row a name is on each
-  provider, ported in a later plugin release.
+  automatically (0.5.0: 111), and all 399 are covered by the v0.7.2 data, as AgentCompass's release check finds. The 18 `deepseek-v4-pro` and
+  `deepseek-v4-flash` pairs (3 efforts on each harness) that an earlier draft of this release scored as other weights now read the snapshots their names
+  serve. With a visual or GUI profile 330 route (321 before the names were read by provider: the 9 `deepseek-v4-flash` pairs now read
+  `deepseek-v4.1-flash-1017`, which takes image input): 27 pairs are on models that take no image input and 42 on models whose image input has no cited source.
 
 ## 0.5.0
 

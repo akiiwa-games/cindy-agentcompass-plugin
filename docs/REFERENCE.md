@@ -1,9 +1,9 @@
 # Plugin reference
 
 What only this plugin has: its tools, two engines, profile contract, classifier, state files, safety boundary and tests. Scoring formulas, tie-breaks, quota
-pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.1/docs/technical-reference.md),
-[router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.1/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
-AgentCompass v0.7.1 (`e35a462`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `1bd0181` (0.4.0).
+pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.2/docs/technical-reference.md),
+[router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.2/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
+AgentCompass v0.7.2 (`253da86`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `ef54284` (0.4.0).
 
 ## Layout
 
@@ -133,7 +133,7 @@ npm run test:sandbox:linux  # the same plus the unit tests in the WSL docker-des
 
 `test/test_market_contract.mjs` checks `plugin/` against the market repository's gate: the pinned Cindy manifest validator (vendored unmodified under `test/vendor/`), id, version, tools, icon, locales, and that the engine imports only
 Node built-ins and package files. The unit tests assert rules (exact catalog rows, gates, no quota or Codex-home read, fast mode never chosen), not a chosen winner, and a scan test forbids any read of task text outside a counted list of reasons. `npm test`
-also compares `engine/classifier-cases.json` with the AgentCompass file it pins (v0.7.1), at `AGENTCOMPASS_CHECKOUT` or a checkout found next to the repository. The sandbox substitutes only the Cindy host
+also compares `engine/classifier-cases.json` with the AgentCompass file it pins (v0.7.2), at `AGENTCOMPASS_CHECKOUT` or a checkout found next to the repository. The sandbox substitutes only the Cindy host
 (`test/zero_cindy_host.mjs`, fed the catalog a real Cindy 0.1.121 reported), the model behind the CLI's classifier and discovery placeholders for provider CLIs; it runs with the CLI's public-data refresh off, so it makes no
 network request. Its latest Windows and Linux runs are in `docs/sandbox-e2e-report.json` with every scenario's input and host record under `docs/sandbox-artifacts/`; `npm run test:sandbox:linux` updates its own part, and
 `CINDY_REPORT_MERGE_INTO=docs/sandbox-e2e-report.json npm run test:sandbox` the Windows one (copy its artifacts by hand).
