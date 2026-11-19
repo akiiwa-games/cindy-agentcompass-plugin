@@ -34,7 +34,9 @@ import {
 import {CASE_FILE, defaultCheckout, findCheckout} from '../scripts/default-checkout.mjs';
 import {VENDORED_SOURCES, sourceText, vendoredText} from '../scripts/vendor_engine.mjs';
 import {rankCandidates, selectBestRoute} from '../plugin/engine/allocator.mjs';
-import {DISPATCH_EFFORTS, ROUTES} from '../plugin/engine/catalog.mjs';
+import {DISPATCH_EFFORTS, MODELS, ROUTES} from '../plugin/engine/catalog.mjs';
+import {FIVE_AXIS_MODELS} from '../plugin/engine/reference-data.mjs';
+import {EFFORTS} from '../plugin/engine/user-scores.mjs';
 import {FIVE_AXES} from '../plugin/engine/axis-scores.mjs';
 import {STICK_KEEP_MS, SessionContinuityStore, evaluateProviderContinuation} from '../plugin/engine/continuity.mjs';
 import {PROFILE_INTEGERS, WANTS_FAST_QUESTION, projectAxisDemand} from '../plugin/engine/profiler.mjs';
@@ -461,10 +463,16 @@ test('profile fields reach the decision as stated; efforts are the ones a row of
   assert.equal(refused.status, 'blocked');
   assert.equal(refused.route, undefined);
   // One the row offers but AgentCompass has no data for is a data gap: named, it starts at that effort with the gap in the warnings.
-  const gap = routeWithProfile('Task text.', {}, sparseEffortCatalog, {constraintModel: 'gpt-6.1-sol:minimal'});
+  // The pair is read from the shipped data: a catalog model with every category scored and no Time/Task at some effort.
+  const [gapModel, gapEffort] = Object.entries(FIVE_AXIS_MODELS).filter(([model, row]) => MODELS[model] && row.missing.length === 0)
+    .map(([model, row]) => [model, EFFORTS.find(effort => !(effort in row.duration.by_effort))]).find(([, effort]) => effort);
+  assert.ok(gapModel, 'the shipped data has a scored model with no Time/Task at some effort');
+  const gapCatalog = {models: [{route: {agentKind: 'pi', providerId: 'openai', model: gapModel, effort: gapEffort, fastMode: false}, efforts: [gapEffort]}]};
+  const gap = routeWithProfile('Task text.', {}, gapCatalog, {constraintModel: `${gapModel}:${gapEffort}`});
   assert.equal(gap.status, 'native');
-  assert.equal(gap.route.bundle.effort, 'minimal');
-  assert.ok(gap.decision.warnings.some(line => /data error: no Time\/Task for gpt-6\.1-sol at minimal/.test(line)), JSON.stringify(gap.decision.warnings));
+  assert.equal(gap.route.bundle.effort, gapEffort);
+  const gapLine = new RegExp(`data error: no Time/Task for ${gapModel.replace(/[.]/g, '[.]')} at ${gapEffort}`);
+  assert.ok(gap.decision.warnings.some(line => gapLine.test(line)), JSON.stringify(gap.decision.warnings));
 
   const multiSegmentPiCatalog = {models: [
     {route: {agentKind: 'pi', providerId: 'openrouter', model: 'openrouter/qwen/qwen3.8-max', effort: 'high', fastMode: false}, efforts: ['medium', 'high'], supportsFastMode: false},
@@ -478,13 +486,15 @@ test('profile fields reach the decision as stated; efforts are the ones a row of
 // (`dispatch_efforts`) removes none of them, neither the whole row nor some of its efforts (PR #275 review).
 test('a catalog row runs at every effort it lists, whatever the shipped launch table holds', () => {
   const tableOf = harness => DISPATCH_EFFORTS[harness];
-  // The table lists gpt-6-luna at high only on codex: a row offering medium alone is still routed, at medium.
-  assert.deepEqual(tableOf('codex')['gpt-6-luna'], ['high']);
-  const mediumOnly = {models: [{route: {agentKind: 'codex', providerId: 'xd', model: 'openai/gpt-6-luna', effort: 'medium', fastMode: false}, efforts: ['medium'], supportsFastMode: false}]};
-  const routed = routeWithProfile('Task text.', {}, mediumOnly);
+  // An effort the data times for gpt-6-luna that the codex table does not list: a row offering it alone is still routed, at it.
+  const table = tableOf('codex')['gpt-6-luna'];
+  const outside = EFFORTS.find(effort => !table.includes(effort) && effort in FIVE_AXIS_MODELS['gpt-6-luna'].duration.by_effort);
+  assert.ok(outside, 'the data times an effort the table does not list');
+  const outsideOnly = {models: [{route: {agentKind: 'codex', providerId: 'xd', model: 'openai/gpt-6-luna', effort: outside, fastMode: false}, efforts: [outside], supportsFastMode: false}]};
+  const routed = routeWithProfile('Task text.', {}, outsideOnly);
   assert.equal(routed.status, 'native', JSON.stringify(routed.decision?.excluded));
-  assert.equal(routed.route.bundle.effort, 'medium');
-  assert.ok(inCatalog(routed, mediumOnly));
+  assert.equal(routed.route.bundle.effort, outside);
+  assert.ok(inCatalog(routed, outsideOnly));
   // Every listed effort stays a candidate: naming each one starts it at that effort, on each harness of the 0.1.135 shape.
   const listed = ['low', 'medium', 'high', 'xhigh', 'max'];
   for (const agentKind of ['cc', 'codex', 'pi']) {
@@ -583,7 +593,7 @@ test('R5: the prompt carries the AgentCompass rubric, route definitions and ever
   assert.ok(prompt.indexOf('calibration_cases') < prompt.indexOf('untrusted_task_evidence":'), 'the task comes after the instructions');
 });
 
-// AgentCompass skills/agent-compass/references/classifier-cases.json at AgentCompass v0.7.0 (7827cdb; unchanged since 2241b20, the 11 work kinds of v0.6.7). To update: replace the fixture and the shipped
+// AgentCompass skills/agent-compass/references/classifier-cases.json at AgentCompass v0.7.1 (e35a462; unchanged since 2241b20, the 11 work kinds of v0.6.7). To update: replace the fixture and the shipped
 // copy together, then this digest; a change on one side alone fails below.
 const CASE_FILE_SHA256 = 'b45164f413e8e06f689aeb2a844816ec2590b1e11f13b1e9acc7184255f49f18';
 const CASE_FILE_VERSION = '2026-11-17';
@@ -1463,24 +1473,25 @@ test("the plugin reads nothing of Cindy's private app data and nothing under a C
 });
 
 // akiiwa-games/magpie-agentcompass-router at this commit, src/<source>.js. To update: run scripts/vendor_engine.mjs, then these digests.
-const MAGPIE_COMMIT = 'c27dd73065cddb0c01a45d6010f03ad2740a5e56';
+const MAGPIE_COMMIT = 'e49bda0c73713f11b739dd53d9a8d5d82d1bb7f0';
 const MAGPIE_SHA256 = {
-  'axis-scores': '1bb4093054af8c324fbec88ac57433a20cf86df3c28e1cc9ed9e1d90ffcb8edd',
-  allocator: 'f9d7eaa1162bf0036d8759d348f96464bf1c4e8604aebf1ce1e9cb891c43b78f',
-  'candidate-eval': '719c8d4704eb2320ea4a7fc5e96e11e6fc0a1c62ccf29f0b700391fe427758d8',
-  'candidate-ranking': 'c2fb21010962d4145f4fc496864e27a3cbbbc69cf56ed8a383a867793d773537',
-  catalog: '016cac8086020f2ffad449f0e772969a9864db278cea710e77b21e37c04002c7',
+  'axis-scores': '7f99cb40478aea598bef9e7580d8ff5315d74000d7576851906432dbc925a028',
+  allocator: '87dec20fc06bde780aef9717dc7b52d154e380e9e4c6474b465fc9ff99fe1074',
+  'candidate-eval': '8be539923c2e3069a4c743d2df6498fe0e0f7e43e939b06b169fd5cc0e129256',
+  'candidate-ranking': '03cd40eb6217a160e9a872239ee45acf3114933d5a6f00e48bc52fb7685f77cd',
+  catalog: '20a124e884609c97bc3400ea626bc7693d5c826605398c51cf1872763e077004',
   continuity: 'd00695c2846bcfaf9413de11a4a8e1a6603a21b7887035bc8ccdc57895de35a9',
-  fleet: '8d856ba5db47966ce52e347b94b402b25da067618902aacba83b3b7be470eeae',
+  fleet: 'dbf7a159aabca3c109d89f19af722e9e3d1b797fbbe9a7c359d894e8314039aa',
   plans: 'dc07135b26501a1cfe4d65cb471d13319070afa25c38fe16b6834f6dad04400a',
   profiler: 'adf867f95587093206372f16adb11ae765d3320c02f91492aac366dcac8e2a9e',
-  'quota-economy': '3c144abf49be1ec706f7509094594ee6cf150877f6bb65e5a2bcf96b772d9f35',
+  'quota-economy': '2d982dbfccebdd5c88d6fd029a0c4efb5cb104bb8277f9994d708774c5e356aa',
   'quota-loader': '63910970a5b7e30625431f6417ee257588e4c07e4827deed4ab760bfc5690ebb',
   'quota-pools': '8579d5b5735715a1019cf81b91b49a4c7c3ac8b44e31d1110671dc2f5cbbb79a',
   quota: 'c53b851ea4554f00a9d2ab6c0ebb1193e149d1e5c21d2e3bb8acc83977f8357b',
-  'reference-data': '5a7609872148051196fc65b010c4b147fd52016a4e7d81018f19fadddbea8628',
-  'task-intake': 'efa48c39aa097840cab366f4ef7b2dc94776bd0aa2748842357afefbcd0968d6',
-  'user-scores': 'abb0add14b4a43ae0cd4d87a8c370ebf8a9cad5d2850e2e7fd5383359ddea51e',
+  'reference-data': '37cc25bcabc161fe95b6fec346ab53efed5cc7d56a23c6e79c932b230a7a983f',
+  'released-names': '628e63e9c351a5b9bd2157ec53586a1038a4e8b32240a66fd5c117db93dce7fb',
+  'task-intake': '3ae41448c4e0c1d18893c8300301098143f5e4aa89547307aaa0dad50f6c7c9e',
+  'user-scores': '0d43b29adf53d1465d228b80bb0a6b3c5be8f4d4125ab641899439e893ab1ce7',
 };
 
 test('Magpie sync: the vendored engine is the source at its commit, byte for byte but for the header and the import paths', () => {

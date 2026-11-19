@@ -4,7 +4,7 @@
   "linux": {
    "kind": "cindy-agentcompass-plugin sandbox e2e",
    "label": "linux",
-   "started_at": "2026-11-18T11:19:16.264Z",
+   "started_at": "2026-11-19T09:50:06.490Z",
    "operations": [
     {
      "name": "isolation",
@@ -443,7 +443,7 @@
      "intent": "an edit, an exploration and a review on the full catalog, then a catalog of one harness only (Pi, Claude): the route is always an exact catalog row of a Cindy harness with its launcher mode, through to cleanup",
      "checks": [
       {
-       "name": "edit: the built-in engine chose codex (gpt-6.1-terra/low), with the launcher mode of that harness",
+       "name": "edit: the built-in engine chose codex (gpt-6-sol/low), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -459,7 +459,7 @@
        "ok": true
       },
       {
-       "name": "review: the built-in engine chose cc (claude-opus-5-5/high), with the launcher mode of that harness",
+       "name": "review: the built-in engine chose codex (gpt-6-astra/high), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -475,7 +475,7 @@
        "ok": true
       },
       {
-       "name": "claude only: the built-in engine chose cc (claude-opus-5-5/high), the only harness the catalog has, with the launcher mode of that harness",
+       "name": "claude only: the built-in engine chose cc (claude-opus-5-5/max), the only harness the catalog has, with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -609,7 +609,7 @@
        "ok": true
       },
       {
-       "name": "claude-review: with only Claude signed in the router chose the claude harness (claude-opus-5-5/high) and the plugin made bypassPermissions explicit",
+       "name": "claude-review: with only Claude signed in the router chose the claude harness (claude-opus-5-5/xhigh) and the plugin made bypassPermissions explicit",
        "ok": true
       },
       {
@@ -657,10 +657,10 @@
     "os_release": "6.18.40.1-microsoft-standard-WSL2",
     "node": "v24.22.2",
     "python": "3.12.16",
-    "agentcompass_version": "0.7.0",
+    "agentcompass_version": "0.7.1",
     "agentcompass_checkout": "<agentcompass-checkout>",
     "sandbox_root": "<sandbox>",
-    "scorer": "http://127.0.0.1:34343/v1"
+    "scorer": "http://127.0.0.1:44905/v1"
    },
    "unit_tests": {
     "node": {
@@ -674,7 +674,7 @@
    },
    "market": {
     "id": "agentcompass",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "icon": {
      "bytes": 5217,
      "px": 256
@@ -686,7 +686,7 @@
      "ko"
     ]
    },
-   "finished_at": "2026-11-18T11:19:56.745Z",
+   "finished_at": "2026-11-19T09:50:50.733Z",
    "summary": {
     "operations": 28,
     "checks": 119,
@@ -698,7 +698,7 @@
   "win32": {
    "kind": "cindy-agentcompass-plugin sandbox e2e",
    "label": "win32",
-   "started_at": "2026-11-18T11:17:37.245Z",
+   "started_at": "2026-11-19T09:48:17.803Z",
    "operations": [
     {
      "name": "isolation",
@@ -1137,7 +1137,7 @@
      "intent": "an edit, an exploration and a review on the full catalog, then a catalog of one harness only (Pi, Claude): the route is always an exact catalog row of a Cindy harness with its launcher mode, through to cleanup",
      "checks": [
       {
-       "name": "edit: the built-in engine chose codex (gpt-6.1-terra/low), with the launcher mode of that harness",
+       "name": "edit: the built-in engine chose codex (gpt-6-sol/low), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1153,7 +1153,7 @@
        "ok": true
       },
       {
-       "name": "review: the built-in engine chose cc (claude-opus-5-5/high), with the launcher mode of that harness",
+       "name": "review: the built-in engine chose codex (gpt-6-astra/high), with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1169,7 +1169,7 @@
        "ok": true
       },
       {
-       "name": "claude only: the built-in engine chose cc (claude-opus-5-5/high), the only harness the catalog has, with the launcher mode of that harness",
+       "name": "claude only: the built-in engine chose cc (claude-opus-5-5/max), the only harness the catalog has, with the launcher mode of that harness",
        "ok": true
       },
       {
@@ -1303,7 +1303,7 @@
        "ok": true
       },
       {
-       "name": "claude-review: with only Claude signed in the router chose the claude harness (claude-opus-5-5/high) and the plugin made bypassPermissions explicit",
+       "name": "claude-review: with only Claude signed in the router chose the claude harness (claude-opus-5-5/xhigh) and the plugin made bypassPermissions explicit",
        "ok": true
       },
       {
@@ -1351,10 +1351,10 @@
     "os_release": "10.0.26100",
     "node": "v24.12.0",
     "python": "3.13.7",
-    "agentcompass_version": "0.7.0",
+    "agentcompass_version": "0.7.1",
     "agentcompass_checkout": "<agentcompass-checkout>",
     "sandbox_root": "<sandbox>",
-    "scorer": "http://127.0.0.1:58355/v1"
+    "scorer": "http://127.0.0.1:60593/v1"
    },
    "unit_tests": {
     "node": {
@@ -1368,7 +1368,7 @@
    },
    "market": {
     "id": "agentcompass",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "icon": {
      "bytes": 5217,
      "px": 256
@@ -1380,7 +1380,7 @@
      "ko"
     ]
    },
-   "finished_at": "2026-11-18T11:18:50.209Z",
+   "finished_at": "2026-11-19T09:49:37.740Z",
    "summary": {
     "operations": 28,
     "checks": 119,

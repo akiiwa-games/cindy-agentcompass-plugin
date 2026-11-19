@@ -7,7 +7,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
-export const DEFAULT_COMMIT = 'c27dd73065cddb0c01a45d6010f03ad2740a5e56';
+export const DEFAULT_COMMIT = 'e49bda0c73713f11b739dd53d9a8d5d82d1bb7f0';
 
 // plugin/engine/<name>.mjs: src/<source>.js
 export const VENDORED_SOURCES = {
@@ -25,6 +25,7 @@ export const VENDORED_SOURCES = {
   'quota-pools': 'quota-pools',
   quota: 'quota',
   'reference-data': 'reference-data',
+  'released-names': 'released-names',
   'task-intake': 'task-intake',
   'user-scores': 'user-scores',
 };

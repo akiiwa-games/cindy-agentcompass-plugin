@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.0
+
+- **The engine of AgentCompass v0.7.1.** Re-vendored at Magpie `e49bda0` (0.4.0), which ports AgentCompass v0.7.1 (`e35a462`): the reference data of that
+  release (a value at every effort a gateway offers, or a declared known gap), efforts `none` to `ultra`, a capability read at the row's effort, and the
+  user-score rules of v0.7.1. `plugin/engine/released-names.mjs` is new (vendored like the rest). The classifier prompt, the profile schema and
+  `classifier-cases.json` are byte for byte those of v0.7.0, so the `roll` profile, the score cache (version 5) and the classifier cases do not change; the case
+  file is now pinned to v0.7.1.
+- **No interface change.** `ghost.json` and its locales change only the engine version named in the `profile` description and the manifest version.
+- **State written by 0.5.0** is read as it is: the score cache keys on the unchanged prompt digest, receipts are records, cooldowns key on the catalog's own
+  route (harness, provider, model id), and `config.json`, `router.json` and `account-map.json` name no model. The plugin keeps no user choice keyed by a model
+  name and reads no local user-score table.
+- **A family name's warning** no longer says the name is scored as an estimate of its series' row: such a name has no scores (the engine already routed it so).
+- Measured on the 102-row catalog of the real Cindy 0.1.140 run (399 offered pairs, every one a candidate): with the profile of that record, all 399 route
+  automatically (0.5.0: 111); the 288 pairs 0.5.0 left out for missing data are all covered by the v0.7.1 data. With a visual or GUI profile 321 route: 36 pairs
+  are on models that take no image input and 42 on models whose image input has no cited source. 18 of the 399 (`deepseek/deepseek-v4-pro` and
+  `deepseek/deepseek-v4-flash`, 3 efforts on each harness) are pairs AgentCompass's coverage check lists as other weights on the provider: the provider's own
+  listing names other weights than the row the name resolves to. AgentCompass v0.7.1 relates a name to one row whatever the provider, so the plugin routes these
+  pairs with that row's scores, as AgentCompass itself does.
+
 ## 0.5.0
 
 - **The engine of AgentCompass v0.7.0.** Re-vendored at Magpie `c27dd73` (0.3.0), which ports AgentCompass v0.7.0 (`7827cdb`): the reference data, scores and
