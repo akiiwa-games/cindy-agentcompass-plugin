@@ -1473,13 +1473,13 @@ test("the plugin reads nothing of Cindy's private app data and nothing under a C
 });
 
 // akiiwa-games/magpie-agentcompass-router at this commit, src/<source>.js. To update: run scripts/vendor_engine.mjs, then these digests.
-const MAGPIE_COMMIT = 'e49bda0c73713f11b739dd53d9a8d5d82d1bb7f0';
+const MAGPIE_COMMIT = '1bd01814e1f950628ebf44b3de0679218ec7bffb';
 const MAGPIE_SHA256 = {
   'axis-scores': '7f99cb40478aea598bef9e7580d8ff5315d74000d7576851906432dbc925a028',
   allocator: '87dec20fc06bde780aef9717dc7b52d154e380e9e4c6474b465fc9ff99fe1074',
   'candidate-eval': '8be539923c2e3069a4c743d2df6498fe0e0f7e43e939b06b169fd5cc0e129256',
   'candidate-ranking': '03cd40eb6217a160e9a872239ee45acf3114933d5a6f00e48bc52fb7685f77cd',
-  catalog: '20a124e884609c97bc3400ea626bc7693d5c826605398c51cf1872763e077004',
+  catalog: '85491a9fdf0a1b1e5d8a9aed8b442f69dd63d83b5bce71dec58ddfc18ab0e635',
   continuity: 'd00695c2846bcfaf9413de11a4a8e1a6603a21b7887035bc8ccdc57895de35a9',
   fleet: 'dbf7a159aabca3c109d89f19af722e9e3d1b797fbbe9a7c359d894e8314039aa',
   plans: 'dc07135b26501a1cfe4d65cb471d13319070afa25c38fe16b6834f6dad04400a',

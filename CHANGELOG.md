@@ -2,7 +2,7 @@
 
 ## 0.6.0
 
-- **The engine of AgentCompass v0.7.1.** Re-vendored at Magpie `e49bda0` (0.4.0), which ports AgentCompass v0.7.1 (`e35a462`): the reference data of that
+- **The engine of AgentCompass v0.7.1.** Re-vendored at Magpie `1bd0181` (0.4.0), which ports AgentCompass v0.7.1 (`e35a462`): the reference data of that
   release (a value at every effort a gateway offers, or a declared known gap), efforts `none` to `ultra`, a capability read at the row's effort, and the
   user-score rules of v0.7.1. `plugin/engine/released-names.mjs` is new (vendored like the rest). The classifier prompt, the profile schema and
   `classifier-cases.json` are byte for byte those of v0.7.0, so the `roll` profile, the score cache (version 5) and the classifier cases do not change; the case
@@ -13,8 +13,8 @@
   name and reads no local user-score table.
 - **A family name's warning** no longer says the name is scored as an estimate of its series' row: such a name has no scores (the engine already routed it so).
 - Measured on the 102-row catalog of the real Cindy 0.1.140 run (399 offered pairs, every one a candidate): with the profile of that record, all 399 route
-  automatically (0.5.0: 111); the 288 pairs 0.5.0 left out for missing data are all covered by the v0.7.1 data. With a visual or GUI profile 321 route: 36 pairs
-  are on models that take no image input and 42 on models whose image input has no cited source.
+  automatically (0.5.0: 111). Of the 288 pairs 0.5.0 left out for missing data, 279 are covered by the v0.7.1 data; the other 9 are among the 18 pairs named
+  below. With a visual or GUI profile 321 route: 36 pairs are on models that take no image input and 42 on models whose image input has no cited source.
 - **Two model names are served as other weights than the row they name.** On that catalog the provider's own listing identifies
   `deepseek/deepseek-v4-pro` as `deepseek-v4-pro-0813` and `deepseek/deepseek-v4-flash` as `deepseek-v4.1-flash-1017`, while the name resolves to the
   `deepseek-v4-pro` and `deepseek-v4-flash` rows; the plugin scores them as those rows. The 18 pairs (3 efforts on each harness) are routed automatically, as

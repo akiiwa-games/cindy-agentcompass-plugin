@@ -7,7 +7,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
-export const DEFAULT_COMMIT = 'e49bda0c73713f11b739dd53d9a8d5d82d1bb7f0';
+export const DEFAULT_COMMIT = '1bd01814e1f950628ebf44b3de0679218ec7bffb';
 
 // plugin/engine/<name>.mjs: src/<source>.js
 export const VENDORED_SOURCES = {

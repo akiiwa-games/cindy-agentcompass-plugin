@@ -3,7 +3,7 @@
 What only this plugin has: its tools, two engines, profile contract, classifier, state files, safety boundary and tests. Scoring formulas, tie-breaks, quota
 pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.1/docs/technical-reference.md),
 [router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.1/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
-AgentCompass v0.7.1 (`e35a462`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `e49bda0` (0.4.0).
+AgentCompass v0.7.1 (`e35a462`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `1bd0181` (0.4.0).
 
 ## Layout
 
