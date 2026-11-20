@@ -12,6 +12,10 @@
   `deepseek/deepseek-v4-flash` as `deepseek-v4.1-flash-1017`, the weights DeepSeek serves under those names. A row on a provider that declares the name with no
   row (retired there, or served as other weights) is its own model with no scores: it leaves automatic routing with the reason in `decision.warnings`, and a
   route that names it still launches. No such row is in Cindy's live catalog of 0.1.140.
+- **A catalog row that lists no efforts is one candidate at `default`, launched with `""`.** Cindy accepts a task on a row with `efforts: []` only with effort
+  `""`; earlier versions offered such a row at efforts the engine read from a provider family it inferred from the model's name (a Pi row of `openai-codex/gpt-6.1-sol` at
+  Codex's `ultra`, a Pi `deepseek/*` row at every timed effort) and launched each of them with `""`. Now it is scored once, where the data reads `default`, and
+  every row is the engine's on its own harness. No row of the saved catalogs (0.1.121: 11 rows, 0.1.140: 102) lists no efforts.
 - **No interface change.** `ghost.json` and its locales change only the engine version named in the `profile` description and the manifest version.
 - **State written by 0.5.0** is read as it is: the score cache keys on the unchanged prompt digest, receipts are records, cooldowns key on the catalog's own
   route (harness, provider, model id), and `config.json`, `router.json` and `account-map.json` name no model. The plugin keeps no user choice keyed by a model

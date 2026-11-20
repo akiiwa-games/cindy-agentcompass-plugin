@@ -1,6 +1,6 @@
 // The built-in AgentCompass router for Cindy: classifies the task through Cindy's quick-text channel (or uses an explicit caller
 // profile), applies the profile-driven split and self gates, and ranks every route the user's Cindy can actually run (its live
-// `tasks.models()` catalog) with the AgentCompass v0.7.1 allocator, by capability fit and session continuity: the catalog cannot say
+// `tasks.models()` catalog) with the AgentCompass v0.7.2 allocator, by capability fit and session continuity: the catalog cannot say
 // which connection is the user's own sign-in and which is the Cindy gateway, so no quota reading is attached to any of them and every
 // row runs on the engine's built-in gateway account. No keyword/regex task heuristics, no network, no credentials, no third-party modules.
 import fs from 'node:fs';
@@ -12,6 +12,8 @@ import {ROUTES} from './catalog.mjs';
 import {taskKind} from './task-intake.mjs';
 import {GATEWAY_ACCOUNT} from './fleet.mjs';
 
+// The one configuration of a catalog row that lists no efforts (AgentCompass reads `default` as its data declares).
+const ONE_CONFIGURATION = 'default';
 const TASK_COUNT_BUCKETS = new Set(TASK_COUNTS);
 const ACCESS_SET = new Set(ACCESS_LEVELS);
 const PROFILE_INTEGER_ENTRIES = Object.entries(PROFILE_INTEGERS);
@@ -21,7 +23,7 @@ export const HARNESS = {cc: 'claude', codex: 'codex', pi: 'pi'};
 export const routeKey = (harness, providerId, model) => `${harness}\0${providerId}\0${model}`;
 const MODE = {claude: 'bypassPermissions', codex: 'full-access', pi: 'full-access'};
 
-// ---- classifier schema & prompt (AgentCompass v0.7.1: scorer_client.py SCORER_PROMPT, task_intake.py TASK_PROFILE_SCHEMA) -------
+// ---- classifier schema & prompt (AgentCompass v0.7.2: scorer_client.py SCORER_PROMPT, task_intake.py TASK_PROFILE_SCHEMA) -------
 // The 11 work kinds a classifier may name (task_intake.WORK_KINDS); `other_or_mixed` is a route, never an answer.
 export {WORK_KINDS};
 
@@ -163,7 +165,7 @@ export const ONESHOT_PROMPT_LIMIT = 32768;
 // The host answers (or reports TIMEOUT) within 60 s; this only ends the wait on a host that never answers.
 export const DEFAULT_CLASSIFIER_TIMEOUT_MS = 65000;
 export const DEFAULT_CLASSIFIER_CACHE_TTL_MS = 10 * 60 * 1000;
-// 5: the v0.7.0 profile, unchanged in v0.7.1. An entry of an older version is a miss, and ages out of the file within the cache's lifetime.
+// 5: the v0.7.0 profile, unchanged through v0.7.2. An entry of an older version is a miss, and ages out of the file within the cache's lifetime.
 const SCORE_CACHE_VERSION = 5;
 const SCORE_CACHE_MAX = 200;
 
@@ -596,7 +598,10 @@ export function routeTask(task, catalog, {
   const pinEffort = constraintEffort ? String(constraintEffort).trim().toLowerCase() : null;
   const pinned = pinModel || pinEffort ? {model: pinModel, effort: pinEffort} : null;
   const pinnedInfo = pinned ? {pinned} : {};
-  const offeredEfforts = row => (row.efforts?.length ? row.efforts : [row.route.effort]);
+  // The efforts a catalog row lists. A row that lists none is one configuration: Cindy accepts a task on it only with effort ""
+  // (`appDefaultModelControl.ts`), so the engine scores it once, at `default` (read as the data reads `default`), and it is launched
+  // with "". Which effort Cindy then runs is its own and is not verified.
+  const offeredEfforts = row => (row.efforts || []).filter(Boolean);
 
   const runnable = (catalog?.models || []).filter(row => HARNESS[row?.route?.agentKind] && row.route.providerId && row.route.model);
 
@@ -722,8 +727,9 @@ export function routeTask(task, catalog, {
   const allCooling = skipped.length === runnable.length;
   const rows = allCooling ? runnable : runnable.filter(row => !coolingOf(row));
 
-  // One catalog row is one pool entry: the efforts this row offers are the ones it runs at (the engine's shipped launch table removes
-  // none of them), and every row draws on the engine's
+  // One catalog row is one pool entry on its harness (`provider`: the engine reads no provider family from the model's name): the
+  // efforts this row offers are the ones it runs at (the engine's shipped launch table removes none of them), a row that offers none
+  // is its one configuration at `default`, and every row draws on the engine's
   // built-in unmetered gateway account: no quota reading is attached to a connection. Rows of the harness a route kind names first go first: the engine breaks a tie of
   // everything else (one model at one effort on two harnesses) by that order, so it moves no other model.
   const kind = taskKind({profile}, ROUTES);
@@ -731,15 +737,16 @@ export function routeTask(task, catalog, {
   const rowById = new Map();
   const entries = ordered.map(row => {
     const harness = HARNESS[row.route.agentKind];
-    const offered = offeredEfforts(row).filter(Boolean);
+    const offered = offeredEfforts(row);
     const id = `${harness}/${row.route.providerId}/${row.route.model}`;
     rowById.set(id, row);
     return {
       id,
       model: row.route.model,
+      provider: harness,
       harness,
       account: GATEWAY_ACCOUNT,
-      ...(offered.length ? {efforts: offered} : {}),
+      efforts: offered.length ? offered : [ONE_CONFIGURATION],
     };
   });
   const rowOf = candidate => rowById.get(candidate.id) || rowById.get(String(candidate.id).slice(0, String(candidate.id).lastIndexOf(':')));
@@ -786,7 +793,7 @@ export function routeTask(task, catalog, {
   }
   // Fast mode is never chosen: it needs a quota reading attached to the Codex sign-in's own connection, which the catalog cannot name.
   // `wants_fast` stays in the profile and in the decision as stated.
-  const launchEffort = (candidate, row) => (offeredEfforts(row).filter(Boolean).length ? candidate.effort : (row.route.effort ?? ''));
+  const launchEffort = (candidate, row) => (offeredEfforts(row).length ? candidate.effort : '');
   const route = bestRow.route;
   const harness = HARNESS[route.agentKind];
   const bundle = {provider: harness, harness, account: route.providerId, providerId: route.providerId,

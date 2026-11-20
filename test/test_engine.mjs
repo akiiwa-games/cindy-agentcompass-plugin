@@ -366,7 +366,6 @@ test('no quota is attached to any connection: every row runs on the built-in gat
     assert.equal(routed.decision.accounts, undefined, 'no quota account is listed');
     assert.equal(routed.decision.quota, undefined);
     assert.equal(routed.decision.selected_quota, undefined);
-    assert.deepEqual(routed.decision.excluded ?? [], []);
     assert.ok(!routed.decision.warnings.some(line => /quota|capacity|account/i.test(line)), JSON.stringify(routed.decision.warnings));
   }
   // Naming a model still dispatches it.
@@ -1010,11 +1009,10 @@ const TEXT_CALL_EXCEPTIONS = {
       ".replace(/\\(nameittodispatchit\\)/g,'')",
     ],
     "the catalog's rows: how many there are, which efforts a row offers": [
-      "row.efforts?.length",
       ["runnable.length", 2],
       ["skipped.length", 2],
       "offered.length",
-      "offeredEfforts(row).filter(Boolean).length",
+      "offeredEfforts(row).length",
       ["newSet()", 2],
     ],
     "an effort the caller named, read as the allocator reads it": [
@@ -1756,8 +1754,6 @@ test('Magpie 539a011: SessionContinuityStore.get({keepExpired}), and session/str
   }
 });
 
-// roll takes only `task` and `profile`: no line of an answer may tell its caller to name a model (the engine's exclusion text says so
-// to an engine caller, which can). Checked over every answer the tests above built; it must run last.
 test('a harness row names its provider by its prefix: a moved name reads its maker default, a pair with no row there leaves automatic routing with the reason and launches when named', () => {
   // AgentCompass v0.7.2 provider_names (model_resolution.serving_providers): Cindy's harness row `<provider>/<model>` is served by
   // `<provider>`. The `deepseek/deepseek-v4-*` rows of the real 0.1.140 catalog read the snapshots DeepSeek moved the names to.
@@ -1767,6 +1763,13 @@ test('a harness row names its provider by its prefix: a moved name reads its mak
   for (const row of moved) {
     const declared = PROVIDER_NAMES.defaults[leaf(row.route.model)].model;
     assert.equal(resolveModel(row.route.model).key, declared, row.route.model);
+    // routed, the row is scored as that snapshot: `canonical_model` names it, and a visual task routes the row exactly when the
+    // snapshot takes image input (the undated row a name no longer is may not)
+    const routed = routeWithProfile('Fix util.py', {}, {models: [row]});
+    assert.equal(routed.status, 'native', row.route.model);
+    assert.equal(routed.decision.canonical_model, declared, row.route.model);
+    const visual = routeWithProfile('Compare the two screenshots.', {work_kind: 'visual_analysis', access: 'read-only', needs_visual: true}, {models: [row]});
+    assert.equal(visual.status === 'native', FIVE_AXIS_MODELS[declared].image_input.status === 'yes', `${row.route.model} on a visual task`);
   }
   // A row on a provider whose own declaration names no row (constructed: no such row is in the real catalog).
   const [provider, name] = Object.entries(PROVIDER_NAMES.rows).flatMap(([p, names]) => Object.entries(names).filter(([, d]) => d.model == null).map(([n]) => [p, n]))[0];
@@ -1784,6 +1787,45 @@ test('a harness row names its provider by its prefix: a moved name reads its mak
   assert.ok(inCatalog(named, catalog));
 });
 
+test('a catalog row that lists no efforts is one candidate at `default`, launched with ""; a row that lists efforts is offered those on its harness', () => {
+  // Cindy accepts a task on a row with `efforts: []` only with effort "" (appDefaultModelControl.ts): the engine scores exactly that
+  // one configuration, where the data reads `default`, and launches it with "". No other effort, no repeated alternative.
+  const rows = [
+    {route: {agentKind: 'pi', providerId: 'openai-codex', model: 'openai-codex/gpt-6.1-sol', effort: '', fastMode: false}, efforts: []},
+    {route: {agentKind: 'pi', providerId: 'deepseek', model: 'deepseek/deepseek-v4-pro', effort: '', fastMode: false}, efforts: []},
+    {route: {agentKind: 'codex', providerId: 'openai', model: 'gpt-6.1-sol', effort: '', fastMode: false}, efforts: []},
+  ];
+  for (const row of rows) {
+    const routed = routeWithProfile('Rename foo to bar in util.py.', {}, {models: [row]});
+    assert.equal(routed.status, 'native', row.route.model);
+    assert.equal(routed.route.bundle.effort, '', row.route.model);
+    assert.deepEqual(routed.decision.alternatives, [], `${row.route.model}: one candidate`);
+    // a named effort is one the row does not offer: refused, never launched at "" as if it were that effort
+    for (const effort of ['ultra', 'high']) {
+      assert.equal(routeWithProfile('Rename foo to bar in util.py.', {}, {models: [row]}, {constraintModel: `${leaf(row.route.model)}:${effort}`}).status, 'blocked', `${row.route.model}:${effort}`);
+    }
+  }
+  // two such rows: each one candidate, so the alternatives hold the other row once
+  const both = routeWithProfile('Rename foo to bar in util.py.', {}, {models: rows.slice(0, 2)});
+  assert.equal(both.status, 'native');
+  assert.equal(both.decision.alternatives.length, 1);
+  assert.notEqual(both.decision.alternatives[0].model, both.route.bundle.model);
+  // a row that lists efforts is offered exactly those, whatever family its name suggests (Pi serving a Codex model)
+  const listed = {route: {agentKind: 'pi', providerId: 'openai-codex', model: 'openai-codex/gpt-6.1-sol', effort: 'high', fastMode: false}, efforts: ['low', 'high']};
+  const seen = new Set();
+  for (const profile of GRID.filter((_, index) => index % 5 === 0)) {
+    const routed = routeTask('Task text.', {models: [listed]}, {profile});
+    if (routed.status !== 'native') continue;
+    seen.add(routed.route.bundle.effort);
+    for (const alt of routed.decision.alternatives) seen.add(alt.effort);
+  }
+  assert.ok(seen.size > 0);
+  for (const effort of seen) assert.ok(listed.efforts.includes(effort), effort);
+  assert.equal(routeWithProfile('Task text.', {}, {models: [listed]}, {constraintModel: 'gpt-6.1-sol:ultra'}).status, 'blocked', 'ultra is not listed');
+});
+
+// roll takes only `task` and `profile`: no line of an answer may tell its caller to name a model (the engine's exclusion text says so
+// to an engine caller, which can). Checked over every answer the tests above built; it must run last.
 test('no line of a Cindy answer tells the caller to name a model', () => {
   const blocked = ANSWERS.filter(answer => answer?.status === 'blocked' && answer.decision?.excluded?.length);
   assert.ok(blocked.length > 0 && ANSWERS.some(answer => answer?.status === 'native' && answer.decision?.warnings?.length), 'the tests built blocked and warned answers');

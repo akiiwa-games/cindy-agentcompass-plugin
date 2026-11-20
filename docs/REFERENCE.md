@@ -89,7 +89,10 @@ receipt as `router.stdout.json`.
 ## Routing around the engine
 
 - **Native.** `selectBestRoute` scores every Claude, Codex and Pi row with each effort the row offers, from the profile; the best net score starts. The efforts a row offers are Cindy's own (the row's
-  `efforts`, else `route.effort`): Cindy launches the task, so the launch table the engine ships (`dispatch_efforts`, a record of what was verified when the data was released) removes none of them.
+  `efforts`): Cindy launches the task, so the launch table the engine ships (`dispatch_efforts`, a record of what was verified when the data was released) removes none of them,
+  and the row is the engine's on its harness, never on a provider family read from the model's name. A row that lists no efforts (`efforts: []`) is one configuration:
+  Cindy accepts a task on it only with effort `""`, so it is one candidate, scored where the data reads `default`, and launched with `""` (which effort Cindy then runs is
+  its own and has not been verified).
   An offered effort the shipped data has no score for is a data gap (below), not a refusal. Where one model at one effort is offered by both Pi and its native CLI at
   the same score, the harness order of the work kind decides.
 - **Data gaps.** A row with missing category scores or no Time/Task at its effort, an unpriced billed account or unknown capacity leaves automatic routing and is listed in `decision.excluded`; naming the model (`constraintModel` / `pinnedModel`,
