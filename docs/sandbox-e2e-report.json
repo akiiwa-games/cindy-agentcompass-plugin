@@ -4,7 +4,7 @@
   "linux": {
    "kind": "cindy-agentcompass-plugin sandbox e2e",
    "label": "linux",
-   "started_at": "2026-11-19T13:43:05.472Z",
+   "started_at": "2026-11-20T07:49:08.986Z",
    "operations": [
     {
      "name": "isolation",
@@ -33,7 +33,7 @@
      "intent": "the plugin boundary, the real worker.cjs bridge, the build script and the hotfix refusals, run inside this sandbox",
      "checks": [
       {
-       "name": "node --test: 129 passed, 0 failed",
+       "name": "node --test: 131 passed, 0 failed",
        "ok": true
       },
       {
@@ -657,14 +657,14 @@
     "os_release": "6.18.40.1-microsoft-standard-WSL2",
     "node": "v24.22.2",
     "python": "3.12.16",
-    "agentcompass_version": "0.7.2",
+    "agentcompass_version": "0.7.3",
     "agentcompass_checkout": "<agentcompass-checkout>",
     "sandbox_root": "<sandbox>",
-    "scorer": "http://127.0.0.1:42375/v1"
+    "scorer": "http://127.0.0.1:34265/v1"
    },
    "unit_tests": {
     "node": {
-     "pass": 129,
+     "pass": 131,
      "fail": 0
     },
     "python": {
@@ -686,7 +686,7 @@
      "ko"
     ]
    },
-   "finished_at": "2026-11-19T13:44:17.982Z",
+   "finished_at": "2026-11-20T07:49:51.168Z",
    "summary": {
     "operations": 28,
     "checks": 119,
@@ -698,7 +698,7 @@
   "win32": {
    "kind": "cindy-agentcompass-plugin sandbox e2e",
    "label": "win32",
-   "started_at": "2026-11-19T09:48:17.803Z",
+   "started_at": "2026-11-20T07:47:21.289Z",
    "operations": [
     {
      "name": "isolation",
@@ -727,7 +727,7 @@
      "intent": "the plugin boundary, the real worker.cjs bridge, the build script and the hotfix refusals, run inside this sandbox",
      "checks": [
       {
-       "name": "node --test: 128 passed, 0 failed",
+       "name": "node --test: 131 passed, 0 failed",
        "ok": true
       },
       {
@@ -1351,14 +1351,14 @@
     "os_release": "10.0.26100",
     "node": "v24.12.0",
     "python": "3.13.7",
-    "agentcompass_version": "0.7.1",
+    "agentcompass_version": "0.7.3",
     "agentcompass_checkout": "<agentcompass-checkout>",
     "sandbox_root": "<sandbox>",
-    "scorer": "http://127.0.0.1:60593/v1"
+    "scorer": "http://127.0.0.1:59170/v1"
    },
    "unit_tests": {
     "node": {
-     "pass": 128,
+     "pass": 131,
      "fail": 0
     },
     "python": {
@@ -1380,7 +1380,7 @@
      "ko"
     ]
    },
-   "finished_at": "2026-11-19T09:49:37.740Z",
+   "finished_at": "2026-11-20T07:48:48.371Z",
    "summary": {
     "operations": 28,
     "checks": 119,
