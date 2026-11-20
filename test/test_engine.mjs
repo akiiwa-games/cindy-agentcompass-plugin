@@ -503,7 +503,8 @@ test('a catalog row runs at every effort it lists, whatever the shipped launch t
         const named = routeWithProfile('Task text.', {}, catalog, {constraintModel: `${leaf(model)}:${effort}`});
         assert.equal(named.status, 'native', `${agentKind} ${model}@${effort}: ${JSON.stringify(named.decision?.excluded)}`);
         assert.equal(named.route.bundle.effort, effort);
-        assert.ok(!(named.decision.excluded || []).some(line => /dispatch_efforts/.test(line)));
+        // a native answer carries the engine's lines in `warnings` (`excluded` is a blocked answer's): none cites the launch table
+        assert.ok(!named.decision.warnings.some(line => /dispatch_efforts|launch table/.test(line)), JSON.stringify(named.decision.warnings));
       }
     }
   }
