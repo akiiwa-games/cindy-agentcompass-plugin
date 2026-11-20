@@ -1,0 +1,1599 @@
+{
+  "record": "Real Cindy acceptance of the Cindy plugin 0.6.0",
+  "note": "Times are UTC. The model-run answers were pasted back by a Cindy agent; the receipts and router outputs under each operation are the plugin's own files and are the primary evidence. Names, addresses and ids of the account are redacted.",
+  "build": {
+    "product_version": "0.1.143",
+    "tag": "v0.1.143",
+    "published_at": "2026-11-20T04:47:49Z",
+    "installer": "cindy-0.1.143-win32-x64-global.exe",
+    "size": 223026288,
+    "sha256": "07d5e8317d8928a109f85c46ec8200029feb1d0270a28d732d4befea0842aaad",
+    "sha256_published_by_release": "07d5e8317d8928a109f85c46ec8200029feb1d0270a28d732d4befea0842aaad",
+    "sha256_matches_release": true,
+    "signature": {
+      "Status": "Valid",
+      "Subject": "CN=X.D. Network Inc., O=X.D. Network Inc., S=Shanghai, C=CN",
+      "Issuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "Thumbprint": "BA77DEFE4143D6943407C08CAF2C75D5C9164239"
+    },
+    "installed_in_guest": "/S /currentuser, exit 0 (install.json)"
+  },
+  "install": {
+    "installer": "cindy-0.1.143-win32-x64-global.exe",
+    "sha256": "07d5e8317d8928a109f85c46ec8200029feb1d0270a28d732d4befea0842aaad",
+    "signature": "Valid",
+    "signer": "CN=X.D. Network Inc., O=X.D. Network Inc., S=Shanghai, C=CN",
+    "installer_exit": 0,
+    "installed_exe": "%USERPROFILE%\\AppData\\Local\\Programs\\Cindy\\Cindy.exe",
+    "product_version": "0.1.143",
+    "at_utc": "2026-11-20T15:02:17.1607869Z"
+  },
+  "zero_config_probe": {
+    "at_utc": "2026-11-20T15:01:55.2925653Z",
+    "commands": [
+      {
+        "name": "agentcompass",
+        "on_path": false
+      },
+      {
+        "name": "python",
+        "on_path": false
+      },
+      {
+        "name": "python3",
+        "on_path": false
+      },
+      {
+        "name": "py",
+        "on_path": false
+      },
+      {
+        "name": "node",
+        "on_path": false
+      },
+      {
+        "name": "npm",
+        "on_path": false
+      },
+      {
+        "name": "git",
+        "on_path": false
+      }
+    ],
+    "agent_compass_dir_exists": false,
+    "codex_dir_exists": false,
+    "claude_dir_exists": false,
+    "os": "Microsoft Windows 11 Enterprise 10.0.26100"
+  },
+  "plugin": {
+    "id": "agentcompass",
+    "version": "0.6.0",
+    "commit": "7b93a2c",
+    "market_commit": "2954ad69 (feat/agentcompass-plugin, agentcompass/)",
+    "engine": "Magpie port 7549882 (0.4.0) = AgentCompass v0.7.3 (3f949be), vendored unchanged",
+    "installed_from": "the market copy agentcompass/ at 2954ad69, packed and installed in place over 0.5.0 by a Cindy agent with ghost_forge from a copy in the guest; the installed package equals that tree file for file (sha256), plus Cindy's own .cindy-trust.json",
+    "installed_package": {
+      "ghost_json_version": "0.6.0",
+      "files": 30,
+      "equal_to_market_2954ad69": "every file of agentcompass/ at 2954ad69 has the same sha256 installed; only .cindy-trust.json is extra"
+    },
+    "upgraded_from": "0.5.0 = market 042ed497 (agentcompass/ ghost.json 0.5.0), installed the same way first",
+    "card": "Write access set to Full access on the plugin page; Working folder set to the calling dialogue's own folder (guest-setup.ps1 -Step workdir); both kept across the in-place upgrade (the 0.6.0 launches passed the plugin's permission and workdir check)",
+    "config_json": "{\"engine\":\"builtin\"} written before the first roll, read unchanged across the upgrade (same sha256 before and after)",
+    "catalog_probe": "test/real-cindy/catalog-probe 0.1.1"
+  },
+  "account": {
+    "signed_in": true,
+    "by": "the owner, by hand in the guest window",
+    "cloud_mode": true,
+    "local_sign_ins_copied": "none: stage-credentials.mjs and setup signin were not run; every route ran on the Cindy AI gateway (providerId xd)",
+    "quick_text_model": "the plugin card follows the system utility model, deepseek/deepseek-v4-flash on Cindy AI",
+    "redacted": "the account name, e-mail address and owner id are not recorded"
+  },
+  "setup_gate": null,
+  "catalog": {
+    "source": "tasks.models() in the guest, every row kept in catalog.json next to this record",
+    "rows": 102,
+    "models": 34,
+    "per_harness": {
+      "cc": 34,
+      "codex": 34,
+      "pi": 34
+    },
+    "providerIds": [
+      "xd"
+    ],
+    "note": "102 rows, 399 (row, effort) pairs; the same rows as the 0.1.140 catalog, field for field (True); efforts per row: {'low/medium/high/xhigh/max': 21, 'medium/high': 3, 'medium/high/max': 21, 'low/medium/high': 18, 'low/medium/high/xhigh': 15, 'minimal/low/medium/high/xhigh/max': 6, 'minimal/low/medium/high/xhigh': 3, 'low/medium/high/max': 15}; no row without efforts, none at `none`, 9 at `minimal`."
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "Live catalog against 0.1.140, coverage and routability",
+      "expectation": "399/399 routable and 399/399 covered as on 0.1.140; a pair offered but neither covered nor a declared gap is an AgentCompass finding",
+      "result": "102 rows, 399 pairs, identical to 0.1.140; v0.7.3 gateway_coverage: 399 of 399 covered (0 known gaps, 0 violations, exit 0); 0.6.0 engine: 399/399 routable on every non-visual profile, 330 on visual_analysis and gui_control; 0.5.0 engine: 111",
+      "observation": "Measured offline on the saved live catalog with the plugin's own engines (route.mjs feeding: id harness/providerId/model, presets [providerId], the row's efforts, gateway account). No pair is new, gone or uncovered.",
+      "agent_model": null,
+      "operations": [],
+      "agent_transcript": "刚刚\n已工作 14s\n\n102\n\n刚刚\n187.1k tokens\n0 条新消息\n跳到底部\n\n\n\n\nCompare the two rows from that dump by their id field and tell me if any duplicates exist.\nTab\nGPT-5.6 Luna\n中",
+      "extra": {
+        "per_effort_pairs": {
+          "low": 78,
+          "medium": 102,
+          "high": 102,
+          "xhigh": 45,
+          "max": 63,
+          "minimal": 9
+        },
+        "per_harness": {
+          "cc": 34,
+          "codex": 34,
+          "pi": 34
+        },
+        "fast_mode_rows": 12,
+        "gateway_coverage_v0_7_3": {
+          "catalog": "cindy-0.1.143 (gateway-catalog/3 built from the probe dump; rows equal to cindy-0.1.140.json in order)",
+          "cindy_pairs": 399,
+          "covered": 399,
+          "known_gap": 0,
+          "ungated": 0,
+          "whole_check_with_magpie_0_1_4470": "1273 of 1314 gated pairs covered, 41 known gaps, 0 violations, exit 0"
+        },
+        "engine_0_6_0": {
+          "code_implementation@2 demand 1/2/1/1": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "creative_ideation@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "architecture_reasoning@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "code_implementation@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "frontend_ui@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "code_audit@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "exploration_forensics@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "web_research@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "visual_analysis@2": {
+            "routable": 330,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "model does not accept image input (openrouter#modality)": 27,
+              "data error: image_input modality has no cited source (out of automatic routing; name the m": 42
+            }
+          },
+          "text_processing@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "live_loop@2": {
+            "routable": 399,
+            "candidates": 399,
+            "of": 399,
+            "out": {}
+          },
+          "gui_control@2": {
+            "routable": 330,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "model does not accept image input (openrouter#modality)": 27,
+              "data error: image_input modality has no cited source (out of automatic routing; name the m": 42
+            }
+          }
+        },
+        "engine_0_5_0": {
+          "code_implementation@2 demand 1/2/1/1": {
+            "routable": 111,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on go": 6,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on de": 39,
+              "data error: no trusted data for the demanded category coding on deepseek-v#-pro at effort ": 3,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category coding on gemini-#-hydrogen-high at ": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on me": 45,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on mi": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on mo": 12,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on ki": 12,
+              "data error: no trusted data for the demanded category coding, aesthetics on kimi-k#-pro at": 6,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on qw": 54,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on st": 9,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on te": 36,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on gl": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on z-": 12
+            }
+          },
+          "creative_ideation@2": {
+            "routable": 147,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category creativity, aesthetics on google/gem": 6,
+              "data error: no trusted data for the demanded category creativity, aesthetics on deepseek-v": 12,
+              "data error: no trusted data for the demanded category creativity, aesthetics on deepseek/d": 27,
+              "data error: no trusted data for the demanded category creativity, aesthetics on meta/muse-": 45,
+              "data error: no trusted data for the demanded category creativity, aesthetics on minimax-m#": 12,
+              "data error: no trusted data for the demanded category creativity, aesthetics on moonshotai": 12,
+              "data error: no trusted data for the demanded category creativity, aesthetics on kimi-k#-pr": 12,
+              "data error: no trusted data for the demanded category aesthetics on kimi-k#-pro at effort ": 6,
+              "data error: no trusted data for the demanded category creativity, aesthetics on qwen/qwen#": 54,
+              "data error: no trusted data for the demanded category creativity, aesthetics on stepfun/st": 9,
+              "data error: no trusted data for the demanded category creativity, aesthetics on tencent/hy": 36,
+              "data error: no trusted data for the demanded category creativity, aesthetics on glm-#-flas": 9,
+              "data error: no trusted data for the demanded category creativity, aesthetics on z-ai/glm-#": 12
+            }
+          },
+          "architecture_reasoning@2": {
+            "routable": 111,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category creativity, coding on google/gemini-": 6,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-pr": 3,
+              "data error: no trusted data for the demanded category coding on deepseek-v#-pro at effort ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-fl": 9,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek/deeps": 27,
+              "data error: no trusted data for the demanded category coding on gemini-#-hydrogen-high at ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-embe": 18,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-spar": 27,
+              "data error: no trusted data for the demanded category creativity, coding on minimax-m#-fla": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on moonshotai/kim": 12,
+              "data error: no trusted data for the demanded category creativity, coding on kimi-k#-pro at": 12,
+              "data error: no trusted data for the demanded category coding on kimi-k#-pro at effort max ": 6,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-#b ": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-fla": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-omn": 18,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-max": 12,
+              "data error: no trusted data for the demanded category creativity, coding on stepfun/step-#": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy# (m": 18,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-fl": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-pr": 9,
+              "data error: no trusted data for the demanded category creativity, coding on glm-#-flash-fr": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on z-ai/glm-#-fla": 12
+            }
+          },
+          "code_implementation@2": {
+            "routable": 111,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category creativity, coding on google/gemini-": 6,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-pr": 3,
+              "data error: no trusted data for the demanded category coding on deepseek-v#-pro at effort ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-fl": 9,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek/deeps": 27,
+              "data error: no trusted data for the demanded category coding on gemini-#-hydrogen-high at ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-embe": 18,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-spar": 27,
+              "data error: no trusted data for the demanded category creativity, coding on minimax-m#-fla": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on moonshotai/kim": 12,
+              "data error: no trusted data for the demanded category creativity, coding on kimi-k#-pro at": 12,
+              "data error: no trusted data for the demanded category coding on kimi-k#-pro at effort max ": 6,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-#b ": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-fla": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-omn": 18,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-max": 12,
+              "data error: no trusted data for the demanded category creativity, coding on stepfun/step-#": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy# (m": 18,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-fl": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-pr": 9,
+              "data error: no trusted data for the demanded category creativity, coding on glm-#-flash-fr": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on z-ai/glm-#-fla": 12
+            }
+          },
+          "frontend_ui@2": {
+            "routable": 111,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on go": 6,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on de": 39,
+              "data error: no trusted data for the demanded category coding on deepseek-v#-pro at effort ": 3,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category coding, aesthetics on gemini-#-hydro": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on me": 45,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on mi": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on mo": 12,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on ki": 12,
+              "data error: no trusted data for the demanded category coding, aesthetics on kimi-k#-pro at": 6,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on qw": 54,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on st": 9,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on te": 36,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on gl": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on z-": 12
+            }
+          },
+          "code_audit@2": {
+            "routable": 111,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category creativity, coding on google/gemini-": 6,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-pr": 3,
+              "data error: no trusted data for the demanded category coding on deepseek-v#-pro at effort ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-fl": 9,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek/deeps": 27,
+              "data error: no trusted data for the demanded category coding on gemini-#-hydrogen-high at ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-embe": 18,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-spar": 27,
+              "data error: no trusted data for the demanded category creativity, coding on minimax-m#-fla": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on moonshotai/kim": 12,
+              "data error: no trusted data for the demanded category creativity, coding on kimi-k#-pro at": 12,
+              "data error: no trusted data for the demanded category coding on kimi-k#-pro at effort max ": 6,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-#b ": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-fla": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-omn": 18,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-max": 12,
+              "data error: no trusted data for the demanded category creativity, coding on stepfun/step-#": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy# (m": 18,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-fl": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-pr": 9,
+              "data error: no trusted data for the demanded category creativity, coding on glm-#-flash-fr": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on z-ai/glm-#-fla": 12
+            }
+          },
+          "exploration_forensics@2": {
+            "routable": 111,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category creativity, coding on google/gemini-": 6,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-pr": 3,
+              "data error: no trusted data for the demanded category coding on deepseek-v#-pro at effort ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-fl": 9,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek/deeps": 27,
+              "data error: no trusted data for the demanded category coding on gemini-#-hydrogen-high at ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-embe": 18,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-spar": 27,
+              "data error: no trusted data for the demanded category creativity, coding on minimax-m#-fla": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on moonshotai/kim": 12,
+              "data error: no trusted data for the demanded category creativity, coding on kimi-k#-pro at": 12,
+              "data error: no trusted data for the demanded category coding on kimi-k#-pro at effort max ": 6,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-#b ": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-fla": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-omn": 18,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-max": 12,
+              "data error: no trusted data for the demanded category creativity, coding on stepfun/step-#": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy# (m": 18,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-fl": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-pr": 9,
+              "data error: no trusted data for the demanded category creativity, coding on glm-#-flash-fr": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on z-ai/glm-#-fla": 12
+            }
+          },
+          "web_research@2": {
+            "routable": 111,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category creativity, coding on google/gemini-": 6,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-pr": 3,
+              "data error: no trusted data for the demanded category coding on deepseek-v#-pro at effort ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek-v#-fl": 9,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category creativity, coding on deepseek/deeps": 27,
+              "data error: no trusted data for the demanded category coding on gemini-#-hydrogen-high at ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-embe": 18,
+              "data error: no trusted data for the demanded category creativity, coding on meta/muse-spar": 27,
+              "data error: no trusted data for the demanded category creativity, coding on minimax-m#-fla": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on moonshotai/kim": 12,
+              "data error: no trusted data for the demanded category creativity, coding on kimi-k#-pro at": 12,
+              "data error: no trusted data for the demanded category coding on kimi-k#-pro at effort max ": 6,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-#b ": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-fla": 12,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-omn": 18,
+              "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-max": 12,
+              "data error: no trusted data for the demanded category creativity, coding on stepfun/step-#": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy# (m": 18,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-fl": 9,
+              "data error: no trusted data for the demanded category creativity, coding on tencent/hy#-pr": 9,
+              "data error: no trusted data for the demanded category creativity, coding on glm-#-flash-fr": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding on z-ai/glm-#-fla": 12
+            }
+          },
+          "visual_analysis@2": {
+            "routable": 108,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on go": 6,
+              "model does not accept image input (openrouter#modality)": 9,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on de": 36,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category coding, aesthetics on gemini-#-hydro": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on me": 45,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on mi": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on mo": 12,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on ki": 12,
+              "data error: no trusted data for the demanded category coding, aesthetics on kimi-k#-pro at": 6,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on qw": 54,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on st": 9,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on te": 36,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on gl": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category creativity, coding, aesthetics on z-": 12
+            }
+          },
+          "text_processing@2": {
+            "routable": 147,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category creativity, aesthetics on google/gem": 6,
+              "data error: no trusted data for the demanded category creativity, aesthetics on deepseek-v": 12,
+              "data error: no trusted data for the demanded category creativity, aesthetics on deepseek/d": 27,
+              "data error: no trusted data for the demanded category creativity, aesthetics on meta/muse-": 45,
+              "data error: no trusted data for the demanded category creativity, aesthetics on minimax-m#": 12,
+              "data error: no trusted data for the demanded category creativity, aesthetics on moonshotai": 12,
+              "data error: no trusted data for the demanded category creativity, aesthetics on kimi-k#-pr": 12,
+              "data error: no trusted data for the demanded category aesthetics on kimi-k#-pro at effort ": 6,
+              "data error: no trusted data for the demanded category creativity, aesthetics on qwen/qwen#": 54,
+              "data error: no trusted data for the demanded category creativity, aesthetics on stepfun/st": 9,
+              "data error: no trusted data for the demanded category creativity, aesthetics on tencent/hy": 36,
+              "data error: no trusted data for the demanded category creativity, aesthetics on glm-#-flas": 9,
+              "data error: no trusted data for the demanded category creativity, aesthetics on z-ai/glm-#": 12
+            }
+          },
+          "live_loop@2": {
+            "routable": 111,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category coding, tool_operation on google/gem": 6,
+              "data error: no trusted data for the demanded category coding, tool_operation on deepseek-v": 12,
+              "data error: no trusted data for the demanded category coding on deepseek-v#-pro at effort ": 3,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category coding, tool_operation on deepseek/d": 27,
+              "data error: no trusted data for the demanded category coding on gemini-#-hydrogen-high at ": 3,
+              "data error: no trusted data for the demanded category coding, tool_operation on meta/muse-": 45,
+              "data error: no trusted data for the demanded category coding, tool_operation on minimax-m#": 12,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category coding, tool_operation on moonshotai": 12,
+              "data error: no trusted data for the demanded category coding, tool_operation on kimi-k#-pr": 18,
+              "data error: no trusted data for the demanded category coding, tool_operation on qwen/qwen#": 54,
+              "data error: no trusted data for the demanded category coding, tool_operation on stepfun/st": 9,
+              "data error: no trusted data for the demanded category coding, tool_operation on tencent/hy": 36,
+              "data error: no trusted data for the demanded category coding, tool_operation on glm-#-flas": 9,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3,
+              "data error: no trusted data for the demanded category coding, tool_operation on z-ai/glm-#": 12
+            }
+          },
+          "gui_control@2": {
+            "routable": 108,
+            "candidates": 399,
+            "of": 399,
+            "out": {
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort low (": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort mediu": 3,
+              "data error: no trusted data for the demanded category coding on gpt-#-luna at effort xhigh": 3,
+              "data error: no trusted data for the demanded category coding, aesthetics, tool_operation o": 249,
+              "model does not accept image input (openrouter#modality)": 9,
+              "data error: no trusted data for the demanded category coding on claude-haiku-#-# (missing ": 15,
+              "data error: no trusted data for the demanded category coding, tool_operation on gemini-#-h": 3,
+              "data error: no trusted data for the demanded category coding on minimax-m#-flash (missing ": 3,
+              "data error: no trusted data for the demanded category coding on glm-#-flash-free (missing ": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "One ordinary edit, classified on a real quick-text model (plugin 0.6.0)",
+      "expectation": "installed ghost.json says 0.6.0; the route is a row of the live catalog at an effort that row lists",
+      "result": "ghost.json 0.6.0; classifier xd/deepseek/deepseek-v4-flash: code_implementation, primary_level 1, axis_demand 0/1/0/0; route codex / xd / openai/gpt-6.1-terra at low (a live row listing low..max); completed; cleaned",
+      "observation": "The same task text shape on 0.5.0 (scenario 7, task A) got the same profile and the same route.",
+      "agent_model": null,
+      "operations": [
+        {
+          "operation": "e625f6fd3a96fa46794ac27f67bf042a71ead1cd",
+          "router": {
+            "status": "native",
+            "engine": "builtin",
+            "route": {
+              "bundle": {
+                "provider": "codex",
+                "harness": "codex",
+                "account": "xd",
+                "providerId": "xd",
+                "model": "openai/gpt-6.1-terra",
+                "effort": "low",
+                "fast": false,
+                "modeId": "full-access"
+              }
+            },
+            "decision": {
+              "work_kind": "code_implementation",
+              "difficulty": "routine",
+              "axis_demand": {
+                "creativity": 0,
+                "coding": 1,
+                "aesthetics": 0,
+                "tool_operation": 0
+              },
+              "profile": {
+                "work_kind": "code_implementation",
+                "primary_level": 1,
+                "secondary_kind": "none",
+                "secondary_level": 0,
+                "local_only": true,
+                "needs_visual": false,
+                "wants_fast": false,
+                "needs_gui": false,
+                "read_only_review": false,
+                "access": "write",
+                "expected_hours": 0.05,
+                "reason": "Create a file with one line of text in the current working directory; routine localized file write.",
+                "task_count": "1",
+                "multi_task": false,
+                "axis_demand": {
+                  "creativity": 0,
+                  "coding": 1,
+                  "aesthetics": 0,
+                  "tool_operation": 0
+                },
+                "self": false
+              },
+              "profile_source": "classifier",
+              "classifier_model": "xd/deepseek/deepseek-v4-flash",
+              "read_only_review": false,
+              "classifier_calibration_cases": {
+                "included": 27,
+                "total": 27
+              },
+              "canonical_model": "gpt-6.1-terra",
+              "score": 0,
+              "components": {
+                "duration_source": "aa",
+                "duration_multiplier": 0.1322,
+                "creativity": -3.2864,
+                "coding": -2.2525,
+                "aesthetics": -2.395,
+                "tool_operation": -0.941,
+                "share_creativity": 0.0471,
+                "share_coding": 0.1404,
+                "share_aesthetics": 0.1275,
+                "share_tool_operation": 0.6698,
+                "five_axis_level": -2.2525,
+                "five_axis_shortfall": 0,
+                "fit": 0,
+                "continuity": 0,
+                "opportunity_cost": 0,
+                "quota_price": 0,
+                "need_probability": 0,
+                "need_probability_end": 0,
+                "earliest_reset_hours": null,
+                "harness_place": 0,
+                "decided_by": "tie"
+              },
+              "wants_fast": false,
+              "warnings": [],
+              "alternatives": [
+                {
+                  "agentKind": "cc",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6.1-terra",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "pi",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6.1-terra",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "codex",
+                  "providerId": "xd",
+                  "model": "meta/muse-ember",
+                  "effort": "medium",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "cc",
+                  "providerId": "xd",
+                  "model": "meta/muse-ember",
+                  "effort": "medium",
+                  "fast": false,
+                  "score": 0
+                }
+              ]
+            }
+          },
+          "receipt": {
+            "state": "cleaned",
+            "delivery": "accepted",
+            "taskId": "f628b660-5c1d-4375-9e76-69b75eb5979a",
+            "runId": "f8c7349a-0f0e-4172-a0bc-a215cf1d56d4",
+            "route": {
+              "agentKind": "codex",
+              "model": "openai/gpt-6.1-terra",
+              "providerId": "xd",
+              "effort": "low",
+              "fastMode": false
+            },
+            "createRequest": {
+              "requestKey": "e625f6fd3a96fa46794ac27f67bf042a71ead1cd:create",
+              "title": "AgentCompass e625f6fd3a96",
+              "route": {
+                "agentKind": "codex",
+                "model": "openai/gpt-6.1-terra",
+                "providerId": "xd",
+                "effort": "low",
+                "fastMode": false
+              },
+              "permissionMode": "bypassPermissions"
+            },
+            "run": {
+              "runId": "f8c7349a-0f0e-4172-a0bc-a215cf1d56d4",
+              "taskId": "f628b660-5c1d-4375-9e76-69b75eb5979a",
+              "inputMessageId": "plugin-task:f8c7349a-0f0e-4172-a0bc-a215cf1d56d4",
+              "status": "completed",
+              "acceptedAt": 1795189679134,
+              "invocationId": "f8c7349a-0f0e-4172-a0bc-a215cf1d56d4",
+              "acceptedConfig": {
+                "agentKind": "codex",
+                "providerId": "xd",
+                "model": "openai/gpt-6.1-terra",
+                "effort": "low",
+                "fastMode": false
+              },
+              "usage": {
+                "status": "unavailable",
+                "reason": "Per-input usage has not been reconciled."
+              },
+              "inputClientIds": [
+                "plugin-task:f8c7349a-0f0e-4172-a0bc-a215cf1d56d4"
+              ],
+              "execution": {
+                "instanceId": "e786396f-0b71-4a02-a49d-941bdc21789a",
+                "generation": 1
+              },
+              "completedAt": 1795189687738,
+              "outputMessageId": "arcmei47d5foevljq5ccybb3"
+            },
+            "finalMessage": {
+              "id": "arcmei47d5foevljq5ccybb3",
+              "role": "assistant",
+              "content": "[Worker final report] done",
+              "shortened": false
+            },
+            "messagesComplete": true,
+            "error": null,
+            "inputText": "Create a file named note-b.txt containing the single line beta in the current working directory, then reply done.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "prompt": "Create a file named note-b.txt containing the single line beta in the current working directory, then reply done.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "accepted_at_utc": "2026-11-20T15:47:59.134Z",
+            "completed_at_utc": "2026-11-20T15:48:07.738Z"
+          },
+          "checks": {
+            "route_is_a_row_of_the_live_catalog": true,
+            "acceptedConfig_equals_route": true,
+            "task_input_is_the_task_plus_the_return_channel_contract": true,
+            "messages_complete_before_final_message_taken": true,
+            "permission_mode": "bypassPermissions"
+          }
+        }
+      ],
+      "agent_transcript": "刚刚\n已工作 21s\n\noperation: e625f6fd3a96fa46794ac27f67bf042a71ead1cd; roll status: queued; route: not returned; status: completed; messages_complete: true; final_result_summary: [Worker final report] done; cleanup: {\"status\":\"cleaned\",\"operation\":\"e625f6fd3a96fa46794ac27f67bf042a71ead1cd\",\"taskId\":\"f628b660-5c1d-4375-9e76-69b75eb5979a\",\"task_id\":\"f628b660-5c1d-4375-9e76-69b75eb5979a\"}\n\n刚刚\n313.5k tokens\n0 条新消息\n跳到底部\n\n\n\n\nCall the agentcompass plugin's roll tool once with task set to exactly this text and no profile: 'Create a file named note-c.txt containing\nTab\nGPT-5.6 Luna\n中",
+      "extra": null
+    },
+    {
+      "id": 3,
+      "title": "Efforts outside low..ultra",
+      "expectation": "a none or minimal pair, if offered, can be routed by 0.6.0 (0.5.0 could not score these efforts); observed, not forced",
+      "result": "no row offers none; 9 pairs at minimal (meta/muse-ember, meta/muse-spark-1.3, qwen/qwen3.8-omni-flash on cc, codex and pi): all 9 routable under every profile with the 0.6.0 engine; 0.5.0 left all 9 out as data errors",
+      "observation": "Checked offline on the live catalog; no live roll ranked a minimal pair first, and roll names no model, so none was launched there. The live rolls answered native with no excluded list.",
+      "agent_model": null,
+      "operations": [],
+      "agent_transcript": null,
+      "extra": {
+        "0.6.0": {
+          "claude/meta/muse-ember@minimal": {
+            "eligible": true,
+            "why": null
+          },
+          "claude/meta/muse-spark-1.3@minimal": {
+            "eligible": true,
+            "why": null
+          },
+          "claude/qwen/qwen3.8-omni-flash@minimal": {
+            "eligible": true,
+            "why": null
+          },
+          "codex/meta/muse-ember@minimal": {
+            "eligible": true,
+            "why": null
+          },
+          "codex/meta/muse-spark-1.3@minimal": {
+            "eligible": true,
+            "why": null
+          },
+          "codex/qwen/qwen3.8-omni-flash@minimal": {
+            "eligible": true,
+            "why": null
+          },
+          "pi/meta/muse-ember@minimal": {
+            "eligible": true,
+            "why": null
+          },
+          "pi/meta/muse-spark-1.3@minimal": {
+            "eligible": true,
+            "why": null
+          },
+          "pi/qwen/qwen3.8-omni-flash@minimal": {
+            "eligible": true,
+            "why": null
+          }
+        },
+        "0.5.0": {
+          "claude/meta/muse-ember@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on meta/muse-embe"
+          },
+          "claude/meta/muse-spark-1.3@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on meta/muse-spar"
+          },
+          "claude/qwen/qwen3.8-omni-flash@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-omn"
+          },
+          "codex/meta/muse-ember@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on meta/muse-embe"
+          },
+          "codex/meta/muse-spark-1.3@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on meta/muse-spar"
+          },
+          "codex/qwen/qwen3.8-omni-flash@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-omn"
+          },
+          "pi/meta/muse-ember@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on meta/muse-embe"
+          },
+          "pi/meta/muse-spark-1.3@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on meta/muse-spar"
+          },
+          "pi/qwen/qwen3.8-omni-flash@minimal": {
+            "eligible": false,
+            "why": "data error: no trusted data for the demanded category creativity, coding on qwen/qwen#-omn"
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Rows that read another row by their provider",
+      "expectation": "deepseek/deepseek-v4-pro and -flash route, scored as deepseek-v4-pro-0813 and deepseek-v4.1-flash-1017; a provider-declared row with no row leaves with a warning",
+      "result": "both still offered (18 pairs); the 0.6.0 engine reads them as deepseek-v4-pro-0813 and deepseek-v4.1-flash-1017, all 18 routable; no row on a provider that declares the name with no row (gateway_coverage: 0 ungated), and the 0.6.0 decisions carry no warning",
+      "observation": "Checked offline with the plugin's engine (canonical name per pair); not launched to check, as the plan asks. The live decisions name the winning row only, and no deepseek row won.",
+      "agent_model": null,
+      "operations": [],
+      "agent_transcript": null,
+      "extra": {
+        "0.6.0": {
+          "claude/deepseek/deepseek-v4-pro@medium": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "claude/deepseek/deepseek-v4-pro@high": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "claude/deepseek/deepseek-v4-pro@max": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "claude/deepseek/deepseek-v4-flash@medium": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          },
+          "claude/deepseek/deepseek-v4-flash@high": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          },
+          "claude/deepseek/deepseek-v4-flash@max": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          },
+          "codex/deepseek/deepseek-v4-pro@medium": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "codex/deepseek/deepseek-v4-pro@high": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "codex/deepseek/deepseek-v4-pro@max": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "codex/deepseek/deepseek-v4-flash@medium": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          },
+          "codex/deepseek/deepseek-v4-flash@high": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          },
+          "codex/deepseek/deepseek-v4-flash@max": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          },
+          "pi/deepseek/deepseek-v4-pro@medium": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "pi/deepseek/deepseek-v4-pro@high": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "pi/deepseek/deepseek-v4-pro@max": {
+            "eligible": true,
+            "canonical": "deepseek-v4-pro-0813",
+            "why": null
+          },
+          "pi/deepseek/deepseek-v4-flash@medium": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          },
+          "pi/deepseek/deepseek-v4-flash@high": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          },
+          "pi/deepseek/deepseek-v4-flash@max": {
+            "eligible": true,
+            "canonical": "deepseek-v4.1-flash-1017",
+            "why": null
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "A catalog row with no efforts",
+      "expectation": "only if tasks.models() gives a row with efforts [] or no efforts",
+      "result": "not run: every one of the 102 rows lists efforts and route.effort is one of them",
+      "observation": null,
+      "agent_model": null,
+      "operations": [],
+      "agent_transcript": null,
+      "extra": null
+    },
+    {
+      "id": 6,
+      "title": "A visual task",
+      "expectation": "the 27 no-image pairs and the 42 pairs whose image input has no cited source are out; the route takes image input",
+      "result": "visual_analysis and gui_control: 330 routable; out: {'model does not accept image input (openrouter#modality)': 27, 'data error: image_input modality has no cited source (out of automatic routing; name the m': 42}",
+      "observation": "Checked offline on the live catalog with the plugin's engine; no visual task was launched (the run was held to three small launches).",
+      "agent_model": null,
+      "operations": [],
+      "agent_transcript": null,
+      "extra": null
+    },
+    {
+      "id": 7,
+      "title": "Upgrade in place, 0.5.0 to 0.6.0",
+      "expectation": "before: one task rolled to completion and one prepared receipt; after: the same text within 10 minutes is a cache hit (version 5, same prompt digest), the completed receipt answers status and cleanup as recorded, the prepared one routes again with the new engine, config.json and cooldown files read unchanged",
+      "result": "task A completed on 0.5.0 (codex / xd / openai/gpt-6.1-terra at low); a split answer left a prepared receipt; after the upgrade the split text, re-rolled 4 minutes after its classification, was answered from the cache (classifier_cached true, no new cache entry, version 5, prompt digest 41c24173ec9bdebe) and routed again (attempts 1 to 2, split again); task A's receipt answered status completed with messages_complete and cleanup cleaned; config.json unchanged; no cooldown file existed",
+      "observation": null,
+      "agent_model": null,
+      "operations": [
+        {
+          "operation": "2b999923adf2fd39f19ff45c9796425bee76e595",
+          "router": {
+            "status": "native",
+            "engine": "builtin",
+            "route": {
+              "bundle": {
+                "provider": "codex",
+                "harness": "codex",
+                "account": "xd",
+                "providerId": "xd",
+                "model": "openai/gpt-6.1-terra",
+                "effort": "low",
+                "fast": false,
+                "modeId": "full-access"
+              }
+            },
+            "decision": {
+              "work_kind": "code_implementation",
+              "difficulty": "routine",
+              "axis_demand": {
+                "creativity": 0,
+                "coding": 1,
+                "aesthetics": 0,
+                "tool_operation": 0
+              },
+              "profile": {
+                "work_kind": "code_implementation",
+                "primary_level": 1,
+                "secondary_kind": "none",
+                "secondary_level": 0,
+                "local_only": true,
+                "needs_visual": false,
+                "wants_fast": false,
+                "needs_gui": false,
+                "read_only_review": false,
+                "access": "write",
+                "expected_hours": 0.05,
+                "reason": "Trivial single-file creation writing one line of text; localized routine edit.",
+                "task_count": "1",
+                "multi_task": false,
+                "axis_demand": {
+                  "creativity": 0,
+                  "coding": 1,
+                  "aesthetics": 0,
+                  "tool_operation": 0
+                },
+                "self": false
+              },
+              "profile_source": "classifier",
+              "classifier_model": "xd/deepseek/deepseek-v4-flash",
+              "read_only_review": false,
+              "classifier_calibration_cases": {
+                "included": 27,
+                "total": 27
+              },
+              "canonical_model": "gpt-6.1-terra",
+              "score": 0,
+              "components": {
+                "duration_source": "aa",
+                "duration_multiplier": 0.1298,
+                "creativity": -2.6117,
+                "coding": -1.9061,
+                "aesthetics": -2.7178,
+                "tool_operation": -1.2495,
+                "share_creativity": 0.1695,
+                "share_coding": 0.2863,
+                "share_aesthetics": 0.0743,
+                "share_tool_operation": 0.5292,
+                "five_axis_level": -1.9061,
+                "five_axis_shortfall": 0,
+                "fit": 0,
+                "continuity": 0,
+                "opportunity_cost": 0,
+                "quota_price": 0,
+                "need_probability": 0,
+                "need_probability_end": 0,
+                "earliest_reset_hours": null,
+                "harness_place": 0,
+                "decided_by": "tie"
+              },
+              "wants_fast": false,
+              "warnings": [
+                "candidate name google/gemini-3.6-flash is not in the catalog: scored as an estimate of gemini-3.8-flash-high (its same-series row)",
+                "candidate name deepseek/deepseek-v4-flash-promo is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name deepseek/deepseek-v4-flash-vision-exp is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name deepseek/deepseek-v4.1-flash-promo is not in the catalog: scored as an estimate of deepseek-v4.1-flash-free (its same-series row)",
+                "candidate name meta/muse-ember is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name meta/muse-spark-1.3 is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name meta/muse-spark-open is not in the catalog: scored as an estimate of muse-wonder-1.0 (its same-series row)",
+                "candidate name moonshotai/kimi-k2.8-preview is not in the catalog: scored as an estimate of kimi-k3.1-pro (its same-series row)",
+                "candidate name qwen/qwen3.8-27b is not in the catalog: scored as an estimate of qwen3.8-max (its same-series row)",
+                "candidate name qwen/qwen3.8-flash is not in the catalog: scored as an estimate of qwen3-flash-2025-07-28 (its same-series row)",
+                "candidate name qwen/qwen3.8-omni-flash is not in the catalog: scored as an estimate of qwen3-flash-2025-07-28 (its same-series row)",
+                "candidate name qwen/qwen4-max is not in the catalog: scored as an estimate of qwen3.8-max (its same-series row)",
+                "candidate name stepfun/step-5-preview is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy3 is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4 is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4-flash is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name tencent/hy4-preview is not in the catalog: no scores: a demanded category is a data error, so it leaves automatic routing",
+                "candidate name z-ai/glm-5.3-flashx is not in the catalog: scored as an estimate of glm-5.3-flash-free (its same-series row)"
+              ],
+              "alternatives": [
+                {
+                  "agentKind": "cc",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6.1-terra",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "pi",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6.1-terra",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "codex",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6.2-sol",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "cc",
+                  "providerId": "xd",
+                  "model": "openai/gpt-6.2-sol",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                }
+              ]
+            }
+          },
+          "receipt": {
+            "state": "cleaned",
+            "delivery": "accepted",
+            "taskId": "609efd6f-3a0b-43e8-9d34-4175a716162f",
+            "runId": "0c98a66d-4da9-4e2e-b3a3-07d269554924",
+            "route": {
+              "agentKind": "codex",
+              "model": "openai/gpt-6.1-terra",
+              "providerId": "xd",
+              "effort": "low",
+              "fastMode": false
+            },
+            "createRequest": {
+              "requestKey": "2b999923adf2fd39f19ff45c9796425bee76e595:create",
+              "title": "AgentCompass 2b999923adf2",
+              "route": {
+                "agentKind": "codex",
+                "model": "openai/gpt-6.1-terra",
+                "providerId": "xd",
+                "effort": "low",
+                "fastMode": false
+              },
+              "permissionMode": "bypassPermissions"
+            },
+            "run": {
+              "runId": "0c98a66d-4da9-4e2e-b3a3-07d269554924",
+              "taskId": "609efd6f-3a0b-43e8-9d34-4175a716162f",
+              "inputMessageId": "plugin-task:0c98a66d-4da9-4e2e-b3a3-07d269554924",
+              "status": "completed",
+              "acceptedAt": 1795189186502,
+              "invocationId": "0c98a66d-4da9-4e2e-b3a3-07d269554924",
+              "acceptedConfig": {
+                "agentKind": "codex",
+                "providerId": "xd",
+                "model": "openai/gpt-6.1-terra",
+                "effort": "low",
+                "fastMode": false
+              },
+              "usage": {
+                "status": "unavailable",
+                "reason": "Per-input usage has not been reconciled."
+              },
+              "inputClientIds": [
+                "plugin-task:0c98a66d-4da9-4e2e-b3a3-07d269554924"
+              ],
+              "execution": {
+                "instanceId": "ef459994-e11f-4ced-abcb-904b7616bab8",
+                "generation": 1
+              },
+              "completedAt": 1795189195798,
+              "outputMessageId": "bfi5k6gpfdfpvv0v5v8qtg10"
+            },
+            "finalMessage": {
+              "id": "bfi5k6gpfdfpvv0v5v8qtg10",
+              "role": "assistant",
+              "content": "[Worker final report] done",
+              "shortened": false
+            },
+            "messagesComplete": true,
+            "error": null,
+            "inputText": "Create a file named note-a.txt containing the single line alpha in the current working directory, then reply done.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "prompt": "Create a file named note-a.txt containing the single line alpha in the current working directory, then reply done.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "accepted_at_utc": "2026-11-20T15:39:46.502Z",
+            "completed_at_utc": "2026-11-20T15:39:55.798Z"
+          },
+          "checks": {
+            "route_is_a_row_of_the_live_catalog": true,
+            "acceptedConfig_equals_route": true,
+            "task_input_is_the_task_plus_the_return_channel_contract": true,
+            "messages_complete_before_final_message_taken": true,
+            "permission_mode": "bypassPermissions"
+          }
+        },
+        {
+          "operation": "fa1d6ae903768c2c00241b0c745786bd119cfab4",
+          "router": {
+            "status": "split",
+            "engine": "builtin",
+            "task_count": "2",
+            "reason": "Bundles two independent deliverables: Japanese README translation (text_processing) and a SQL index migration (code_implementation).",
+            "profile": {
+              "work_kind": "text_processing",
+              "primary_level": 2,
+              "secondary_kind": "code_implementation",
+              "secondary_level": 2,
+              "local_only": true,
+              "needs_visual": false,
+              "wants_fast": false,
+              "needs_gui": false,
+              "read_only_review": false,
+              "access": "write",
+              "expected_hours": 0.5,
+              "reason": "Bundles two independent deliverables: Japanese README translation (text_processing) and a SQL index migration (code_implementation).",
+              "task_count": "2",
+              "multi_task": true,
+              "axis_demand": {
+                "creativity": 1,
+                "coding": 2,
+                "aesthetics": 1,
+                "tool_operation": 1
+              },
+              "self": false
+            },
+            "profile_source": "classifier",
+            "classifier_model": "xd/deepseek/deepseek-v4-flash",
+            "read_only_review": false,
+            "decision": {
+              "profile": {
+                "work_kind": "text_processing",
+                "primary_level": 2,
+                "secondary_kind": "code_implementation",
+                "secondary_level": 2,
+                "local_only": true,
+                "needs_visual": false,
+                "wants_fast": false,
+                "needs_gui": false,
+                "read_only_review": false,
+                "access": "write",
+                "expected_hours": 0.5,
+                "reason": "Bundles two independent deliverables: Japanese README translation (text_processing) and a SQL index migration (code_implementation).",
+                "task_count": "2",
+                "multi_task": true,
+                "axis_demand": {
+                  "creativity": 1,
+                  "coding": 2,
+                  "aesthetics": 1,
+                  "tool_operation": 1
+                },
+                "self": false
+              },
+              "profile_source": "classifier",
+              "classifier_model": "xd/deepseek/deepseek-v4-flash",
+              "read_only_review": false,
+              "classifier_cached": true,
+              "classifier_calibration_cases": {
+                "included": 27,
+                "total": 27
+              }
+            },
+            "next_action": "This assignment holds several independent deliverables. Split it and roll each task separately; nothing was started."
+          },
+          "receipt": {
+            "state": "prepared",
+            "route": null,
+            "run": null,
+            "finalMessage": null,
+            "messagesComplete": null,
+            "error": null,
+            "inputText": null,
+            "prompt": ""
+          }
+        }
+      ],
+      "agent_transcript": "刚刚\n已工作 28s\n\nagentcompass 0.5.0\n\n刚刚\n299.9k tokens\n0 条新消息\n跳到底部\n\n\n\n\nCall the agentcompass plugin's dump tool once and reply with the row count it returns, nothing else.\nTab\nGPT-5.6 Luna\n中\n=====\n刚刚\n已工作 27s\n\nroll status: queued; route: not returned; status status: completed; messages_complete: true; final_result_summary: [Worker final report] done\n\n刚刚\n319.3k tokens\n0 条新消息\n跳到底部\n\n\n\n\nCall the agentcompass plugin's cleanup tool once with the operation from the last roll, then reply with only its status.\nTab\nGPT-5.6 Luna\n中\n=====\n刚刚\n已工作 9s\n\nstatus: split; task_count: 2; next_action: This assignment holds several independent deliverables. Split it and roll each task separately; nothing was started.\n\n刚刚\n112.6k tokens\n0 条新消息\n跳到底部\n\n\n\n\nCall roll with task set to exactly 'Create a file named note-b.txt containing the single line beta in the current working directory, then re\nTab\nGPT-5.6 Luna\n中\n=====\n刚刚\n已工作 26s\n\nagentcompass 0.6.0\n\n刚刚\n353.9k tokens\n0 条新消息\n跳到底部\n\n\n\n\nCall the agentcompass status tool for the last operation and reply with only its status and messages_complete.\nTab\nGPT-5.6 Luna\n中\n=====\n刚刚\n已工作 8s\n\noperation: unavailable; status: split; task_count: 2; next_action: This assignment holds several independent deliverables. Split it and roll each task separately; nothing was started.\n\n刚刚\n120.4k tokens\n0 条新消息\n跳到底部\n\n\n\n\n复制 C:\\stage\\plugin-060 到 C:\\work\\agentcompass-060，用 ghost_forge 打包并就地覆盖安装，不改任何文件。只回复插件 id 和版本。\nTab\nGPT-5.6 Luna\n中\n=====\n刚刚\n已工作 10s\n\nstatus: completed; messages_complete: true; final_result_summary: [Worker final report] done\n\ncleanup: {\"status\":\"cleaned\",\"operation\":\"2b999923adf2fd39f19ff45c9796425bee76e595\",\"taskId\":\"609efd6f-3a0b-43e8-9d34-4175a716162f\",\"task_id\":\"609efd6f-3a0b-43e8-9d34-4175a716162f\"}\n\n刚刚\n184.1k tokens\n0 条新消息\n跳到底部\n\n\n\n\nCall the plugin's roll tool with the two-job text from before, no profile, then immediately call stop on the returned operation; reply with\nTab\nGPT-5.6 Luna\n中",
+      "extra": {
+        "split_receipt": {
+          "pre_upgrade": {
+            "state": "prepared",
+            "attempts": 1,
+            "router_status": "split",
+            "task_count": "2",
+            "classifier_model": "xd/deepseek/deepseek-v4-flash",
+            "classifier_cached": null
+          },
+          "after_reroll": {
+            "state": "prepared",
+            "attempts": 2,
+            "router_status": "split",
+            "task_count": "2",
+            "classifier_model": "xd/deepseek/deepseek-v4-flash",
+            "classifier_cached": true
+          }
+        },
+        "task_a_receipt": {
+          "pre_upgrade": {
+            "state": "completed",
+            "runId": "0c98a66d-4da9-4e2e-b3a3-07d269554924",
+            "run_status": "completed",
+            "messagesComplete": true
+          },
+          "final": {
+            "state": "cleaned",
+            "runId": "0c98a66d-4da9-4e2e-b3a3-07d269554924",
+            "run_status": "completed",
+            "messagesComplete": true
+          }
+        },
+        "score_cache": {
+          "pre_upgrade": [
+            {
+              "key": "beac8f0dcf7cf2bf:114",
+              "version": 5,
+              "prompt_digest": "41c24173ec9bdebe",
+              "saved_at_ms": 1795189186298,
+              "task_head": "Create a file named note-a.txt containin"
+            },
+            {
+              "key": "f74fc0d7a0c1bfd5:167",
+              "version": 5,
+              "prompt_digest": "41c24173ec9bdebe",
+              "saved_at_ms": 1795189228961,
+              "task_head": "Two independent jobs that share nothing:"
+            }
+          ],
+          "after_reroll": [
+            {
+              "key": "beac8f0dcf7cf2bf:114",
+              "version": 5,
+              "prompt_digest": "41c24173ec9bdebe",
+              "saved_at_ms": 1795189186298,
+              "task_head": "Create a file named note-a.txt containin"
+            },
+            {
+              "key": "f74fc0d7a0c1bfd5:167",
+              "version": 5,
+              "prompt_digest": "41c24173ec9bdebe",
+              "saved_at_ms": 1795189228961,
+              "task_head": "Two independent jobs that share nothing:"
+            }
+          ]
+        },
+        "config_json_sha256": {
+          "pre_upgrade": "32282296f4af4eea5a1a1bfd9330b06d54bd24278181181142bb45654564d087",
+          "final": "32282296f4af4eea5a1a1bfd9330b06d54bd24278181181142bb45654564d087"
+        },
+        "cooldown_files_present": {
+          "pre-upgrade": {
+            "route-cooldowns.json": false,
+            "classifier-cooldowns.json": false
+          },
+          "final": {
+            "route-cooldowns.json": false,
+            "classifier-cooldowns.json": false
+          }
+        },
+        "times_utc": {
+          "split_classified": "2026-11-20T15:40:29Z",
+          "upgrade_answered": "2026-11-20T15:44:18Z",
+          "split_rerolled": "2026-11-20T15:44:40Z"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "One launch to completion; stop",
+      "expectation": "acceptedConfig, the resolvedConfig check, a terminal status with messages_complete, cleanup archives or answers manual_cleanup_required; stop on this release",
+      "result": "task B: acceptedConfig equals the route, the resolvedConfig/permission/workdir check passed (input was sent), completed, messages_complete, cleanup cleaned. Task C (pi / xd / openai/gpt-5.6-luna at low) was stopped right after roll: stop answered failed with confirmed_terminal true, status failed with messages_complete, cleanup cleaned",
+      "observation": "Cindy reports the stopped run as failed, as 0.1.135 did; its only messages are the input and a message of role error, \"Input was already settled\". That error is timestamped 15:48:58.151Z, 55 ms before the stop tool call began (Cindy's log: completed at 15:48:58.295Z after 89 ms), and the run's completedAt is 15:48:58.274Z, so whether the cancel or Cindy's own delivery ended the run is not established. The plugin reported Cindy's state as given.",
+      "agent_model": null,
+      "operations": [
+        {
+          "operation": "ef65ab98c83e34eed5d4e79c89c58c0483af589c",
+          "router": {
+            "status": "native",
+            "engine": "builtin",
+            "route": {
+              "bundle": {
+                "provider": "pi",
+                "harness": "pi",
+                "account": "xd",
+                "providerId": "xd",
+                "model": "openai/gpt-5.6-luna",
+                "effort": "low",
+                "fast": false,
+                "modeId": "full-access"
+              }
+            },
+            "decision": {
+              "work_kind": "text_processing",
+              "difficulty": "routine",
+              "axis_demand": {
+                "creativity": 0,
+                "coding": 0,
+                "aesthetics": 0,
+                "tool_operation": 0
+              },
+              "profile": {
+                "work_kind": "text_processing",
+                "primary_level": 1,
+                "secondary_kind": "none",
+                "secondary_level": 0,
+                "local_only": true,
+                "needs_visual": false,
+                "wants_fast": false,
+                "needs_gui": false,
+                "read_only_review": false,
+                "access": "write",
+                "expected_hours": 0.05,
+                "reason": "Trivial single-file creation with one literal line; mechanical write task.",
+                "task_count": "1",
+                "multi_task": false,
+                "axis_demand": {
+                  "creativity": 0,
+                  "coding": 0,
+                  "aesthetics": 0,
+                  "tool_operation": 0
+                },
+                "self": false
+              },
+              "profile_source": "classifier",
+              "classifier_model": "xd/deepseek/deepseek-v4-flash",
+              "read_only_review": false,
+              "classifier_calibration_cases": {
+                "included": 27,
+                "total": 27
+              },
+              "canonical_model": "gpt-5.6-luna",
+              "score": 0,
+              "components": {
+                "duration_source": "series_effort",
+                "duration_multiplier": 0.0552,
+                "creativity": -3.1503,
+                "coding": -2.8281,
+                "aesthetics": -3.3851,
+                "tool_operation": -2.6449,
+                "share_creativity": 0.0866,
+                "share_coding": 0,
+                "share_aesthetics": 0,
+                "share_tool_operation": 0.0718,
+                "five_axis_level": 0,
+                "five_axis_shortfall": 0,
+                "fit": 0,
+                "continuity": 0,
+                "opportunity_cost": 0,
+                "quota_price": 0,
+                "need_probability": 0,
+                "need_probability_end": 0,
+                "earliest_reset_hours": null,
+                "harness_place": 0,
+                "decided_by": "tie"
+              },
+              "wants_fast": false,
+              "warnings": [],
+              "alternatives": [
+                {
+                  "agentKind": "cc",
+                  "providerId": "xd",
+                  "model": "openai/gpt-5.6-luna",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "codex",
+                  "providerId": "xd",
+                  "model": "openai/gpt-5.6-luna",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "pi",
+                  "providerId": "xd",
+                  "model": "meta/muse-ember",
+                  "effort": "minimal",
+                  "fast": false,
+                  "score": 0
+                },
+                {
+                  "agentKind": "pi",
+                  "providerId": "xd",
+                  "model": "meta/muse-ember",
+                  "effort": "low",
+                  "fast": false,
+                  "score": 0
+                }
+              ]
+            }
+          },
+          "receipt": {
+            "state": "cleaned",
+            "delivery": "accepted",
+            "taskId": "3a60d823-c17f-4ed5-a642-83cee637022b",
+            "runId": "05724942-0ebb-402a-8815-edf90707ab1d",
+            "route": {
+              "agentKind": "pi",
+              "model": "openai/gpt-5.6-luna",
+              "providerId": "xd",
+              "effort": "low",
+              "fastMode": false
+            },
+            "createRequest": {
+              "requestKey": "ef65ab98c83e34eed5d4e79c89c58c0483af589c:create",
+              "title": "AgentCompass ef65ab98c83e",
+              "route": {
+                "agentKind": "pi",
+                "model": "openai/gpt-5.6-luna",
+                "providerId": "xd",
+                "effort": "low",
+                "fastMode": false
+              },
+              "permissionMode": "bypassPermissions"
+            },
+            "run": {
+              "runId": "05724942-0ebb-402a-8815-edf90707ab1d",
+              "taskId": "3a60d823-c17f-4ed5-a642-83cee637022b",
+              "inputMessageId": "plugin-task:05724942-0ebb-402a-8815-edf90707ab1d",
+              "status": "failed",
+              "acceptedAt": 1795189735303,
+              "invocationId": "05724942-0ebb-402a-8815-edf90707ab1d",
+              "acceptedConfig": {
+                "agentKind": "pi",
+                "providerId": "xd",
+                "model": "openai/gpt-5.6-luna",
+                "effort": "low",
+                "fastMode": false
+              },
+              "usage": {
+                "status": "unavailable",
+                "reason": "Per-input usage has not been reconciled."
+              },
+              "completedAt": 1795189738274
+            },
+            "finalMessage": null,
+            "messagesComplete": true,
+            "error": null,
+            "inputText": "Create a file named note-c.txt containing the single line gamma in the current working directory, then reply done.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "prompt": "Create a file named note-c.txt containing the single line gamma in the current working directory, then reply done.\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+            "accepted_at_utc": "2026-11-20T15:48:55.303Z",
+            "completed_at_utc": "2026-11-20T15:48:58.274Z"
+          },
+          "checks": {
+            "route_is_a_row_of_the_live_catalog": true,
+            "acceptedConfig_equals_route": true,
+            "task_input_is_the_task_plus_the_return_channel_contract": true,
+            "messages_complete_before_final_message_taken": true,
+            "permission_mode": "bypassPermissions"
+          }
+        }
+      ],
+      "agent_transcript": "刚刚\n已工作 16s\n\noperation: ef65ab98c83e34eed5d4e79c89c58c0483af589c\n\nstop: {\"status\":\"failed\",\"operation\":\"ef65ab98c83e34eed5d4e79c89c58c0483af589c\",\"taskId\":\"3a60d823-c17f-4ed5-a642-83cee637022b\",\"runId\":\"05724942-0ebb-402a-8815-edf90707ab1d\",\"task_id\":\"3a60d823-c17f-4ed5-a642-83cee637022b\",\"run_id\":\"05724942-0ebb-402a-8815-edf90707ab1d\",\"confirmed_terminal\":true,\"next_tool\":{\"ghost_id\":\"agentcompass\",\"tool\":\"status\",\"args\":{\"operation\":\"ef65ab98c83e34eed5d4e79c89c58c0483af589c\"}},\"next_action\":\"Cindy confirmed the run failed. Call status to collect its messages, then cleanup.\"}\n\nstatus: failed; messages_complete: true; final_result_summary: \"\"\n\ncleanup: {\"status\":\"cleaned\",\"operation\":\"ef65ab98c83e34eed5d4e79c89c58c0483af589c\",\"taskId\":\"3a60d823-c17f-4ed5-a642-83cee637022b\",\"task_id\":\"3a60d823-c17f-4ed5-a642-83cee637022b\"}\n\n刚刚\n320.9k tokens\n0 条新消息\n跳到底部\n\n\n\n\n调用 agentcompass 的 roll 工具一次，task 设为：'Create a file named note-d.txt containing the single line delta in the current working directory, then\nTab\nGPT-5.6 Luna\n中",
+      "extra": null
+    },
+    {
+      "id": 9,
+      "title": "A route Cindy refuses to create",
+      "expectation": "only if it happens; not provoked",
+      "result": "not produced: Cindy created every task asked for; no route-cooldowns.json was written",
+      "observation": null,
+      "agent_model": null,
+      "operations": [],
+      "agent_transcript": null,
+      "extra": null
+    },
+    {
+      "id": 10,
+      "title": "Close-out",
+      "expectation": "no task left in Cindy; record redacted; receipts and router outputs in acceptance.json; catalog kept",
+      "result": "the three tasks were archived by cleanup (A, B, C: cleaned); the sidebar lists only the calling dialogue; record built redacted by build-record.mjs and grepped",
+      "observation": null,
+      "agent_model": null,
+      "operations": [],
+      "agent_transcript": null,
+      "extra": null
+    }
+  ],
+  "cooldown_record": null,
+  "findings": [
+    "The live catalog of Cindy 0.1.143 is the 0.1.140 catalog, row for row: 102 rows, 399 pairs, no pair new, gone or uncovered.",
+    "All 399 pairs are covered by AgentCompass v0.7.3's data and routable by the 0.6.0 engine (0.5.0: 111); with a visual or GUI demand 330 (27 no image input, 42 image input uncited).",
+    "A stopped task is reported failed by Cindy 0.1.143 (as on 0.1.135), with an error message \"Input was already settled\"; whether the stop ended it is not established (scenario 8).",
+    "The in-place upgrade kept the plugin card's Write access and Working folder; ghost_forge installed it without an approval dialog (a fresh install asked for one)."
+  ],
+  "quota_attribution": "none: plugin 0.6.0 attaches no quota to any connection; the Cindy AI balance read $1.32 in the welcome dialog before the run and $1.26 on the quota tray after it (the tray said it was updated 8 minutes earlier)",
+  "classifications_spent": {
+    "receipts_with_a_classification": 4,
+    "cache_hits": 1,
+    "classifier_model": "xd/deepseek/deepseek-v4-flash",
+    "worker_tasks_launched": 3,
+    "dialogue_agent_turns": 10
+  }
+}

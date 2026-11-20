@@ -32,6 +32,9 @@
   `deepseek-v4-flash` pairs (3 efforts on each harness) that an earlier draft of this release scored as other weights now read the snapshots their names
   serve. With a visual or GUI profile 330 route (321 before the names were read by provider: the 9 `deepseek-v4-flash` pairs now read
   `deepseek-v4.1-flash-1017`, which takes image input): 27 pairs are on models that take no image input and 42 on models whose image input has no cited source.
+- Run on real Cindy 0.1.143, signed in: [docs/real-cindy-0.1.143-plugin-0.6.0/](docs/real-cindy-0.1.143-plugin-0.6.0/README.md). Its live catalog is the 0.1.140 one row for row
+  (399 pairs, all covered and routable). Upgraded in place from 0.5.0: a prepared receipt routed again on a cached classification, a completed one answered `status` and
+  `cleanup` as recorded. A classified edit launched on `codex` / `gpt-6.1-terra` at low and completed; `stop` ran on a second task.
 
 ## 0.5.0
 

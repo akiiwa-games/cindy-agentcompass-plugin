@@ -1,0 +1,1731 @@
+{
+  "source": "tasks.models()",
+  "product_version": "0.1.143",
+  "models": [
+    {
+      "id": "[\"claude\",\"xd\",\"openai/gpt-5.6-luna\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "openai/gpt-5.6-luna",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"google/gemini-3.6-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "google/gemini-3.6-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"deepseek/deepseek-v4-pro\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "deepseek/deepseek-v4-pro",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"deepseek/deepseek-v4-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"anthropic/claude-haiku-5-5\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "anthropic/claude-haiku-5-5",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"anthropic/claude-sonnet-5-5\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "anthropic/claude-sonnet-5-5",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"deepseek/deepseek-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "deepseek/deepseek-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"deepseek/deepseek-v4-flash-promo\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "deepseek/deepseek-v4-flash-promo",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"deepseek/deepseek-v4-flash-vision-exp\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "deepseek/deepseek-v4-flash-vision-exp",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"deepseek/deepseek-v4.1-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"deepseek/deepseek-v4.1-flash-promo\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "deepseek/deepseek-v4.1-flash-promo",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"google/gemini-3.8-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "google/gemini-3.8-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"google/gemini-4-hydrogen\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "google/gemini-4-hydrogen",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"meta/muse-ember\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "meta/muse-ember",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"meta/muse-spark-1.3\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "meta/muse-spark-1.3",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"meta/muse-spark-open\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "meta/muse-spark-open",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"minimax/minimax-m3.1-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "minimax/minimax-m3.1-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"moonshotai/kimi-k2.8-preview\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "moonshotai/kimi-k2.8-preview",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"moonshotai/kimi-k3.1-pro\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "moonshotai/kimi-k3.1-pro",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"moonshotai/kimi-k3.1-pro-highspeed\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "moonshotai/kimi-k3.1-pro-highspeed",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"openai/gpt-6-luna\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "openai/gpt-6-luna",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"openai/gpt-6.1-terra\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "openai/gpt-6.1-terra",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"openai/gpt-6.2-sol\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "openai/gpt-6.2-sol",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"qwen/qwen3.8-27b\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "qwen/qwen3.8-27b",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"qwen/qwen3.8-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "qwen/qwen3.8-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"qwen/qwen3.8-omni-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "qwen/qwen3.8-omni-flash",
+        "providerId": "xd",
+        "effort": "xhigh",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"qwen/qwen4-max\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "qwen/qwen4-max",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"stepfun/step-5-preview\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "stepfun/step-5-preview",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"tencent/hy3\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "tencent/hy3",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"tencent/hy4\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "tencent/hy4",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"tencent/hy4-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "tencent/hy4-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"tencent/hy4-preview\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "tencent/hy4-preview",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"z-ai/glm-5.3-flash\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "z-ai/glm-5.3-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"claude\",\"xd\",\"z-ai/glm-5.3-flashx\"]",
+      "route": {
+        "agentKind": "cc",
+        "model": "z-ai/glm-5.3-flashx",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"openai/gpt-5.6-luna\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "openai/gpt-5.6-luna",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"google/gemini-3.6-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "google/gemini-3.6-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"deepseek/deepseek-v4-pro\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "deepseek/deepseek-v4-pro",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"deepseek/deepseek-v4-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"anthropic/claude-haiku-5-5\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "anthropic/claude-haiku-5-5",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"anthropic/claude-sonnet-5-5\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "anthropic/claude-sonnet-5-5",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"deepseek/deepseek-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "deepseek/deepseek-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"deepseek/deepseek-v4-flash-promo\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "deepseek/deepseek-v4-flash-promo",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"deepseek/deepseek-v4-flash-vision-exp\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "deepseek/deepseek-v4-flash-vision-exp",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"deepseek/deepseek-v4.1-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"deepseek/deepseek-v4.1-flash-promo\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "deepseek/deepseek-v4.1-flash-promo",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"google/gemini-3.8-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "google/gemini-3.8-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"google/gemini-4-hydrogen\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "google/gemini-4-hydrogen",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"meta/muse-ember\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "meta/muse-ember",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"meta/muse-spark-1.3\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "meta/muse-spark-1.3",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"meta/muse-spark-open\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "meta/muse-spark-open",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"minimax/minimax-m3.1-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "minimax/minimax-m3.1-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"moonshotai/kimi-k2.8-preview\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "moonshotai/kimi-k2.8-preview",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"moonshotai/kimi-k3.1-pro\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "moonshotai/kimi-k3.1-pro",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"moonshotai/kimi-k3.1-pro-highspeed\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "moonshotai/kimi-k3.1-pro-highspeed",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"openai/gpt-6-luna\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "openai/gpt-6-luna",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"openai/gpt-6.1-terra\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "openai/gpt-6.1-terra",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"openai/gpt-6.2-sol\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "openai/gpt-6.2-sol",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"qwen/qwen3.8-27b\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "qwen/qwen3.8-27b",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"qwen/qwen3.8-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "qwen/qwen3.8-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"qwen/qwen3.8-omni-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "qwen/qwen3.8-omni-flash",
+        "providerId": "xd",
+        "effort": "xhigh",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"qwen/qwen4-max\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "qwen/qwen4-max",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"stepfun/step-5-preview\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "stepfun/step-5-preview",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"tencent/hy3\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "tencent/hy3",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"tencent/hy4\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "tencent/hy4",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"tencent/hy4-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "tencent/hy4-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"tencent/hy4-preview\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "tencent/hy4-preview",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"z-ai/glm-5.3-flash\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "z-ai/glm-5.3-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"codex\",\"xd\",\"z-ai/glm-5.3-flashx\"]",
+      "route": {
+        "agentKind": "codex",
+        "model": "z-ai/glm-5.3-flashx",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"openai/gpt-5.6-luna\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "openai/gpt-5.6-luna",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"google/gemini-3.6-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "google/gemini-3.6-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"deepseek/deepseek-v4-pro\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "deepseek/deepseek-v4-pro",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"deepseek/deepseek-v4-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"anthropic/claude-haiku-5-5\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "anthropic/claude-haiku-5-5",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"anthropic/claude-sonnet-5-5\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "anthropic/claude-sonnet-5-5",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"deepseek/deepseek-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "deepseek/deepseek-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"deepseek/deepseek-v4-flash-promo\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "deepseek/deepseek-v4-flash-promo",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"deepseek/deepseek-v4-flash-vision-exp\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "deepseek/deepseek-v4-flash-vision-exp",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"deepseek/deepseek-v4.1-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"deepseek/deepseek-v4.1-flash-promo\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "deepseek/deepseek-v4.1-flash-promo",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"google/gemini-3.8-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "google/gemini-3.8-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"google/gemini-4-hydrogen\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "google/gemini-4-hydrogen",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"meta/muse-ember\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "meta/muse-ember",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"meta/muse-spark-1.3\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "meta/muse-spark-1.3",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"meta/muse-spark-open\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "meta/muse-spark-open",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"minimax/minimax-m3.1-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "minimax/minimax-m3.1-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"moonshotai/kimi-k2.8-preview\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "moonshotai/kimi-k2.8-preview",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"moonshotai/kimi-k3.1-pro\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "moonshotai/kimi-k3.1-pro",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"moonshotai/kimi-k3.1-pro-highspeed\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "moonshotai/kimi-k3.1-pro-highspeed",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"openai/gpt-6-luna\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "openai/gpt-6-luna",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"openai/gpt-6.1-terra\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "openai/gpt-6.1-terra",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"openai/gpt-6.2-sol\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "openai/gpt-6.2-sol",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": true
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"qwen/qwen3.8-27b\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "qwen/qwen3.8-27b",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"qwen/qwen3.8-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "qwen/qwen3.8-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"qwen/qwen3.8-omni-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "qwen/qwen3.8-omni-flash",
+        "providerId": "xd",
+        "effort": "xhigh",
+        "fastMode": false
+      },
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"qwen/qwen4-max\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "qwen/qwen4-max",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"stepfun/step-5-preview\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "stepfun/step-5-preview",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"tencent/hy3\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "tencent/hy3",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"tencent/hy4\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "tencent/hy4",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"tencent/hy4-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "tencent/hy4-flash",
+        "providerId": "xd",
+        "effort": "high",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"tencent/hy4-preview\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "tencent/hy4-preview",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"z-ai/glm-5.3-flash\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "z-ai/glm-5.3-flash",
+        "providerId": "xd",
+        "effort": "medium",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    },
+    {
+      "id": "[\"pi\",\"xd\",\"z-ai/glm-5.3-flashx\"]",
+      "route": {
+        "agentKind": "pi",
+        "model": "z-ai/glm-5.3-flashx",
+        "providerId": "xd",
+        "effort": "max",
+        "fastMode": false
+      },
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "supportsFastMode": false
+    }
+  ]
+}
