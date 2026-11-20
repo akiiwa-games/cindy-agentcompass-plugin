@@ -17,7 +17,7 @@
      "ok": true,
      "result": {
       "status": "unknown_send",
-      "operation": "00a4b2408f6b0862e1793f7e411b1a1bf258879d",
+      "operation": "603f92979c8965358479c51b6b853d89e6e7b3cf",
       "taskId": "task-1",
       "runId": null,
       "task_id": "task-1",
@@ -32,7 +32,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "00a4b2408f6b0862e1793f7e411b1a1bf258879d"
+        "operation": "603f92979c8965358479c51b6b853d89e6e7b3cf"
        }
       }
      }
@@ -48,7 +48,7 @@
      "ok": true,
      "result": {
       "status": "unknown_send",
-      "operation": "00a4b2408f6b0862e1793f7e411b1a1bf258879d",
+      "operation": "603f92979c8965358479c51b6b853d89e6e7b3cf",
       "taskId": "task-1",
       "error": "CONNECTION_LOST after the input was accepted",
       "warnings": [
@@ -58,7 +58,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "00a4b2408f6b0862e1793f7e411b1a1bf258879d"
+        "operation": "603f92979c8965358479c51b6b853d89e6e7b3cf"
        }
       },
       "next_action": "Delivery to task task-1 is unconfirmed. Status keeps checking its durable runs; the input is never resent."
@@ -75,7 +75,7 @@
      "ok": true,
      "result": {
       "status": "cleanup_refused",
-      "operation": "00a4b2408f6b0862e1793f7e411b1a1bf258879d",
+      "operation": "603f92979c8965358479c51b6b853d89e6e7b3cf",
       "taskId": "task-1",
       "state": "unknown_send",
       "archived": false,
@@ -84,7 +84,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "00a4b2408f6b0862e1793f7e411b1a1bf258879d"
+        "operation": "603f92979c8965358479c51b6b853d89e6e7b3cf"
        }
       }
      }
@@ -104,7 +104,7 @@
   },
   {
    "name": "create",
-   "requestKey": "00a4b2408f6b0862e1793f7e411b1a1bf258879d:create",
+   "requestKey": "603f92979c8965358479c51b6b853d89e6e7b3cf:create",
    "route": {
     "agentKind": "codex",
     "model": "gpt-6-sol",
@@ -118,7 +118,7 @@
    "name": "send",
    "taskId": "task-1",
    "expectedRevision": 1,
-   "requestKey": "00a4b2408f6b0862e1793f7e411b1a1bf258879d:send",
+   "requestKey": "603f92979c8965358479c51b6b853d89e6e7b3cf:send",
    "chars": 436
   },
   {
@@ -166,12 +166,12 @@
   {
    "runId": "run-1",
    "file": "<sandbox>/report/cindy/cindy-sent-run-1.txt",
-   "sha256": "b272766fbf89310df847e144b8ad6013acd9d609e89642c568c7c8efa977b28a",
+   "sha256": "784d002a772cc83ff93a6d8113c0fdce7ca5465fd1b324576d5fcb3f9a32f8aa",
    "chars": 436
   }
  ],
  "prepared": {
-  "operation": "00a4b2408f6b0862e1793f7e411b1a1bf258879d",
+  "operation": "603f92979c8965358479c51b6b853d89e6e7b3cf",
   "parent": "cindy-session-1",
   "state": "prepared",
   "engine": "builtin",
@@ -304,7 +304,7 @@
    "fast": false,
    "modeId": "full-access"
   },
-  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [0fe8611c]\nFIXTURE-SCENARIO: ok review2-foreign\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [5d9821e5]\nFIXTURE-SCENARIO: ok review2-foreign\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
   "directory": "<sandbox>/work dir",
   "mappings": [],
   "attempts": 1

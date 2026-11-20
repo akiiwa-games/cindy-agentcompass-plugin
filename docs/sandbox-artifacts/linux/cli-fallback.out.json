@@ -15,7 +15,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "d703d79bd31782839161807ca99b4371b8655f8a",
+      "operation": "4ae28ce6e8347d01cb3fab129ef571880c6a8bf3",
       "taskId": "task-1",
       "runId": "run-1",
       "task_id": "task-1",
@@ -30,7 +30,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "d703d79bd31782839161807ca99b4371b8655f8a"
+        "operation": "4ae28ce6e8347d01cb3fab129ef571880c6a8bf3"
        }
       }
      }
@@ -50,7 +50,7 @@
   },
   {
    "name": "create",
-   "requestKey": "d703d79bd31782839161807ca99b4371b8655f8a:create",
+   "requestKey": "4ae28ce6e8347d01cb3fab129ef571880c6a8bf3:create",
    "route": {
     "agentKind": "codex",
     "model": "gpt-6-sol",
@@ -64,7 +64,7 @@
    "name": "send",
    "taskId": "task-1",
    "expectedRevision": 1,
-   "requestKey": "d703d79bd31782839161807ca99b4371b8655f8a:send",
+   "requestKey": "4ae28ce6e8347d01cb3fab129ef571880c6a8bf3:send",
    "chars": 433
   }
  ],
@@ -88,12 +88,12 @@
   {
    "runId": "run-1",
    "file": "<sandbox>/report/cindy/cindy-sent-run-1.txt",
-   "sha256": "d44c54a4e55c71deb7c1acb42a35ecd7ae480c500576fcb731ba0a5e837ede24",
+   "sha256": "4363b3a02bf0522763b76c1b16f2031c07fd54d7ca7c59deadd01e0247300c03",
    "chars": 433
   }
  ],
  "prepared": {
-  "operation": "d703d79bd31782839161807ca99b4371b8655f8a",
+  "operation": "4ae28ce6e8347d01cb3fab129ef571880c6a8bf3",
   "parent": "cindy-session-1",
   "state": "prepared",
   "engine": "builtin",
@@ -227,7 +227,7 @@
    "fast": false,
    "modeId": "full-access"
   },
-  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [e990383b]\nFIXTURE-SCENARIO: ok cli-fallback\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [02c82980]\nFIXTURE-SCENARIO: ok cli-fallback\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
   "directory": "<sandbox>/work dir",
   "mappings": [],
   "attempts": 1
@@ -263,7 +263,7 @@
     "effort": "high",
     "fastMode": false
    },
-   "inputText": "Rename the helper foo to bar in util.py and update its two callers. [e990383b]\nFIXTURE-SCENARIO: ok cli-fallback\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n"
+   "inputText": "Rename the helper foo to bar in util.py and update its two callers. [02c82980]\nFIXTURE-SCENARIO: ok cli-fallback\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n"
   }
  ],
  "workerStderr": ""

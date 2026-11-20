@@ -16,7 +16,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "0ed08ad323ddedc8e2d43ff6d5e2681fba219ff7",
+      "operation": "dace9903f615975a115f60c799751780bb6857bc",
       "taskId": "task-1",
       "runId": "run-1",
       "task_id": "task-1",
@@ -31,7 +31,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "0ed08ad323ddedc8e2d43ff6d5e2681fba219ff7"
+        "operation": "dace9903f615975a115f60c799751780bb6857bc"
        }
       },
       "receipt_saved": false,
@@ -49,7 +49,7 @@
      "ok": true,
      "result": {
       "status": "running",
-      "operation": "0ed08ad323ddedc8e2d43ff6d5e2681fba219ff7",
+      "operation": "dace9903f615975a115f60c799751780bb6857bc",
       "taskId": "task-1",
       "runId": "run-1",
       "error": null,
@@ -67,7 +67,7 @@
        "ghost_id": "agentcompass",
        "tool": "status",
        "args": {
-        "operation": "0ed08ad323ddedc8e2d43ff6d5e2681fba219ff7"
+        "operation": "dace9903f615975a115f60c799751780bb6857bc"
        }
       },
       "next_action": "No automatic callback. Call next_tool to collect this same run; stop requests scoped cancellation."
@@ -88,7 +88,7 @@
   },
   {
    "name": "create",
-   "requestKey": "0ed08ad323ddedc8e2d43ff6d5e2681fba219ff7:create",
+   "requestKey": "dace9903f615975a115f60c799751780bb6857bc:create",
    "route": {
     "agentKind": "codex",
     "model": "gpt-6-sol",
@@ -102,12 +102,12 @@
    "name": "send",
    "taskId": "task-1",
    "expectedRevision": 1,
-   "requestKey": "0ed08ad323ddedc8e2d43ff6d5e2681fba219ff7:send",
+   "requestKey": "dace9903f615975a115f60c799751780bb6857bc:send",
    "chars": 433
   },
   {
    "name": "saveFault",
-   "operation": "0ed08ad323ddedc8e2d43ff6d5e2681fba219ff7"
+   "operation": "dace9903f615975a115f60c799751780bb6857bc"
   },
   {
    "name": "capabilities"
@@ -140,12 +140,12 @@
   {
    "runId": "run-1",
    "file": "<sandbox>\\report\\cindy\\cindy-sent-run-1.txt",
-   "sha256": "4c4986babfb14ae16e90baf5d8f000781eee2aba9dc5d2016ba033e8d0da26a9",
+   "sha256": "fb134cf24d45431b2e255f7adf2cdba0659dfedf338c32ff558ad77ffb54e398",
    "chars": 433
   }
  ],
  "prepared": {
-  "operation": "0ed08ad323ddedc8e2d43ff6d5e2681fba219ff7",
+  "operation": "dace9903f615975a115f60c799751780bb6857bc",
   "parent": "cindy-session-1",
   "state": "prepared",
   "engine": "builtin",
@@ -278,7 +278,7 @@
    "fast": false,
    "modeId": "full-access"
   },
-  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [93773fb9]\nFIXTURE-SCENARIO: ok review1-save\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [96625e59]\nFIXTURE-SCENARIO: ok review1-save\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
   "directory": "<sandbox>\\work dir",
   "mappings": [],
   "attempts": 1
@@ -314,7 +314,7 @@
     "effort": "high",
     "fastMode": false
    },
-   "inputText": "Rename the helper foo to bar in util.py and update its two callers. [93773fb9]\nFIXTURE-SCENARIO: ok review1-save\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n"
+   "inputText": "Rename the helper foo to bar in util.py and update its two callers. [96625e59]\nFIXTURE-SCENARIO: ok review1-save\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n"
   }
  ],
  "workerStderr": ""

@@ -429,6 +429,14 @@ test('a cooling route stays in the pool for a named model: a bare name goes to a
   const malformed = named('codex/');
   assert.deepEqual([malformed.status, malformed.decision.reason], ['blocked', 'invalid_model_pin']);
   assert.match(malformed.error, /^invalid_model_pin: /);
+  // a value that is not text is a name too, refused (task_intake.named_pin: only absent, null or "" names nothing)
+  for (const value of [0, false, NaN]) {
+    for (const field of ['constraintModel', 'pinnedModel']) {
+      const refused = routeTask(task, REAL, {now, cooling, profile: prof, [field]: value});
+      assert.deepEqual([refused.status, refused.decision.reason], ['blocked', 'invalid_model_pin'], `${field} ${value}`);
+    }
+  }
+  for (const absent of [null, '']) assert.equal(routeTask(task, REAL, {now, cooling, profile: prof, constraintModel: absent}).status, 'native');
 });
 
 // Engine rule at Magpie 35a7aea: a needs_visual task requires image input at every tool_operation level, not only at 3
@@ -1498,24 +1506,24 @@ test("the plugin reads nothing of Cindy's private app data and nothing under a C
 });
 
 // akiiwa-games/magpie-agentcompass-router at this commit, src/<source>.js. To update: run scripts/vendor_engine.mjs, then these digests.
-const MAGPIE_COMMIT = '2edab79daf338d9f18fcb19099a2ab56e164f8de';
+const MAGPIE_COMMIT = '7549882db0fb239ba346b5561ecdc5cbcad255ff';
 const MAGPIE_SHA256 = {
   'axis-scores': '47c5ee0a37e5c1b6a28dc295d48cec459ffccd08e7a148d6ab55485f8c2e867c',
-  allocator: 'bacd0e9819576705d5b9ac2be3ddce03457f149995c61a37b17db7cc3ffe7616',
-  'candidate-eval': 'df9cfe1b3f3314c543c945485ac73770b62274b65a5d3e2248af8ba50a4ad020',
+  allocator: '6ad3654decd4ac7e33a5754fee5aa17419e436decfe758213962488e34c3b59c',
+  'candidate-eval': '3607089bd27ab8b352257a73421cd6cafccfb366fbea20f0a4543b9d9f197b36',
   'candidate-ranking': 'fe259a8ee49108fe8539e9aa01148753d5a272bdc04eb77170bb8c285526cf1d',
-  catalog: 'e3dcb166e3e56295f97d64607526b982f6b3f5aaa6e095659adccacd99c628e8',
-  continuity: '89cf77c4051b7a8ac958a2725d1550ee968d9e423bd6c0d303e89a7b945ab778',
-  fleet: '0301507e9459887da44c885c0c2c1e2c28f2e6155209a5c671943e377410c4bc',
+  catalog: '247570977c9ea51168fd1a8e202416c66f7a95e91a894574214e2599dac0c5b9',
+  continuity: '20115ce140b75da1b8f430f02375a46252b51b11af1a23dfd5d7206f3f38865d',
+  fleet: '8d96a86bc8ae61c2f271d45a3f3c06968f1f04c12ee9db3b38351729200637da',
   plans: 'dc07135b26501a1cfe4d65cb471d13319070afa25c38fe16b6834f6dad04400a',
   profiler: 'adf867f95587093206372f16adb11ae765d3320c02f91492aac366dcac8e2a9e',
   'quota-economy': '2d982dbfccebdd5c88d6fd029a0c4efb5cb104bb8277f9994d708774c5e356aa',
   'quota-loader': '63910970a5b7e30625431f6417ee257588e4c07e4827deed4ab760bfc5690ebb',
   'quota-pools': '947003c745f6a13125646e6de058f97b7bc9392e3ef7e8b658c4fc3b11f54808',
-  quota: 'c53b851ea4554f00a9d2ab6c0ebb1193e149d1e5c21d2e3bb8acc83977f8357b',
+  quota: '75919afc6fb73bddc8bc8c47d0fd5d65817063114e6f37ee32a5ba0eb9754a80',
   'reference-data': '3e3ac66b176b09f09c888552a130ca1449afa145f9a9c124fbde8c35251d6745',
   'released-names': '628e63e9c351a5b9bd2157ec53586a1038a4e8b32240a66fd5c117db93dce7fb',
-  'task-intake': '6a059b245a48ff5e89a1e321bb4b28822878ee134ae554df21340c378623cc82',
+  'task-intake': '05a62957e905afd9f55d9c1fa656cb29aaa563b50230acc6c036dbd5e4d8d93e',
   'user-scores': '55ee0075fb17e23de3b4840932ad03dc0b8f0bd5b2ce65ee622a97a644f3c9c1',
 };
 

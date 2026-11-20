@@ -3,7 +3,7 @@
 What only this plugin has: its tools, two engines, profile contract, classifier, state files, safety boundary and tests. Scoring formulas, tie-breaks, quota
 pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.3/docs/technical-reference.md),
 [router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.3/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
-AgentCompass v0.7.3 (`3f949be`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `2edab79` (0.4.0).
+AgentCompass v0.7.3 (`3f949be`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `7549882` (0.4.0).
 
 ## Layout
 
@@ -99,8 +99,8 @@ receipt as `router.stdout.json`.
   `constraintEffort` in `routeTask`) dispatches it with a `data error:` warning. The `roll` tool takes no such argument today.
 - **A named model** (`routeTask`'s `constraintModel` / `pinnedModel`; AgentCompass v0.7.3 `account_fleet.pin_matching_bundles`). The pool is every runnable row of Cindy's catalog, the cooling ones included. A
   bare name names the model on every row (each as its harness reads the name); a name with a prefix names only the rows the prefix names (the spelling as typed, or the model on that harness or that Cindy
-  `providerId`) and is refused when none of them can run, never served on another row; a prefix that names no row is dropped and the rest read again. A malformed name (an empty part around `/` or `:`)
-  answers `blocked` with `decision.reason` `invalid_model_pin`.
+  `providerId`) and is refused when none of them can run, never served on another row; a prefix that names no row is dropped and the rest read again. A malformed name (an empty part around `/` or `:`, a blank, or a value that is not text, `0` and `false` included: only an absent
+  value, `null` or `""` names nothing) answers `blocked` with `decision.reason` `invalid_model_pin`.
 - **No quota.** The built-in engine reads no quota and no file of Cindy's or of any Codex home. A quota reading belongs to the account it was read from, and the catalog gives only a `providerId` per row: it cannot tell the
   user's own Codex sign-in from the Cindy AI gateway (on a signed-in Cindy 0.1.135 all 84 rows were `xd`; on 0.1.121 signed in to Codex only they were `openai`), so the local Codex log, which is the quota of the user's own
   sign-in, would have been attached to the gateway. Every row therefore runs on the engine's built-in unmetered gateway account, with no plan, window, capacity or price, and is ranked by capability fit; nothing leaves

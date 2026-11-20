@@ -16,7 +16,7 @@
      "ok": true,
      "result": {
       "status": "send_rejected",
-      "operation": "ad60f7c76bd29acbe73a32b1dafb99f49517a483",
+      "operation": "ebc75dabb4e2fd23df896d8a381b8186e3c44b9f",
       "taskId": "task-1",
       "runId": null,
       "task_id": "task-1",
@@ -35,7 +35,7 @@
        "ghost_id": "agentcompass",
        "tool": "cleanup",
        "args": {
-        "operation": "ad60f7c76bd29acbe73a32b1dafb99f49517a483"
+        "operation": "ebc75dabb4e2fd23df896d8a381b8186e3c44b9f"
        }
       },
       "next_action": "No input was accepted. Cleanup archives or hands back the draft."
@@ -52,7 +52,7 @@
      "ok": true,
      "result": {
       "status": "send_rejected",
-      "operation": "ad60f7c76bd29acbe73a32b1dafb99f49517a483",
+      "operation": "ebc75dabb4e2fd23df896d8a381b8186e3c44b9f",
       "taskId": "task-1",
       "task_id": "task-1",
       "executed": false,
@@ -67,7 +67,7 @@
        "ghost_id": "agentcompass",
        "tool": "cleanup",
        "args": {
-        "operation": "ad60f7c76bd29acbe73a32b1dafb99f49517a483"
+        "operation": "ebc75dabb4e2fd23df896d8a381b8186e3c44b9f"
        }
       },
       "next_action": "No input was accepted. Cleanup archives or hands back the draft."
@@ -84,7 +84,7 @@
      "ok": true,
      "result": {
       "status": "cleaned",
-      "operation": "ad60f7c76bd29acbe73a32b1dafb99f49517a483",
+      "operation": "ebc75dabb4e2fd23df896d8a381b8186e3c44b9f",
       "taskId": "task-1",
       "task_id": "task-1"
      }
@@ -104,7 +104,7 @@
   },
   {
    "name": "create",
-   "requestKey": "ad60f7c76bd29acbe73a32b1dafb99f49517a483:create",
+   "requestKey": "ebc75dabb4e2fd23df896d8a381b8186e3c44b9f:create",
    "route": {
     "agentKind": "codex",
     "model": "gpt-6-sol",
@@ -118,7 +118,7 @@
    "name": "send",
    "taskId": "task-1",
    "expectedRevision": 1,
-   "requestKey": "ad60f7c76bd29acbe73a32b1dafb99f49517a483:send",
+   "requestKey": "ebc75dabb4e2fd23df896d8a381b8186e3c44b9f:send",
    "chars": 437
   },
   {
@@ -161,7 +161,7 @@
  ],
  "sent": [],
  "prepared": {
-  "operation": "ad60f7c76bd29acbe73a32b1dafb99f49517a483",
+  "operation": "ebc75dabb4e2fd23df896d8a381b8186e3c44b9f",
   "parent": "cindy-session-1",
   "state": "prepared",
   "engine": "builtin",
@@ -294,7 +294,7 @@
    "fast": false,
    "modeId": "full-access"
   },
-  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [fbaf0b42]\nFIXTURE-SCENARIO: ok review2-rejected\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
+  "prompt": "Rename the helper foo to bar in util.py and update its two callers. [9760de1b]\nFIXTURE-SCENARIO: ok review2-rejected\n\nCindy plugin task return channel: this task has no worker-to-parent mailbox. Return [Worker final report] or BLOCKED / needs_input as your final assistant reply. The parent collects that exact result through the AgentCompass plugin status tool. Do not use Paseo, askpass routes, user-dialog tools or invent a callback.\n",
   "directory": "<sandbox>/work dir",
   "mappings": [],
   "attempts": 1

@@ -2,7 +2,7 @@
 
 ## 0.6.0
 
-- **The engine of AgentCompass v0.7.3.** Re-vendored at Magpie `2edab79` (0.4.0), which ports AgentCompass v0.7.3 (`3f949be`): the reference data of that
+- **The engine of AgentCompass v0.7.3.** Re-vendored at Magpie `7549882` (0.4.0), which ports AgentCompass v0.7.3 (`3f949be`): the reference data of that
   release (a value at every effort a gateway offers, or a declared known gap, and which row a served name is), efforts `none` to `ultra`, a capability read at
   the row's effort, the user-score rules of v0.7.1 and v0.7.2, and the named-model rule of v0.7.3. `plugin/engine/released-names.mjs` is new (vendored like
   the rest). The classifier prompt, the profile schema and `classifier-cases.json` are byte for byte those of v0.7.0, so the `roll` profile, the score cache
@@ -11,7 +11,8 @@
   name with a prefix names only the rows the prefix names (the spelling as typed, or the model on that harness or Cindy `providerId`) and is refused when none
   of them can run, never moved to another row; a prefix that names no row is dropped. A route Cindy recently refused now stays in the pool marked unavailable
   instead of being left out, so a model named on that route alone is refused rather than moved; with nothing named the outcome is as before. A malformed name
-  answers `invalid_model_pin`.
+  answers `invalid_model_pin`, and so does a value that is not text, `0` and `false` included (0.5.0 read those as no name and routed automatically);
+  only an absent value, `null` or `""` names nothing.
 - **A model name reads the row its provider serves** (AgentCompass v0.7.2 `provider_names`). A harness row `<provider>/<model>` is served by `<provider>`: a
   name its maker moved to a newer dated snapshot reads as that snapshot, so `deepseek/deepseek-v4-pro` is scored as `deepseek-v4-pro-0813` and
   `deepseek/deepseek-v4-flash` as `deepseek-v4.1-flash-1017`, the weights DeepSeek serves under those names. A row on a provider that declares the name with no
