@@ -1,9 +1,9 @@
 # Plugin reference
 
 What only this plugin has: its tools, two engines, profile contract, classifier, state files, safety boundary and tests. Scoring formulas, tie-breaks, quota
-pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.2/docs/technical-reference.md),
-[router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.2/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
-AgentCompass v0.7.2 (`253da86`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `ef54284` (0.4.0).
+pricing and the account model belong to AgentCompass and are not repeated here: [technical reference](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.3/docs/technical-reference.md),
+[router internals](https://github.com/akiiwa-games/AgentCompass/blob/v0.7.3/skills/agent-compass/references/router-internals.md). The engine in `plugin/engine/` is pinned to
+AgentCompass v0.7.3 (`3f949be`), as ported by [Magpie](https://github.com/akiiwa-games/magpie-agentcompass-router) `2edab79` (0.4.0).
 
 ## Layout
 
@@ -97,6 +97,10 @@ receipt as `router.stdout.json`.
   the same score, the harness order of the work kind decides.
 - **Data gaps.** A row with missing category scores or no Time/Task at its effort, an unpriced billed account or unknown capacity leaves automatic routing and is listed in `decision.excluded`; naming the model (`constraintModel` / `pinnedModel`,
   `constraintEffort` in `routeTask`) dispatches it with a `data error:` warning. The `roll` tool takes no such argument today.
+- **A named model** (`routeTask`'s `constraintModel` / `pinnedModel`; AgentCompass v0.7.3 `account_fleet.pin_matching_bundles`). The pool is every runnable row of Cindy's catalog, the cooling ones included. A
+  bare name names the model on every row (each as its harness reads the name); a name with a prefix names only the rows the prefix names (the spelling as typed, or the model on that harness or that Cindy
+  `providerId`) and is refused when none of them can run, never served on another row; a prefix that names no row is dropped and the rest read again. A malformed name (an empty part around `/` or `:`)
+  answers `blocked` with `decision.reason` `invalid_model_pin`.
 - **No quota.** The built-in engine reads no quota and no file of Cindy's or of any Codex home. A quota reading belongs to the account it was read from, and the catalog gives only a `providerId` per row: it cannot tell the
   user's own Codex sign-in from the Cindy AI gateway (on a signed-in Cindy 0.1.135 all 84 rows were `xd`; on 0.1.121 signed in to Codex only they were `openai`), so the local Codex log, which is the quota of the user's own
   sign-in, would have been attached to the gateway. Every row therefore runs on the engine's built-in unmetered gateway account, with no plan, window, capacity or price, and is ranked by capability fit; nothing leaves
@@ -104,7 +108,8 @@ receipt as `router.stdout.json`.
 - **Fast mode.** Never chosen: it needed a quota reading attached to the Codex sign-in's own connection. `wants_fast` stays in the profile and in `decision.wants_fast` as the classifier or caller stated it; `bundle.fast` is
   always `false`. (An external CLI may still return a fast bundle; the plugin starts it only on a row that offers fast mode.)
 - **Refused routes cool down.** When `tasks.create` refuses because of the route (`ROUTE_UNAVAILABLE`, `UNSUPPORTED_CAPABILITY`, `PERMISSION_DENIED`), that route is skipped for 15 minutes, doubling per consecutive
-  refusal up to 2 hours (`route-cooldowns.json`; `decision.cooling_down`). When every runnable route is cooling down the roll still routes and sets `cooldown_warning`.
+  refusal up to 2 hours (`route-cooldowns.json`; `decision.cooling_down`): it stays in the pool marked unavailable, so a model named on that route alone is refused rather than moved. When every runnable route
+  is cooling down the roll still routes and sets `cooldown_warning`.
 - **Not carried from AgentCompass.** User scores and pricing configuration, quota readings and account states, metered (billed) accounts, a `--constraint` or `--effort` option on `roll`, continuity between rolls, and AgentCompass's own account fleet (the
   accounts are the Cindy connections).
 
@@ -136,7 +141,7 @@ npm run test:sandbox:linux  # the same plus the unit tests in the WSL docker-des
 
 `test/test_market_contract.mjs` checks `plugin/` against the market repository's gate: the pinned Cindy manifest validator (vendored unmodified under `test/vendor/`), id, version, tools, icon, locales, and that the engine imports only
 Node built-ins and package files. The unit tests assert rules (exact catalog rows, gates, no quota or Codex-home read, fast mode never chosen), not a chosen winner, and a scan test forbids any read of task text outside a counted list of reasons. `npm test`
-also compares `engine/classifier-cases.json` with the AgentCompass file it pins (v0.7.2), at `AGENTCOMPASS_CHECKOUT` or a checkout found next to the repository. The sandbox substitutes only the Cindy host
+also compares `engine/classifier-cases.json` with the AgentCompass file it pins (v0.7.3), at `AGENTCOMPASS_CHECKOUT` or a checkout found next to the repository. The sandbox substitutes only the Cindy host
 (`test/zero_cindy_host.mjs`, fed the catalog a real Cindy 0.1.121 reported), the model behind the CLI's classifier and discovery placeholders for provider CLIs; it runs with the CLI's public-data refresh off, so it makes no
 network request. Its latest Windows and Linux runs are in `docs/sandbox-e2e-report.json` with every scenario's input and host record under `docs/sandbox-artifacts/`; `npm run test:sandbox:linux` updates its own part, and
 `CINDY_REPORT_MERGE_INTO=docs/sandbox-e2e-report.json npm run test:sandbox` the Windows one (copy its artifacts by hand).

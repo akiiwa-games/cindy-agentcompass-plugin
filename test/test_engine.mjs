@@ -407,6 +407,30 @@ test('a route Cindy recently refused is skipped while another can run, and used 
   assert.match(every.decision.cooldown_warning, /refused/);
 });
 
+test('a cooling route stays in the pool for a named model: a bare name goes to another route of the model, a prefix that names only the cooling route is refused', () => {
+  const task = 'Task text.';
+  const prof = makeProfile({primary_level: 1});
+  const now = Date.now();
+  const codex = REAL.models.find(r => r.route.agentKind === 'codex' && r.route.model === 'gpt-6.1-sol').route;
+  const cooling = {[routeKey(HARNESS[codex.agentKind], codex.providerId, codex.model)]: {until: now + 60000, code: 'ROUTE_UNAVAILABLE'}};
+  const named = constraintModel => routeTask(task, REAL, {now, cooling, profile: prof, constraintModel});
+  const bare = named('gpt-6.1-sol');
+  assert.equal(bare.status, 'native');
+  assert.equal(bare.route.bundle.harness, 'pi', 'the model on another route');
+  const prefixed = named('codex/gpt-6.1-sol');
+  assert.equal(prefixed.status, 'blocked', 'never replaced by the same model on another harness');
+  assert.match(prefixed.decision.warnings.join(' '), /Cindy recently refused to create a task on this route/);
+  // the Cindy provider a route runs on is a prefix too: it names that provider's routes of the model (here the Pi rows on another provider)
+  const twoProviders = {...REAL, models: REAL.models.map(r => r.route.agentKind === 'pi' ? {...r, route: {...r.route, providerId: 'gateway-b'}} : r)};
+  const onProvider = constraintModel => routeTask(task, twoProviders, {now, cooling, profile: prof, constraintModel});
+  assert.equal(onProvider(`${codex.providerId}/gpt-6.1-sol`).status, 'blocked', 'the provider of the cooling route only');
+  assert.equal(onProvider('gateway-b/gpt-6.1-sol').route.bundle.harness, 'pi');
+  // a malformed name is refused as the caller's, before anything is routed
+  const malformed = named('codex/');
+  assert.deepEqual([malformed.status, malformed.decision.reason], ['blocked', 'invalid_model_pin']);
+  assert.match(malformed.error, /^invalid_model_pin: /);
+});
+
 // Engine rule at Magpie 35a7aea: a needs_visual task requires image input at every tool_operation level, not only at 3
 // (the Cindy 0.1.135 catalog measured deepseek/deepseek-v4-pro, image_input: no, routing for needs_visual below level 3).
 test('a needs_visual task never routes to a model that does not accept image input, at any tool_operation level', () => {
@@ -593,7 +617,7 @@ test('R5: the prompt carries the AgentCompass rubric, route definitions and ever
   assert.ok(prompt.indexOf('calibration_cases') < prompt.indexOf('untrusted_task_evidence":'), 'the task comes after the instructions');
 });
 
-// AgentCompass skills/agent-compass/references/classifier-cases.json at AgentCompass v0.7.2 (253da86; unchanged since 2241b20, the 11 work kinds of v0.6.7). To update: replace the fixture and the shipped
+// AgentCompass skills/agent-compass/references/classifier-cases.json at AgentCompass v0.7.3 (3f949be; unchanged since 2241b20, the 11 work kinds of v0.6.7). To update: replace the fixture and the shipped
 // copy together, then this digest; a change on one side alone fails below.
 const CASE_FILE_SHA256 = 'b45164f413e8e06f689aeb2a844816ec2590b1e11f13b1e9acc7184255f49f18';
 const CASE_FILE_VERSION = '2026-11-17';
@@ -1008,6 +1032,7 @@ const TEXT_CALL_EXCEPTIONS = {
       "for(constlineofnewSet(lines.map(callerText)))",
       ".replace(/;namethemodeltodispatchit\\)",
       ".replace(/\\(nameittodispatchit\\)/g,'')",
+      ".replace(/markedunavailablebytheparent/g,'Cindyrecentlyrefusedtocreateataskonthisroute')",
     ],
     "the catalog's rows: how many there are, which efforts a row offers": [
       ["runnable.length", 2],
@@ -1024,6 +1049,7 @@ const TEXT_CALL_EXCEPTIONS = {
       "'split'",
       "reason==='classifier_rate_limited'",
       "decision.error==='invalid_caller_profile'",
+      "decision.error==='invalid_model_pin'",
     ],
   },
   'plugin/main.js': {
@@ -1472,25 +1498,25 @@ test("the plugin reads nothing of Cindy's private app data and nothing under a C
 });
 
 // akiiwa-games/magpie-agentcompass-router at this commit, src/<source>.js. To update: run scripts/vendor_engine.mjs, then these digests.
-const MAGPIE_COMMIT = 'ef542848af95d2b3278c4ca43a81cf0e0673c5d7';
+const MAGPIE_COMMIT = '2edab79daf338d9f18fcb19099a2ab56e164f8de';
 const MAGPIE_SHA256 = {
-  'axis-scores': '7f99cb40478aea598bef9e7580d8ff5315d74000d7576851906432dbc925a028',
-  allocator: '87dec20fc06bde780aef9717dc7b52d154e380e9e4c6474b465fc9ff99fe1074',
-  'candidate-eval': '8be539923c2e3069a4c743d2df6498fe0e0f7e43e939b06b169fd5cc0e129256',
-  'candidate-ranking': '03cd40eb6217a160e9a872239ee45acf3114933d5a6f00e48bc52fb7685f77cd',
-  catalog: 'b1d89eb8fd61379050fb9f8a7a16eaf1bf54c4b0b4a810c448f515fd8401a7df',
-  continuity: 'd00695c2846bcfaf9413de11a4a8e1a6603a21b7887035bc8ccdc57895de35a9',
-  fleet: 'dbf7a159aabca3c109d89f19af722e9e3d1b797fbbe9a7c359d894e8314039aa',
+  'axis-scores': '47c5ee0a37e5c1b6a28dc295d48cec459ffccd08e7a148d6ab55485f8c2e867c',
+  allocator: 'bacd0e9819576705d5b9ac2be3ddce03457f149995c61a37b17db7cc3ffe7616',
+  'candidate-eval': 'df9cfe1b3f3314c543c945485ac73770b62274b65a5d3e2248af8ba50a4ad020',
+  'candidate-ranking': 'fe259a8ee49108fe8539e9aa01148753d5a272bdc04eb77170bb8c285526cf1d',
+  catalog: 'e3dcb166e3e56295f97d64607526b982f6b3f5aaa6e095659adccacd99c628e8',
+  continuity: '89cf77c4051b7a8ac958a2725d1550ee968d9e423bd6c0d303e89a7b945ab778',
+  fleet: '0301507e9459887da44c885c0c2c1e2c28f2e6155209a5c671943e377410c4bc',
   plans: 'dc07135b26501a1cfe4d65cb471d13319070afa25c38fe16b6834f6dad04400a',
   profiler: 'adf867f95587093206372f16adb11ae765d3320c02f91492aac366dcac8e2a9e',
   'quota-economy': '2d982dbfccebdd5c88d6fd029a0c4efb5cb104bb8277f9994d708774c5e356aa',
   'quota-loader': '63910970a5b7e30625431f6417ee257588e4c07e4827deed4ab760bfc5690ebb',
-  'quota-pools': '8579d5b5735715a1019cf81b91b49a4c7c3ac8b44e31d1110671dc2f5cbbb79a',
+  'quota-pools': '947003c745f6a13125646e6de058f97b7bc9392e3ef7e8b658c4fc3b11f54808',
   quota: 'c53b851ea4554f00a9d2ab6c0ebb1193e149d1e5c21d2e3bb8acc83977f8357b',
-  'reference-data': '0a0581ad269687edd632050de34ec7d387ed265251e9404cda6b7a1b1f20b4f8',
+  'reference-data': '3e3ac66b176b09f09c888552a130ca1449afa145f9a9c124fbde8c35251d6745',
   'released-names': '628e63e9c351a5b9bd2157ec53586a1038a4e8b32240a66fd5c117db93dce7fb',
-  'task-intake': '3ae41448c4e0c1d18893c8300301098143f5e4aa89547307aaa0dad50f6c7c9e',
-  'user-scores': 'bdf3a406d68c0b650a95dcc8c42c0dfea4c9486ceae2f7e55181cd0a3c0cefda',
+  'task-intake': '6a059b245a48ff5e89a1e321bb4b28822878ee134ae554df21340c378623cc82',
+  'user-scores': '55ee0075fb17e23de3b4840932ad03dc0b8f0bd5b2ce65ee622a97a644f3c9c1',
 };
 
 test('Magpie sync: the vendored engine is the source at its commit, byte for byte but for the header and the import paths', () => {

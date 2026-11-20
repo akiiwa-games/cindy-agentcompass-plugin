@@ -2,11 +2,16 @@
 
 ## 0.6.0
 
-- **The engine of AgentCompass v0.7.2.** Re-vendored at Magpie `ef54284` (0.4.0), which ports AgentCompass v0.7.2 (`253da86`): the reference data of that
+- **The engine of AgentCompass v0.7.3.** Re-vendored at Magpie `2edab79` (0.4.0), which ports AgentCompass v0.7.3 (`3f949be`): the reference data of that
   release (a value at every effort a gateway offers, or a declared known gap, and which row a served name is), efforts `none` to `ultra`, a capability read at
-  the row's effort, and the user-score rules of v0.7.1 and v0.7.2. `plugin/engine/released-names.mjs` is new (vendored like the rest). The classifier prompt,
-  the profile schema and `classifier-cases.json` are byte for byte those of v0.7.0, so the `roll` profile, the score cache (version 5) and the classifier
-  cases do not change; the case file is now pinned to v0.7.2.
+  the row's effort, the user-score rules of v0.7.1 and v0.7.2, and the named-model rule of v0.7.3. `plugin/engine/released-names.mjs` is new (vendored like
+  the rest). The classifier prompt, the profile schema and `classifier-cases.json` are byte for byte those of v0.7.0, so the `roll` profile, the score cache
+  (version 5) and the classifier cases do not change; the case file is now pinned to v0.7.3.
+- **A named model** (`routeTask`'s `constraintModel`, used by engine callers; `roll` takes none). A bare name names the model on every row of the catalog; a
+  name with a prefix names only the rows the prefix names (the spelling as typed, or the model on that harness or Cindy `providerId`) and is refused when none
+  of them can run, never moved to another row; a prefix that names no row is dropped. A route Cindy recently refused now stays in the pool marked unavailable
+  instead of being left out, so a model named on that route alone is refused rather than moved; with nothing named the outcome is as before. A malformed name
+  answers `invalid_model_pin`.
 - **A model name reads the row its provider serves** (AgentCompass v0.7.2 `provider_names`). A harness row `<provider>/<model>` is served by `<provider>`: a
   name its maker moved to a newer dated snapshot reads as that snapshot, so `deepseek/deepseek-v4-pro` is scored as `deepseek-v4-pro-0813` and
   `deepseek/deepseek-v4-flash` as `deepseek-v4.1-flash-1017`, the weights DeepSeek serves under those names. A row on a provider that declares the name with no
@@ -22,7 +27,7 @@
   name and reads no local user-score table.
 - **A family name's warning** no longer says the name is scored as an estimate of its series' row: such a name has no scores (the engine already routed it so).
 - Measured on the 102-row catalog of the real Cindy 0.1.140 run (399 offered pairs, every one a candidate): with the profile of that record, all 399 route
-  automatically (0.5.0: 111), and all 399 are covered by the v0.7.2 data, as AgentCompass's release check finds. The 18 `deepseek-v4-pro` and
+  automatically (0.5.0: 111), and all 399 are covered by the v0.7.3 data (that of v0.7.2), as AgentCompass's release check finds. The 18 `deepseek-v4-pro` and
   `deepseek-v4-flash` pairs (3 efforts on each harness) that an earlier draft of this release scored as other weights now read the snapshots their names
   serve. With a visual or GUI profile 330 route (321 before the names were read by provider: the 9 `deepseek-v4-flash` pairs now read
   `deepseek-v4.1-flash-1017`, which takes image input): 27 pairs are on models that take no image input and 42 on models whose image input has no cited source.
